@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet';
-import { Box, Typography, Card, CardMedia, CardContent, CardActionArea } from '@mui/material';
+import { Box, Typography, Card, CardMedia, CardContent } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
@@ -164,7 +164,6 @@ const Service = () => {
           >
             {services.map((service, index) => (
                 <Card sx={{ maxWidth: 380, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
-                  <CardActionArea>
                     <CardMedia
                       component="img"
                       height="200"
@@ -179,7 +178,6 @@ const Service = () => {
                         {service.description}
                       </Typography>
                     </CardContent>
-                  </CardActionArea>
                 </Card>
             ))}
           </Grid>

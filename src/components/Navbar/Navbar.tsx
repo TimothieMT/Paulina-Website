@@ -176,11 +176,11 @@ function Navbar() {
               transformOrigin={{ vertical: 'top', horizontal: 'center' }}
             >
               {[
-                { name: 'Kostenübersicht', path: '/pricing' },
-                { name: 'Über mich', path: '/aboutme' },
                 { name: 'Leistungen', path: '/services' },
+                { name: 'Über mich', path: '/aboutme' },
+                { name: 'Kostenübersicht', path: '/pricing' },
                 { name: 'Termin vereinbaren', path: '/contact' },
-              ].map((page, index, array) => (
+              ].map((page) => (
                 <MenuItem
                   key={page.name}
                   onClick={handleCloseNavMenu}
@@ -192,7 +192,7 @@ function Navbar() {
                     textAlign="center"
                     variant="subtitle1"
                     sx={{
-                      color: index === array.length - 1 ? '#000000' : '#efeeee',
+                      color: '#fff',
                       letterSpacing: 0.9,
                       lineHeight: 2,
                       marginTop: 2,

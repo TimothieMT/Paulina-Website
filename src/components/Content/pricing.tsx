@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet';
-import { Box, Card, CardActionArea, CardContent, Typography } from '@mui/material';
+import { Box, Card, CardContent, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
@@ -147,22 +147,20 @@ const Pricing = () => {
           >
             {services.map((service, index) => (
               <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #737373' }} key={index}>
-                <CardActionArea>
-                  <CardContent>
-                    <Typography gutterBottom variant="body3" component="div">
-                      {service.title}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', marginBottom: 2 }}>
-                      {service.head}
-                    </Typography>
-                    <Typography variant="h6" sx={{ color: 'text.secondary' }}>
-                      {service.price}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: 'text.secondary', mt: 3 }}>
-                      {service.description}
-                    </Typography>
-                  </CardContent>
-                </CardActionArea>
+                <CardContent>
+                  <Typography gutterBottom variant="body3" component="div">
+                    {service.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', marginBottom: 2 }}>
+                    {service.head}
+                  </Typography>
+                  <Typography variant="h6" sx={{ color: 'text.secondary' }}>
+                    {service.price}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mt: 3 }}>
+                    {service.description}
+                  </Typography>
+                </CardContent>
               </Card>
             ))}
           </Grid>
