@@ -175,12 +175,13 @@ function Navbar() {
               anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
               transformOrigin={{ vertical: 'top', horizontal: 'center' }}
             >
+
               {[
                 { name: 'Leistungen', path: '/services' },
                 { name: 'Über mich', path: '/aboutme' },
                 { name: 'Kostenübersicht', path: '/pricing' },
                 { name: 'Termin vereinbaren', path: '/contact' },
-              ].map((page) => (
+              ].map((page, idx, arr) => (
                 <MenuItem
                   key={page.name}
                   onClick={handleCloseNavMenu}
@@ -196,12 +197,14 @@ function Navbar() {
                       letterSpacing: 0.9,
                       lineHeight: 2,
                       marginTop: 2,
+                      fontSize: idx === arr.length - 1 ? '16px' : '12px', // <-- HIER!
                     }}
                   >
                     {page.name}
                   </Typography>
                 </MenuItem>
               ))}
+
             </Menu>
           </Box>
         </Toolbar>

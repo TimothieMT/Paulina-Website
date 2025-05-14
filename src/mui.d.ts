@@ -19,3 +19,21 @@ declare module '@mui/material/Typography' {
     body3: true;
   }
 }
+
+// 2. TypeScript-Typen erweitern
+declare module '@mui/material/styles' {
+  interface TypographyVariants {
+    body4: React.CSSProperties;
+  }
+
+  // allow configuration using `createTheme`
+  interface TypographyVariantsOptions {
+    body4?: React.CSSProperties;
+  }
+}
+
+declare module '@mui/material/Typography' {
+  interface TypographyPropsVariantOverrides {
+    body4: true;
+  }
+}

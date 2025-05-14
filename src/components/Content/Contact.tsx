@@ -226,23 +226,26 @@ function MainContactFullWidth() {
                   Kontakt
                 </Typography>
                 <Typography component="p">
-                  Haben Sie auf meiner Seite das für Sie passende Angebot gefunden, dann kontaktieren Sie mich gerne.
+                  Nun ist der Zeitpunkt für Veränderung gekommen! Kontaktieren Sie mich gerne.
+                </Typography>
+                <Typography component="p">
+                  Für akute Fälle sind zeitnahe Termine freigehalten, da es mir am Herzen liegt, dass jeder mit seinen Anliegen gesehen wird und ein Impuls gegen die lange Wartezeit gesetzt wird. In diesem Fall weisen Sie auf die dringlichkeit hin.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
                   <Typography component="p">
-                    Telefonisch erreichen Sie mich persönlich zu meinen Sprechzeiten. Diese sind wie folgt:
+                    Telefonisch erreichen Sie mich zu meinen Sprechzeiten. Diese sind wie folgt:
                   </Typography>
                   <Box component="ul" p={3} sx={{ listStyleType: 'none', pl: 0, m: 0 }}>
                     <Box component="li">
                       <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Montag: 11 - 12 Uhr</Typography>
                     </Box>
                     <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Dienstag: 11 - 12 Uhr</Typography>
-                    </Box>
-                    <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Donerstag: 11 - 12 Uhr</Typography>
+                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Donnerstag: 11 - 12 Uhr</Typography>
                     </Box>
                   </Box>
+                  <Typography component="p">
+                    Alternativ können Sie mir jederzeit eine Terminanfrage per Mailbox oder Email stellen.
+                  </Typography>
                 </Box>
                 <Typography component="p">Ich freue mich auf Sie.</Typography>
               </Box>

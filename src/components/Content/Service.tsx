@@ -81,26 +81,26 @@ const services = [
   {
     title: 'Psychotherapie',
     description:
-      'In der Psychotherapie lernen Sie, effektive Bewältigungsstrategien zu entwickeln, um mit Stress und emotionalen Belastungen umzugehen. Unsere Ansätze helfen Ihnen, tief verwurzelte Verhaltensmuster zu erkennen und langfristig mehr innere Ruhe sowie Stabilität zu erreichen.',
+      'In der Psychotherapie lernen Sie unter anderem, effektive Bewältigungsstrategien zu entwickeln, um mit Stress und emotionalen Belastungen umzugehen. Die systemischen Ansätze können Ihnen dabei helfen, tief verwurzelte Verhaltensmuster zu erkennen und langfristig Ressourcen zu aktivieren, um mehr innere Ruhe sowie Zufriedenheit zu erlangen.',
     image: '/psychotherapie.jpg',
   },
   {
     title: 'Paartherapie',
     description:
-      'Die Paartherapie bietet Ihnen einen sicheren Raum, um Kommunikationsprobleme zu identifizieren und gemeinsam nachhaltige Lösungen zu erarbeiten. Durch professionelle Unterstützung können Sie Ihre Beziehung stärken und langfristige Harmonie erreichen.',
+      'Die Paartherapie bietet Ihnen einen sicheren Raum, um Kommunikationsprobleme zu identifizieren und gemeinsam nachhaltige Lösungen zu erarbeiten. Durch professionelle Unterstützung können Sie Ihre Beziehung stärken sowie wichtige Erkenntnisse erlangen.',
     image: '/couple.jpg',
   },
   {
     title: 'Persönlichkeits-' +
       'entwicklung',
     description:
-      'Unsere Angebote zur Persönlichkeitsentwicklung fördern Ihre individuelle Entfaltung und unterstützen Sie dabei, Ihr Selbstbewusstsein nachhaltig zu stärken. Entdecken Sie Ihre Potenziale und lernen Sie, diese gezielt für Ihre persönliche Weiterentwicklung einzusetzen.',
+      'Das Angebot zur Persönlichkeitsentwicklung fördert Ihre individuelle Entfaltung und unterstützt Sie dabei, Ihr Selbstbewusstsein nachhaltig zu stärken. Entdecken Sie Ihre Potenziale und lernen Sie, diese gezielt für Ihre persönliche und berufliche Weiterentwicklung einzusetzen.',
     image: '/persoenlichkeitsentwicklung.jpg',
   },
   {
     title: 'Angstbewältigung',
     description:
-      'In unseren Sitzungen zur Angstbewältigung unterstützen wir Sie dabei, Ängste systematisch zu verstehen und zu reduzieren. Erfahren Sie, wie Sie Unsicherheiten überwinden und wieder mehr Lebensfreude sowie Selbstvertrauen gewinnen können.',
+      'In den Sitzungen zur Angstbewältigung unterstütze ich Sie dabei, Ängste systematisch zu verstehen und zu reduzieren. Erfahren Sie, wie Sie Unsicherheiten überwinden und wieder mehr Lebensfreude sowie Selbstvertrauen gewinnen können.',
     image: '/angstbewältigung.jpg',
   },
   {
@@ -108,6 +108,24 @@ const services = [
     description:
       'Die Familientherapie unterstützt Familien dabei, bestehende Konflikte offen anzusprechen und gemeinsam konstruktive Lösungsansätze zu entwickeln. Fördern Sie eine harmonische Kommunikation und ein respektvolles Miteinander in Ihrem familiären Umfeld.',
     image: '/familientherapie.jpg',
+  },
+  {
+    title: 'Hypnose',
+    description:
+      'Die Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
+    image: '/hypnosis.jpg',
+  },
+  {
+    title: 'Mutterschaft',
+    description:
+      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft, sich in der neuen Rolle zurechtzufinden, Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und dem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft gelassen und erfüllt zu erleben.',
+    image: '/park.jpg',
+  },
+  {
+    title: 'Elternschaft',
+    description:
+      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Wir unterstützen dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit dem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre.',
+    image: '/kids.jpg',
   },
 ];
 
@@ -152,7 +170,7 @@ const Service = () => {
             Meine angebotenen Leistungen
           </Typography>
           <Typography variant="subtitle1" component="p" color="textSecondary" mb={4} textAlign={'center'}>
-            Individuelle psychologische Beratung für Ihr Wohlbefinden – von Therapie bis Persönlichkeitsentwicklung.
+            Individuelle psychologische Beratung für Ihr Wohlbefinden – von Therapie, über Konfliktlösung bis Persönlichkeitsentwicklung.
           </Typography>
 
           <Grid

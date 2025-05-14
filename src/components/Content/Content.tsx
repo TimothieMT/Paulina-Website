@@ -75,7 +75,14 @@ const customTheme = createTheme({
       letterSpacing: 3,
       lineHeight: 1.5,
       color: '#85ab7f',
-    }
+    },
+    body4: {
+      fontFamily: 'medium, sans-serif',
+      fontSize: '1rem',
+      color: '#737373',
+      letterSpacing: 3,
+      lineHeight: 1.5,
+    },
   },
 });
 
@@ -119,7 +126,7 @@ const Content = () => {
               component="img"
               src="/forestBeach.jpg"
               alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-              height={{ xs: 'auto', md: '1000px' }}
+              height={{ xs: 'auto', md: '1150px' }}
               sx={{
                 width: '100%',
                 objectFit: 'cover',
@@ -140,8 +147,13 @@ const Content = () => {
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
               <Typography variant="body3">Herzlich willkommen!</Typography>
             </Typography>
-            <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
+            <Typography variant="body4" textAlign={'start'} sx={{float: 'left'}} mb={3} gutterBottom>
               Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
+            </Typography>
+            <Typography variant="body4" textAlign={'start'} sx={{float: 'left'}} mb={3} gutterBottom>
+              Sowohl Online Therapie als auch Vorort in der Altstadt Lübeck möglich.
+            </Typography>
+            <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
               Die systemische Therapie ist ein ganzheitliche Ansatz, der Menschen in ihrem  Facettenreichtum und Kontext betrachtet
               Jeder Mensch erlebt die Welt auf seine Weise, geprägt von individuellen Erfahrungen und Perspektiven, und steht daher vor Herausforderungen, die passgenaue und auf seine Situation abgestimmte Lösungen erfordern.
               Ich lade Sie ein, aus den starren, potenziell dysfunktionalen und festgefahrenen kognitiven Mustern auszubrechen, um gemeinsam mit mir Ihre persönlichen Ressourcen zu entdecken, Rückenwind in Ihren Herausforderungen zu erfahren und mithilfe von Möglichkeitsräumen und multidimensionalen Perspektiven neue Wege zu dynamischen Veränderungen, neuen Lösungen und einem erfüllteren Leben zu finden – ein Leben mit mehr Möglichkeitsraum für Stärke, Leichtigkeit und Zufriedenheit.

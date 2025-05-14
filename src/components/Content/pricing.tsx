@@ -81,15 +81,15 @@ const services = [
   {
     title: 'Einzelsetting',
     head: 'Therapiestunde 50 Minuten',
-    price: '167 €',
-    description: 'In der Einzeltherapie haben Sie die Möglichkeit, sich in einem geschützten Rahmen mit Ihren Themen auseinanderzusetzen. Gemeinsam schauen wir auf Ihre Lebenssituation und erarbeiten Lösungsansätze.',
+    price: '139 €',
+    description: 'In der Einzeltherapie haben Sie die Möglichkeit, sich in einem geschützten Rahmen mit Ihren Themen auseinanderzusetzen. Gemeinsam schaue ich auf Ihre Lebenssituation und erarbeite Lösungsansätze.',
     subtitle: 'Die Kosten der Systemischen Therapie trägt der Klient/in auf Selbstzahlerbasis in Eigenleistung.',
   },
   {
     title: 'Multi-Personen-Setting',
     head: 'Therapiestunde 50 Minuten',
     price: '196 €',
-    description: 'In der Multi-Personen-Therapie können Sie gemeinsam mit Ihrem Partner oder anderen Bezugspersonen an Ihren Themen arbeiten. Wir unterstützen Sie dabei, Ihre Beziehungen zu stärken und Konflikte zu lösen.',
+    description: 'In der Multi-Personen-Therapie können Sie gemeinsam mit Ihrem Partner oder anderen Bezugspersonen an Ihren Themen arbeiten. Ich unterstützen Sie dabei, Ihre Beziehungen zu stärken und Konflikte zu lösen.',
     subtitle: 'Die Kosten der Systemischen Therapie trägt der Klient/in auf Selbstzahlerbasis in Eigenleistung.',
   }
 ];
