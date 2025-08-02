@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import {
   Box,
@@ -7,6 +7,8 @@ import {
   TextField,
   Stack,
   Link as MuiLink,
+  Alert,
+  Collapse,
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Grid2 from '@mui/material/Grid2';
@@ -26,7 +28,6 @@ const customTheme = createTheme({
       fontSize: '2rem',
       letterSpacing: 3,
       lineHeight: 1.5,
-
     },
     h2: {
       fontFamily: 'regular, sans-serif',
@@ -96,11 +97,21 @@ const FormBox = styled('form')(({ theme }) => ({
   gap: theme.spacing(2),
 }));
 
+interface ContactApiResponse {
+  success?: boolean;
+  message?: string;
+}
+
 function MainContactFullWidth() {
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+
+    const formData = new FormData(form);
     const data = {
       name: formData.get('name'),
       email: formData.get('email'),
@@ -115,15 +126,37 @@ function MainContactFullWidth() {
         },
         body: JSON.stringify(data),
       });
-      const result = await response.json();
-      e.currentTarget.reset();
-      if (result.success) {
-        console.log('E-Mail wurde erfolgreich gesendet.');
-      } else {
-        console.error('Fehler beim Senden der E-Mail.');
+
+      let result: ContactApiResponse = {};
+      try {
+        result = await response.json() as ContactApiResponse;
+      } catch (jsonError) {
+        console.error(jsonError);
+        setError('Antwort vom Server konnte nicht gelesen werden.');
+        setSuccess(false);
+        return;
       }
-    } catch (error) {
-      console.error('Netzwerkfehler oder Server nicht erreichbar:', error);
+
+      form.reset();
+
+      if (response.ok && result.success) {
+        setSuccess(true);
+        setError(null);
+        setTimeout(() => setSuccess(false), 8000);
+      } else if (!response.ok) {
+        setError(
+            result.message ||
+            `Fehler beim Senden der E-Mail (Status: ${response.status}).`
+        );
+        setSuccess(false);
+      } else {
+        setError('Fehler beim Senden der E-Mail.');
+        setSuccess(false);
+      }
+    } catch (err) {
+      console.error(err);
+      setError('Netzwerkfehler oder Server nicht erreichbar.');
+      setSuccess(false);
     }
   };
 
@@ -146,7 +179,7 @@ function MainContactFullWidth() {
 
   return (
     <ThemeProvider theme={customTheme}>
-    <Helmet>
+      <Helmet>
         <title>Kontakt – Psychotherapie Lübeck | Paulina Tolk, systemische Therapeutin</title>
         <meta
           name="description"
@@ -251,6 +284,16 @@ function MainContactFullWidth() {
               </Box>
 
               <Box sx={{ mb: 4 }}>
+                <Collapse in={success}>
+                  <Alert severity="success" sx={{ mb: 2 }}>
+                    Vielen Dank für Ihre Nachricht! Ich melde mich zeitnah bei Ihnen.
+                  </Alert>
+                </Collapse>
+                <Collapse in={!!error}>
+                  <Alert severity="error" sx={{ mb: 2 }}>
+                    {error}
+                  </Alert>
+                </Collapse>
                 <FormBox id="contactform" onSubmit={handleSubmit} noValidate>
                   <TextField
                     label="Ihr Name"

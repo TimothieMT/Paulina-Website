@@ -6,3 +6,6 @@
 
 # All VSCode
 .vscode
+
+# Environment variables
+.env
