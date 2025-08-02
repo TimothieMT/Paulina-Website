@@ -196,7 +196,7 @@ function MainContactFullWidth() {
           mb: { xs: 4, sm: 8 },
           px: { xs: 2, sm: 4 },
         }}
-        minHeight={{ xs: 'auto', md: '100vh' }}
+        minHeight={{ xs: 'auto', md: '80vh' }}
       >
         <Box
           component="article"
@@ -229,7 +229,7 @@ function MainContactFullWidth() {
                   Nun ist der Zeitpunkt für Veränderung gekommen! Kontaktieren Sie mich gerne.
                 </Typography>
                 <Typography component="p">
-                  Für akute Fälle sind zeitnahe Termine freigehalten, da es mir am Herzen liegt, dass jeder mit seinen Anliegen gesehen wird und ein Impuls gegen die lange Wartezeit gesetzt wird. In diesem Fall weisen Sie auf die dringlichkeit hin.
+                  Für akute Fälle halte ich zeitnahe Termine frei, da es mir am Herzen liegt, dass jeder mit seinen Anliegen gesehen wird und ein Impuls gegen die lange Wartezeit gesetzt wird. Weisen Sie in diesem Fall bitte auf die Dringlichkeit hin.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
                   <Typography component="p">
@@ -244,7 +244,7 @@ function MainContactFullWidth() {
                     </Box>
                   </Box>
                   <Typography component="p">
-                    Alternativ können Sie mir jederzeit eine Terminanfrage per Mailbox oder Email stellen.
+                    Alternativ können Sie mir jederzeit eine Terminanfrage per Mailbox oder E-Mail stellen.
                   </Typography>
                 </Box>
                 <Typography component="p">Ich freue mich auf Sie.</Typography>
@@ -309,8 +309,9 @@ function MainContactFullWidth() {
                   <Typography component="p">
                     Meine Praxis befindet sich an der Ecke Beckergrube - Breite Straße in unmittelbarer Nachbarschaft
                     der Fußgängerzone Lübeck und des Stadttheaters im dritten Stockwerk mit Blick auf die Lübecker
-                    Marienkirche. Die Praxis ist barrierearm, Sie müssen 5 Stufen im Eingangsbereich überwinden und
-                    können dann den Aufzug hinter der Glastür auf der rechten Seite im Treppenhaus nehmen. </Typography>
+                    Marienkirche. Die Praxis ist barrierearm; Sie müssen 5 Stufen im Eingangsbereich überwinden und
+                    können dann den Aufzug hinter der Glastür auf der rechten Seite im Treppenhaus nehmen.
+                  </Typography>
                 </Box>
               </Box>
             </CleanGrid>

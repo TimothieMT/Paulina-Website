@@ -17,7 +17,6 @@ const customTheme = createTheme({
       fontSize: '2rem',
       letterSpacing: 3,
       lineHeight: 1.5,
-
     },
     h2: {
       fontFamily: 'regular, sans-serif',
@@ -80,24 +79,28 @@ const customTheme = createTheme({
 const services = [
   {
     title: 'Einzelsetting',
-    head: 'Therapiestunde 50 Minuten',
+    head: 'Therapiestunde (50 Minuten)',
     price: '139 €',
-    description: 'In der Einzeltherapie haben Sie die Möglichkeit, sich in einem geschützten Rahmen mit Ihren Themen auseinanderzusetzen. Gemeinsam schaue ich auf Ihre Lebenssituation und erarbeite Lösungsansätze.',
-    subtitle: 'Die Kosten der Systemischen Therapie trägt der Klient/in auf Selbstzahlerbasis in Eigenleistung.',
+    description:
+      'Im Rahmen der Einzeltherapie haben Sie die Möglichkeit, sich in einem geschützten Umfeld mit Ihren Anliegen auseinanderzusetzen. Gemeinsam betrachten wir Ihre Lebenssituation und erarbeiten individuelle Lösungsansätze.',
+    subtitle:
+      'Die Kosten der systemischen Therapie trägt die Klientin/der Klient auf Selbstzahlerbasis in Eigenleistung.',
   },
   {
     title: 'Multi-Personen-Setting',
-    head: 'Therapiestunde 50 Minuten',
+    head: 'Therapiestunde (50 Minuten)',
     price: '196 €',
-    description: 'In der Multi-Personen-Therapie können Sie gemeinsam mit Ihrem Partner oder anderen Bezugspersonen an Ihren Themen arbeiten. Ich unterstützen Sie dabei, Ihre Beziehungen zu stärken und Konflikte zu lösen.',
-    subtitle: 'Die Kosten der Systemischen Therapie trägt der Klient/in auf Selbstzahlerbasis in Eigenleistung.',
+    description:
+      'In der Multi-Personen-Therapie können Sie gemeinsam mit Ihrem Partner oder anderen Bezugspersonen an Ihren Themen arbeiten. Ich unterstütze Sie dabei, Ihre Beziehungen zu stärken und Konflikte zu lösen.',
+    subtitle:
+      'Die Kosten der systemischen Therapie trägt die Klientin/der Klient auf Selbstzahlerbasis in Eigenleistung.',
   }
 ];
 
 const Pricing = () => {
   return (
     <ThemeProvider theme={customTheme}>
-    <Helmet>
+      <Helmet>
         <title>Kostenübersicht – Psychotherapie in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
@@ -117,7 +120,7 @@ const Pricing = () => {
           mb: { xs: 4, sm: 8 },
           px: { xs: 2, sm: 4 },
         }}
-        minHeight={{ xs: 'auto', md: '100vh' }}
+        minHeight={{ xs: 'auto', md: '80vh' }}
       >
         <Box
           component="article"
@@ -136,14 +139,14 @@ const Pricing = () => {
             Kostenübersicht
           </Typography>
           <Typography component="p">
-            Die Kosten der Systemischen Therapie trägt der Klient/in auf Selbstzahlerbasis in Eigenleistung.
+            Die Kosten der systemischen Therapie trägt die Klientin/der Klient auf Selbstzahlerbasis in Eigenleistung.
           </Typography>
           <Grid
             size={{ xs: 12, md: 6 }}
             container
             spacing={4}
             component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0 , mt: 6, justifyContent: 'center' }}
+            sx={{ listStyle: 'none', p: 0, m: 0, mt: 6, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
               <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #737373' }} key={index}>

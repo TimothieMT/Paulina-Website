@@ -17,7 +17,6 @@ const customTheme = createTheme({
       fontSize: '2rem',
       letterSpacing: 3,
       lineHeight: 1.5,
-
     },
     h2: {
       fontFamily: 'regular, sans-serif',
@@ -81,18 +80,17 @@ const services = [
   {
     title: 'Psychotherapie',
     description:
-      'In der Psychotherapie lernen Sie unter anderem, effektive Bewältigungsstrategien zu entwickeln, um mit Stress und emotionalen Belastungen umzugehen. Die systemischen Ansätze können Ihnen dabei helfen, tief verwurzelte Verhaltensmuster zu erkennen und langfristig Ressourcen zu aktivieren, um mehr innere Ruhe sowie Zufriedenheit zu erlangen.',
+      'In der Psychotherapie lernen Sie, effektive Bewältigungsstrategien zu entwickeln, um mit Stress und emotionalen Belastungen umzugehen. Systemische Ansätze helfen Ihnen dabei, tief verwurzelte Verhaltensmuster zu erkennen und langfristig Ressourcen zu aktivieren, um mehr innere Ruhe und Zufriedenheit zu erlangen.',
     image: '/psychotherapie.jpg',
   },
   {
     title: 'Paartherapie',
     description:
-      'Die Paartherapie bietet Ihnen einen sicheren Raum, um Kommunikationsprobleme zu identifizieren und gemeinsam nachhaltige Lösungen zu erarbeiten. Durch professionelle Unterstützung können Sie Ihre Beziehung stärken sowie wichtige Erkenntnisse erlangen.',
+      'Die Paartherapie bietet Ihnen einen geschützten Raum, um Kommunikationsprobleme zu erkennen und gemeinsam nachhaltige Lösungen zu erarbeiten. Mit professioneller Unterstützung können Sie Ihre Beziehung stärken und wertvolle Erkenntnisse gewinnen.',
     image: '/couple.jpg',
   },
   {
-    title: 'Persönlichkeits-' +
-      'entwicklung',
+    title: 'Persönlichkeitsentwicklung',
     description:
       'Das Angebot zur Persönlichkeitsentwicklung fördert Ihre individuelle Entfaltung und unterstützt Sie dabei, Ihr Selbstbewusstsein nachhaltig zu stärken. Entdecken Sie Ihre Potenziale und lernen Sie, diese gezielt für Ihre persönliche und berufliche Weiterentwicklung einzusetzen.',
     image: '/persoenlichkeitsentwicklung.jpg',
@@ -112,19 +110,19 @@ const services = [
   {
     title: 'Hypnose',
     description:
-      'Die Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
+      'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
     image: '/hypnosis.jpg',
   },
   {
     title: 'Mutterschaft',
     description:
-      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft, sich in der neuen Rolle zurechtzufinden, Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und dem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft gelassen und erfüllt zu erleben.',
+      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft gelassen und erfüllt zu erleben.',
     image: '/park.jpg',
   },
   {
     title: 'Elternschaft',
     description:
-      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Wir unterstützen dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit dem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre.',
+      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Wir unterstützen Sie dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit Ihrem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre.',
     image: '/kids.jpg',
   },
 ];
@@ -132,7 +130,7 @@ const services = [
 const Service = () => {
   return (
     <ThemeProvider theme={customTheme}>
-    <Helmet>
+      <Helmet>
         <title>Meine Leistungen – Psychotherapie in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
@@ -150,7 +148,7 @@ const Service = () => {
           mb: { xs: 4, sm: 8 },
           px: { xs: 2, sm: 4 },
         }}
-        minHeight={{ xs: 'auto', md: '100vh' }}
+        minHeight={{ xs: 'auto', md: '80vh' }}
       >
         <Box
           sx={{
@@ -170,7 +168,7 @@ const Service = () => {
             Meine angebotenen Leistungen
           </Typography>
           <Typography variant="subtitle1" component="p" color="textSecondary" mb={4} textAlign={'center'}>
-            Individuelle psychologische Beratung für Ihr Wohlbefinden – von Therapie, über Konfliktlösung bis Persönlichkeitsentwicklung.
+            Individuelle psychologische Beratung für Ihr Wohlbefinden – von Therapie über Konfliktlösung bis Persönlichkeitsentwicklung.
           </Typography>
 
           <Grid
@@ -181,22 +179,22 @@ const Service = () => {
             sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
-                <Card sx={{ maxWidth: 380, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
-                    <CardMedia
-                      component="img"
-                      height="200"
-                      image={service.image}
-                      alt={service.title}
-                    />
-                    <CardContent>
-                      <Typography gutterBottom variant="body3" component="div">
-                        {service.title}
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                        {service.description}
-                      </Typography>
-                    </CardContent>
-                </Card>
+              <Card sx={{ maxWidth: 380, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
+                <CardMedia
+                  component="img"
+                  height="200"
+                  image={service.image}
+                  alt={service.title}
+                />
+                <CardContent>
+                  <Typography gutterBottom variant="body3" component="div">
+                    {service.title}
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                    {service.description}
+                  </Typography>
+                </CardContent>
+              </Card>
             ))}
           </Grid>
         </Box>

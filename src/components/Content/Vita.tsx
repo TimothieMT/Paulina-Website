@@ -16,7 +16,6 @@ const customTheme = createTheme({
       fontSize: '2rem',
       letterSpacing: 3,
       lineHeight: 1.5,
-
     },
     h2: {
       fontFamily: 'regular, sans-serif',
@@ -98,7 +97,7 @@ const Vita = () => {
           mb: { xs: 4, sm: 8 },
           px: { xs: 2, sm: 4 },
         }}
-        minHeight={{ xs: 'auto', md: '100vh' }}
+        minHeight={{ xs: 'auto', md: '80vh' }}
       >
         <Box
           component="article"
@@ -114,23 +113,23 @@ const Vita = () => {
           }}
         >
           <header>
-            <Typography variant="h4" component="h2" gutterBottom>Über Mich</Typography>
+            <Typography variant="h4" component="h2" gutterBottom>Über mich</Typography>
           </header>
 
           <section aria-labelledby="qualifications">
             <Typography id="qualifications" component="p" sx={{ mt: 5 }}>
-              Schon immer war es mir ein Herzensanliegen, den Menschen in schwierigen Lebenssituationen beizustehen.
-              Dieser innere Antrieb führte mich 2023 in die Ausbildung zur Verhaltenstherapeutin am BFA Berlin, wo ich
-              lerne, sowohl Einzel- als auch Gruppentherapien wirkungsvoll zu gestalten.
+              Es war mir schon immer ein Herzensanliegen, Menschen in schwierigen Lebenssituationen beizustehen.
+              Dieser innere Antrieb führte mich 2023 zur Ausbildung zur Verhaltenstherapeutin am BFA Berlin, wo ich lerne,
+              sowohl Einzel- als auch Gruppentherapien wirkungsvoll zu gestalten.
             </Typography>
             <Typography component="p" sx={{ mt: 2 }}>
-              Von 2019 bis 2023 habe ich meinen Master of Science in Klinischer- und Gesundheitspsychologie an der
+              Von 2019 bis 2023 habe ich meinen Master of Science in Klinischer und Gesundheitspsychologie an der
               Freien Universität Berlin absolviert. Meine Masterarbeit, in der ich mich intensiv mit der
               Schmerzbewältigung bei Kindern beschäftigte, war ein prägender Meilenstein, der meine fachliche und
-              persönliche Entwicklung nachhaltig beeinflusste.
+              persönliche Entwicklung nachhaltig beeinflusst hat.
             </Typography>
             <Typography component="p" sx={{ mt: 2 }}>
-              Bereits während meines Bachelorstudiums (2011-2019) an der Freien Universität Berlin entwickelte sich
+              Bereits während meines Bachelorstudiums (2011–2019) an der Freien Universität Berlin entwickelte sich
               meine Leidenschaft für die Psychologie, insbesondere im Bereich der Gesundheitspsychologie und
               zwischenmenschlichen Beziehungen.
             </Typography>
@@ -219,20 +218,20 @@ const Vita = () => {
               </Box>
               <Box component="li">
                 <Typography component="p" sx={{ mt: 2 }}>
-                  Entwicklung von Bewältigungsstrategien und Krisenintervention – Erfahrungen, die mich persönlich und
+                  Entwicklung von Bewältigungsstrategien und Kriseninterventionen – Erfahrungen, die mich persönlich und
                   fachlich wachsen ließen.
                 </Typography>
               </Box>
               <Box component="li">
                 <Typography component="p" sx={{ mt: 2 }}>
-                  Forschungspraktikum an der Humboldt Universität, wo ich die wissenschaftliche Basis meiner
+                  Forschungspraktikum an der Humboldt-Universität, wo ich die wissenschaftliche Basis meiner
                   therapeutischen Arbeit vertiefte.
                 </Typography>
               </Box>
               <Box component="li">
                 <Typography component="p">
                   Wissenschaftliche Untersuchungen zur Wirkung von Hypnose auf das Schmerzempfinden – ein spannendes
-                  Feld, das mein Interesse für alternative Therapieansätze weiter beflügelte.
+                  Feld, das mein Interesse für alternative Therapieansätze weiter beflügelt hat.
                 </Typography>
               </Box>
               <Box component="li">

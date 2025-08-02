@@ -19,7 +19,6 @@ const customTheme = createTheme({
       fontSize: '2rem',
       letterSpacing: 3,
       lineHeight: 1.5,
-
     },
     h2: {
       fontFamily: 'regular, sans-serif',
@@ -96,10 +95,9 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Content = () => {
-
   return (
     <ThemeProvider theme={customTheme}>
-    <Helmet>
+      <Helmet>
         <title>Systemische Therapie – Psychotherapie in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
@@ -118,7 +116,7 @@ const Content = () => {
           flexDirection: 'row',
           justifyContent: 'space-around',
         }}
-        minHeight={{ xs: 'auto', md: '100vh' }}
+        minHeight={{ xs: 'auto', md: '80vh' }}
       >
         <Grid size={{ xs: 12, md: 5 }} alignContent={'center'}>
           <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none' }}>
@@ -147,16 +145,16 @@ const Content = () => {
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
               <Typography variant="body3">Herzlich willkommen!</Typography>
             </Typography>
-            <Typography variant="body4" textAlign={'start'} sx={{float: 'left'}} mb={3} gutterBottom>
+            <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
               Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
             </Typography>
-            <Typography variant="body4" textAlign={'start'} sx={{float: 'left'}} mb={3} gutterBottom>
-              Sowohl Online Therapie als auch Vorort in der Altstadt Lübeck möglich.
+            <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
+              Sowohl Online-Therapie als auch vor Ort in der Altstadt Lübeck möglich.
             </Typography>
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
-              Die systemische Therapie ist ein ganzheitliche Ansatz, der Menschen in ihrem  Facettenreichtum und Kontext betrachtet
+              Die systemische Therapie ist ein ganzheitlicher Ansatz, der Menschen in ihrem Facettenreichtum und Kontext betrachtet.
               Jeder Mensch erlebt die Welt auf seine Weise, geprägt von individuellen Erfahrungen und Perspektiven, und steht daher vor Herausforderungen, die passgenaue und auf seine Situation abgestimmte Lösungen erfordern.
-              Ich lade Sie ein, aus den starren, potenziell dysfunktionalen und festgefahrenen kognitiven Mustern auszubrechen, um gemeinsam mit mir Ihre persönlichen Ressourcen zu entdecken, Rückenwind in Ihren Herausforderungen zu erfahren und mithilfe von Möglichkeitsräumen und multidimensionalen Perspektiven neue Wege zu dynamischen Veränderungen, neuen Lösungen und einem erfüllteren Leben zu finden – ein Leben mit mehr Möglichkeitsraum für Stärke, Leichtigkeit und Zufriedenheit.
+              Ich lade Sie ein, aus starren, potenziell dysfunktionalen und festgefahrenen kognitiven Mustern auszubrechen, um gemeinsam mit mir Ihre persönlichen Ressourcen zu entdecken, Rückenwind in Ihren Herausforderungen zu erfahren und mithilfe von Möglichkeitsräumen und multidimensionalen Perspektiven neue Wege zu dynamischen Veränderungen, neuen Lösungen und einem erfüllteren Leben zu finden – ein Leben mit mehr Raum für Stärke, Leichtigkeit und Zufriedenheit.
             </Typography>
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
               <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
@@ -169,14 +167,14 @@ const Content = () => {
               <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
             </Typography>
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
-              Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl, festzustecken – ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können. Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln.
+              Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken – ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können. Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln.
               Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
-              Die Systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
+              Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
             </Typography>
           </Item>
         </Grid>
       </Grid>
-      <Divider/>
+      <Divider />
     </ThemeProvider>
   );
 };
