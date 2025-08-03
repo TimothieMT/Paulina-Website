@@ -105,7 +105,6 @@ const Content = () => {
         />
       </Helmet>
 
-      {/* Grid-Container mit responsiven Abständen */}
       <Grid
         container
         spacing={3}
