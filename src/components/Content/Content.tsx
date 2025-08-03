@@ -137,7 +137,9 @@ const Content = () => {
           size={{ xs: 12, md: 7 }}
           width={'600px'}
           alignContent={'center'}
-          justifyItems={'center'}
+          sx={{
+            paddingLeft: { xs: '40px', md: '0px' },
+          }}
         >
           <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', width: '80%' }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
