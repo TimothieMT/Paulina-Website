@@ -187,7 +187,7 @@ const Vita = () => {
                 </Typography>
               </Box>
               <Box component="li">
-                <Typography component="p">
+                <Typography component="p" sx={{ mt: 2 }}>
                   Durchführung von verhaltenstherapeutischen Einzel- und Gruppensitzungen, die mir halfen, Theorie und
                   Praxis zu verbinden.
                 </Typography>
@@ -211,7 +211,7 @@ const Vita = () => {
                 </Typography>
               </Box>
               <Box component="li">
-                <Typography component="p">
+                <Typography component="p" sx={{ mt: 2 }}>
                   Unterstützung psychisch erkrankter Menschen im Alltag, was mir zeigte, wie bedeutsam individuelle
                   Hilfe ist.
                 </Typography>
@@ -229,7 +229,7 @@ const Vita = () => {
                 </Typography>
               </Box>
               <Box component="li">
-                <Typography component="p">
+                <Typography component="p" sx={{ mt: 2 }}>
                   Wissenschaftliche Untersuchungen zur Wirkung von Hypnose auf das Schmerzempfinden – ein spannendes
                   Feld, das mein Interesse für alternative Therapieansätze weiter beflügelt hat.
                 </Typography>

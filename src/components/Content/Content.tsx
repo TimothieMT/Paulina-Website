@@ -137,20 +137,20 @@ const Content = () => {
           size={{ xs: 12, md: 7 }}
           width={'600px'}
           alignContent={'center'}
-          sx={{
-            paddingLeft: { xs: '40px', md: '0px' },
-          }}
+          justifyItems={'center'}
         >
           <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', width: '80%' }}>
-            <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
-              <Typography variant="body3">Herzlich willkommen!</Typography>
-            </Typography>
-            <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
-              Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
-            </Typography>
-            <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
-              Sowohl Online-Therapie als auch vor Ort in der Altstadt Lübeck möglich.
-            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+              <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
+                <Typography variant="body3">Herzlich willkommen!</Typography>
+              </Typography>
+              <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
+                Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
+              </Typography>
+              <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={3} gutterBottom>
+                Sowohl Online-Therapie als auch vor Ort in der Altstadt Lübeck möglich.
+              </Typography>
+            </Box>
             <Typography variant="body1" textAlign={'start'} mb={3} gutterBottom>
               Die systemische Therapie ist ein ganzheitlicher Ansatz, der Menschen in ihrem Facettenreichtum und Kontext betrachtet.
               Jeder Mensch erlebt die Welt auf seine Weise, geprägt von individuellen Erfahrungen und Perspektiven, und steht daher vor Herausforderungen, die passgenaue und auf seine Situation abgestimmte Lösungen erfordern.

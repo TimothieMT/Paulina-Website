@@ -227,7 +227,6 @@ function MainContactFullWidth() {
           alignItems: 'center',
           mt: { xs: 4, sm: 8 },
           mb: { xs: 4, sm: 8 },
-          px: { xs: 2, sm: 4 },
         }}
         minHeight={{ xs: 'auto', md: '80vh' }}
       >

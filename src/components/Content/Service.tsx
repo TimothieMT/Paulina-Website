@@ -146,7 +146,6 @@ const Service = () => {
           alignItems: 'center',
           mt: { xs: 4, sm: 8 },
           mb: { xs: 4, sm: 8 },
-          px: { xs: 2, sm: 4 },
         }}
         minHeight={{ xs: 'auto', md: '80vh' }}
       >
@@ -179,7 +178,7 @@ const Service = () => {
             sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
-              <Card sx={{ maxWidth: 380, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
+              <Card sx={{ maxWidth: 450, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
                 <CardMedia
                   component="img"
                   height="200"

@@ -120,7 +120,7 @@ const Pricing = () => {
           mb: { xs: 4, sm: 8 },
           px: { xs: 2, sm: 4 },
         }}
-        minHeight={{ xs: 'auto', md: '80vh' }}
+        minHeight={{ xs: 'auto', md: '73vh' }}
       >
         <Box
           component="article"
@@ -138,15 +138,15 @@ const Pricing = () => {
           <Typography variant="h4" component="h1" id="overview-heading" gutterBottom>
             Kostenübersicht
           </Typography>
-          <Typography component="p">
+          <Typography component="p" sx={{ mt: 2 }}>
             Die Kosten der systemischen Therapie trägt die Klientin/der Klient auf Selbstzahlerbasis in Eigenleistung.
           </Typography>
           <Grid
             size={{ xs: 12, md: 6 }}
             container
-            spacing={4}
+            spacing={8}
             component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0, mt: 6, justifyContent: 'center' }}
+            sx={{ listStyle: 'none', p: 0, m: 0, mt: 7, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
               <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #737373' }} key={index}>

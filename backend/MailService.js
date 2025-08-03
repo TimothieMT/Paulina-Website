@@ -5,7 +5,7 @@ require('dotenv').config();
 
 const app = express();
 app.use(cors({
-  origin: 'http://128.140.38.154',
+  origin: 'http://localhost:5173',
   methods: ['POST', 'GET', 'OPTIONS'],
   credentials: true
 }));
