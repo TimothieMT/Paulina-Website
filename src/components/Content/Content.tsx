@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet';
-import { Box, Typography, Divider } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
@@ -175,7 +175,6 @@ const Content = () => {
           </Item>
         </Grid>
       </Grid>
-      <Divider />
     </ThemeProvider>
   );
 };
