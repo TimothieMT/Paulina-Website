@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://therapie-tolk.de/sitemap.xml
+Sitemap: https://www.therapie-tolk.de/sitemap.xml
