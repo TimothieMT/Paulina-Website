@@ -175,7 +175,7 @@ const Impressum = () => {
               </Typography>
               <Typography component="p">
                 Heilpraktikerin eingeschränkt auf das Gebiet der Psychotherapie, Erlaubniserteilung von der Behörde für
-                Gesundheit und Verbraucherschutz der Freien und Hansestadt Hamburg am 23.09.2014
+                Gesundheit und Verbraucherschutz der Freien und Hansestadt Hamburg am 01.06.2024
               </Typography>
             </Box>
 
