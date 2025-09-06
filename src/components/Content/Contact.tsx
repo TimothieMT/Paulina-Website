@@ -119,7 +119,7 @@ function MainContactFullWidth() {
     };
 
     try {
-      const response = await fetch('http://localhost:5100/api/contact', {
+      const response = await fetch('https://www.therapie-tolk.de/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

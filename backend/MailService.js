@@ -40,5 +40,5 @@ app.post('/api/contact', async (req, res) => {
 });
 
 app.listen(5173, () => {
-  console.log('Server läuft auf Port 5100');
+  console.log('Server läuft auf Port 5173');
 });
