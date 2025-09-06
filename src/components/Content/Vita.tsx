@@ -119,20 +119,9 @@ const Vita = () => {
           <section aria-labelledby="qualifications">
             <Typography id="qualifications" component="p" sx={{ mt: 5 }}>
               Es war mir schon immer ein Herzensanliegen, Menschen in schwierigen Lebenssituationen beizustehen.
-              Dieser innere Antrieb führte mich 2023 zur Ausbildung zur Verhaltenstherapeutin am BFA Berlin, wo ich lerne,
-              sowohl Einzel- als auch Gruppentherapien wirkungsvoll zu gestalten.
             </Typography>
-            <Typography component="p" sx={{ mt: 2 }}>
-              Von 2019 bis 2023 habe ich meinen Master of Science in Klinischer und Gesundheitspsychologie an der
-              Freien Universität Berlin absolviert. Meine Masterarbeit, in der ich mich intensiv mit der
-              Schmerzbewältigung bei Kindern beschäftigte, war ein prägender Meilenstein, der meine fachliche und
-              persönliche Entwicklung nachhaltig beeinflusst hat.
-            </Typography>
-            <Typography component="p" sx={{ mt: 2 }}>
-              Bereits während meines Bachelorstudiums (2011–2019) an der Freien Universität Berlin entwickelte sich
-              meine Leidenschaft für die Psychologie, insbesondere im Bereich der Gesundheitspsychologie und
-              zwischenmenschlichen Beziehungen.
-            </Typography>
+            <Typography component="p" sx={{ mt: 2 }}></Typography>
+            <Typography component="p" sx={{ mt: 2 }}></Typography>
           </section>
           <section>
             <Typography variant="h6" component="h2" sx={{ mt: 5 }}>

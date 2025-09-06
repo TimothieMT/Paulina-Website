@@ -104,7 +104,6 @@ function Navbar() {
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3 }}>
             {[
               { name: 'Kostenübersicht', path: '/pricing' },
-              { name: 'Über mich', path: '/aboutme' },
               { name: 'Leistungen', path: '/services' },
             ].map((page) => (
               <Button
@@ -178,7 +177,6 @@ function Navbar() {
 
               {[
                 { name: 'Leistungen', path: '/services' },
-                { name: 'Über mich', path: '/aboutme' },
                 { name: 'Kostenübersicht', path: '/pricing' },
                 { name: 'Termin vereinbaren', path: '/contact' },
               ].map((page, idx, arr) => (
