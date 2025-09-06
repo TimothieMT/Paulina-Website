@@ -98,7 +98,7 @@ const services = [
   {
     title: 'Angstbewältigung',
     description:
-      'In den Sitzungen zur Angstbewältigung unterstütze ich Sie dabei, Ängste systematisch zu verstehen und zu reduzieren. Erfahren Sie, wie Sie Unsicherheiten überwinden und wieder mehr Lebensfreude sowie Selbstvertrauen gewinnen können.',
+      'In den Sitzungen zur Angstbewältigung unterstütze ich Sie dabei, Ängste systematisch zu verstehen und Schritt für Schritt zu reduzieren. Themenbeispiele sind Prüfungsangst, Lampenfieber oder sozialen Unsicherheiten und andere. Erfahren Sie, wie Sie innere Blockaden überwinden, wieder mehr Selbstvertrauen entwickeln und langfristig mehr Lebensfreude gewinnen können.',
     image: '/angstbewältigung.jpg',
   },
   {
@@ -108,23 +108,23 @@ const services = [
     image: '/familientherapie.jpg',
   },
   {
-    title: 'Hypnose',
-    description:
-      'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
-    image: '/hypnosis.jpg',
-  },
-  {
     title: 'Mutterschaft',
     description:
-      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft gelassen und erfüllt zu erleben.',
+      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft ressourcenreich und erfüllt zu erleben.',
     image: '/park.jpg',
   },
   {
     title: 'Elternschaft',
     description:
-      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Wir unterstützen Sie dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit Ihrem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre.',
+      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Ich unterstützen Sie dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit Ihrem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre.',
     image: '/kids.jpg',
   },
+  {
+    title: 'Hypnose',
+    description:
+        'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
+    image: '/hypnosis.jpg',
+  }
 ];
 
 const Service = () => {

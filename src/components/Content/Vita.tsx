@@ -113,120 +113,55 @@ const Vita = () => {
           }}
         >
           <header>
-            <Typography variant="h4" component="h2" gutterBottom>Über mich</Typography>
+            <Typography variant="h4" component="h2" gutterBottom>
+              Über mich
+            </Typography>
           </header>
 
-          <section aria-labelledby="qualifications">
-            <Typography id="qualifications" component="p" sx={{ mt: 5 }}>
-              Es war mir schon immer ein Herzensanliegen, Menschen in schwierigen Lebenssituationen beizustehen.
-            </Typography>
-            <Typography component="p" sx={{ mt: 2 }}></Typography>
-            <Typography component="p" sx={{ mt: 2 }}></Typography>
-          </section>
           <section>
-            <Typography variant="h6" component="h2" sx={{ mt: 5 }}>
-              Mein therapeutischer Ansatz
+            <Typography component="p" sx={{ mt: 5 }}>
+              Bereits in jungen Jahren verspürte ich den tiefen Wunsch, Psychologin zu werden. Menschen in schwierigen Lebenssituationen zu begleiten und ihnen dabei zu helfen, neue Perspektiven und Wege zu finden, erschien mir stets als eine sinnstiftende und nachhaltige Aufgabe.
             </Typography>
             <Typography component="p" sx={{ mt: 2 }}>
-              Ich bin fest davon überzeugt, dass in jedem Menschen einzigartige Ressourcen schlummern, die es
-              ermöglichen, Herausforderungen zu meistern. Durch die Kombination fundierter verhaltenstherapeutischer
-              Methoden mit systemischen und hypnotherapeutischen Ansätzen begleite ich meine Klient*innen auf ihrem
-              individuellen Weg zu mehr Wohlbefinden. Dieser persönliche Ansatz spiegelt meine Leidenschaft und mein
-              Engagement wider, Menschen in jeder Lebenslage einfühlsam zu unterstützen.
+              Durch den Verlust meiner Sehkraft durfte ich selbst erfahren, wie sehr man an den Herausforderungen des Lebens wachsen kann und welche Kehrseite diese mit sich bringen und dass gerade durch Krisen oftmals die größten Erkenntnisse und Entwicklungsschritte stattfinden können. Diese persönliche Erfahrung hat meinen Berufswunsch nicht nur gefestigt, sondern ihn zu einer inneren Berufung werden lassen.
             </Typography>
-            <Divider sx={{ mt: 5, mb: 2 }} />
+            <Typography component="p" sx={{ mt: 2 }}>
+              Heute, viele Jahre später, arbeite ich als Psychologin mit einer Expertise, die Veränderungsprozesse begleitet, Menschen in ihrem persönlichen Wachstum stärkt, Impulse setzt und ihnen hilft, neuen Handlungsspielraum zu gewinnen. Neben einer fachlich breit gefächerten Expertise mit wissenschaftlicher Evidenz lege ich besonderen Wert auf Authentizität, Wohlwollen, Empathie und echtes Verständnis, Eigenschaften, die für mich die Basis einer vertrauensvollen und heilsamen Zusammenarbeit bilden.
+            </Typography>
           </section>
 
+          <Divider sx={{ mt: 5, mb: 2 }} />
+
           <section>
-            <Typography variant="h6" component="h2" sx={{ mt: 5 }}>
+            <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>
               Weiterbildungen & Zusatzausbildungen
             </Typography>
             <Typography component="p" sx={{ mt: 1 }}>
-              Um meine fachliche Kompetenz zu erweitern und meinen persönlichen Ansatz zu vertiefen, habe ich mich in
-              verschiedenen therapeutischen Methoden weitergebildet:
+              Um meine fachliche Kompetenz als klinische Psychologin zu erweitern und meinen persönlichen Ansatz zu vertiefen, habe ich mich in verschiedenen therapeutischen Methoden weitergebildet:
             </Typography>
-            <Box component="ul" sx={{ listStyle: 'none', pl: 0, m: 0 }}>
+            <Box component="ul" sx={{ listStyle: 'none', pl: 0, m: 0, mt: 2 }}>
               <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Systemische Therapie – mit Fokus auf die Dynamik in Familien- und Paarbeziehungen.
+                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
+                  Systemische Therapie
+                </Typography>
+                <Typography component="span">&nbsp;
+                  mit Fokus auf Einzelpersonen sowie auf die Dynamik in Familien- und Paarbeziehungen, auch im Mehrpersonensetting.
                 </Typography>
               </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Klinische Hypnose – der Einsatz von Trance und Suggestion, um therapeutische Prozesse zu unterstützen.
+              <Box component="li" sx={{ mt: 2 }}>
+                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
+                  Hypnose
+                </Typography>
+                <Typography component="span">&nbsp;
+                  Einsatz von Trance, Suggestion und Interaktion, um therapeutische Prozesse zu unterstützen.
                 </Typography>
               </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Ego-State-Therapie – die Arbeit mit unterschiedlichen Persönlichkeitsanteilen zur Traumabewältigung.
+              <Box component="li" sx={{ mt: 2 }}>
+                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
+                  Teilearbeit
                 </Typography>
-              </Box>
-            </Box>
-          </section>
-
-          <section>
-            <Typography variant="h6" component="h2" sx={{ mt: 3 }}>
-              Berufliche Erfahrung
-            </Typography>
-            <Box component="ul" sx={{ listStyle: 'none', pl: 0, m: 0 }}>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  In der psychotherapeutischen Praxis von Dipl.-Psych. Maria Schnell sammelte ich wertvolle
-                  Praxiserfahrungen.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Durchführung von verhaltenstherapeutischen Einzel- und Gruppensitzungen, die mir halfen, Theorie und
-                  Praxis zu verbinden.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Einsatz klinischer Hypnose bei der Behandlung von Angst- und Belastungsstörungen – ein innovativer
-                  Ansatz, den ich mit Begeisterung verfolge.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Systemische Beratung für Paare und Familien, bei der ich meine empathischen Fähigkeiten
-                  weiterentwickeln konnte.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Ambulante Betreuung bei Pinel Berlin – hier lernte ich, wie wichtig ein ganzheitlicher Ansatz im
-                  Alltag ist.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Unterstützung psychisch erkrankter Menschen im Alltag, was mir zeigte, wie bedeutsam individuelle
-                  Hilfe ist.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Entwicklung von Bewältigungsstrategien und Kriseninterventionen – Erfahrungen, die mich persönlich und
-                  fachlich wachsen ließen.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Forschungspraktikum an der Humboldt-Universität, wo ich die wissenschaftliche Basis meiner
-                  therapeutischen Arbeit vertiefte.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Wissenschaftliche Untersuchungen zur Wirkung von Hypnose auf das Schmerzempfinden – ein spannendes
-                  Feld, das mein Interesse für alternative Therapieansätze weiter beflügelt hat.
-                </Typography>
-              </Box>
-              <Box component="li">
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Mitarbeit an klinischen Studien und Datenauswertungen – hierbei konnte ich meine analytischen
-                  Fähigkeiten und mein Engagement für evidenzbasierte Therapie unter Beweis stellen.
+                <Typography component="span">&nbsp;
+                  die Arbeit mit unterschiedlichen Persönlichkeitsanteilen und inneren Zuständen.
                 </Typography>
               </Box>
             </Box>
