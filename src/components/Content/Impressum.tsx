@@ -212,8 +212,7 @@ const Impressum = () => {
                 Berufshaftpflicht
               </Typography>
               <Typography component="p">
-                Die Berufshaftpflichtversicherung besteht bei der Continentale Landesdirektion, Zellerer GmbH, 81476 München.
-                Geltungsbereich: Deutschland.
+                Die Berufshaftpflichtversicherung besteht bei der Barmenia Allgemeine Versicherungs-AG Hauptverwaltung, Barmenia-Allee 1, 42119 Wuppertal. Geltungsbereich: Deutschland.
               </Typography>
             </Box>
 
