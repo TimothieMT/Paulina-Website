@@ -180,21 +180,23 @@ function MainContactFullWidth() {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische Therapeutin</title>
+        <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische
+          Therapeutin</title>
         <meta
-          name="description"
-          content="Kontaktieren Sie die Psychotherapie-Praxis Lübeck von M.Sc. Psych. Paulina Tolk, systemische Therapeutin (SG). Vereinbaren Sie unkompliziert Ihren Termin für Beratung und Therapie."
+            name="description"
+            content="Kontaktieren Sie die Psychotherapie-Praxis Lübeck von M.Sc. Psych. Paulina Tolk, systemische Therapeutin (SG). Vereinbaren Sie unkompliziert Ihren Termin für Beratung und Therapie."
         />
         <meta
-          name="keywords"
-          content="Psychotherapie Lübeck, systemische Therapeutin Lübeck, Paulina Tolk, Kontakt Psychotherapie, Therapie Lübeck, Beratung Lübeck, Systemische Therapeutin und Beraterin in Lübeck, Systemische Therapeutin"
+            name="keywords"
+            content="Psychotherapie Lübeck, systemische Therapeutin Lübeck, Paulina Tolk, Kontakt Psychotherapie, Therapie Lübeck, Beratung Lübeck, Systemische Therapeutin und Beraterin in Lübeck, Systemische Therapeutin"
         />
+        <link rel="canonical" href="https://www.therapie-tolk.de/contact"/>
         <script type="application/ld+json">
           {`
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "Psychotherapie Praxis Lübeck – Paulina Tolk",
+        "name": "Systemische Therapeutin und Beraterin in Lübeck – Paulina Tolk",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Beckergrube 2",
@@ -206,21 +208,16 @@ function MainContactFullWidth() {
         "email": "therapie.tolk@gmail.com",
         "openingHours": [
           "Mo 11:00-12:00",
-          "Tu 11:00-12:00",
           "Do 11:00-12:00"
-        ],
-        "sameAs": [
-          "https://www.facebook.com/your-profile",
-          "https://www.instagram.com/your-profile"
         ]
       }
     `}
         </script>
       </Helmet>
       <Box
-        component="main"
-        sx={{
-          position: 'relative',
+          component="main"
+          sx={{
+            position: 'relative',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',

@@ -81,14 +81,15 @@ const Vita = () => {
       <Helmet>
         <title>Über mich – Mein Werdegang & Qualifikationen | Systemische Therapeutin und Beraterin in Lübeck</title>
         <meta
-          name="description"
-          content="Ein persönlicher Einblick in meinen Werdegang, Qualifikationen und beruflichen Erfahrungen. Erfahren Sie, wie meine Leidenschaft für Psychotherapie mich geprägt hat."
+            name="description"
+            content="Ein persönlicher Einblick in meinen Werdegang, Qualifikationen und beruflichen Erfahrungen. Erfahren Sie, wie meine Leidenschaft für Psychotherapie mich geprägt hat."
         />
+        <link rel="canonical" href="https://www.therapie-tolk.de/aboutme"/>
       </Helmet>
       <Box
-        component="main"
-        sx={{
-          position: 'relative',
+          component="main"
+          sx={{
+            position: 'relative',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',

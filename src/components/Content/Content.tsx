@@ -100,15 +100,16 @@ const Content = () => {
       <Helmet>
         <title>Systemische Therapie – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
-          name="description"
-          content="Erfahren Sie mehr über den Ansatz der systemischen Therapie, bei der der Mensch als Teil eines größeren sozialen Kontexts betrachtet wird. Optimieren Sie Ihre Beziehungen und Kommunikationsmuster."
+            name="description"
+            content="Erfahren Sie mehr über den Ansatz der systemischen Therapie, bei der der Mensch als Teil eines größeren sozialen Kontexts betrachtet wird. Optimieren Sie Ihre Beziehungen und Kommunikationsmuster."
         />
+        <link rel="canonical" href="https://www.therapie-tolk.de/"/>
       </Helmet>
 
       <Grid
-        container
-        spacing={3}
-        marginBottom={7}
+          container
+          spacing={3}
+          marginBottom={7}
         marginTop={5}
         sx={{
           display: 'flex',

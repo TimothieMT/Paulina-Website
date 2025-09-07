@@ -133,13 +133,14 @@ const Service = () => {
       <Helmet>
         <title>Meine Leistungen – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
-          name="description"
-          content="Entdecken Sie unsere individuellen psychotherapeutischen Leistungen: Psychotherapie, Paartherapie, Persönlichkeitsentwicklung, Angstbewältigung und Familientherapie in Lübeck."
+            name="description"
+            content="Entdecken Sie unsere individuellen psychotherapeutischen Leistungen: Psychotherapie, Paartherapie, Persönlichkeitsentwicklung, Angstbewältigung und Familientherapie in Lübeck."
         />
+        <link rel="canonical" href="https://www.therapie-tolk.de/services"/>
       </Helmet>
       <Box
-        component="section"
-        aria-labelledby="services-heading"
+          component="section"
+          aria-labelledby="services-heading"
         sx={{
           display: 'flex',
           flexDirection: 'column',

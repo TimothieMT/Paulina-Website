@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Helmet } from 'react-helmet';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
@@ -78,13 +77,6 @@ function Navbar() {
 
   return (
     <ThemeProvider theme={customTheme}>
-      <Helmet>
-        <title>Therapie Paulina Tolk – Systemische Therapeutin und Beraterin in Lübeck</title>
-        <meta
-          name="description"
-          content="Individuelle psychotherapeutische Beratung und maßgeschneiderte Behandlung in Lübeck – Therapie Paulina Tolk."
-        />
-      </Helmet>
       <AppBar
         position="static"
         sx={{

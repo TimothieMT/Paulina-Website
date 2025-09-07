@@ -84,6 +84,7 @@ const Impressum = () => {
               name="description"
               content="Impressum – Informationen zur Privatpraxis für Psychotherapie und Coaching von M.Sc. Psych., HP Psych. Paulina Tolk in Lübeck. Alle rechtlichen Angaben im Überblick."
           />
+          <link rel="canonical" href="https://www.therapie-tolk.de/impressum"/>
         </Helmet>
         <Box
             component="main"

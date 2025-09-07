@@ -103,13 +103,14 @@ const Pricing = () => {
       <Helmet>
         <title>Kostenübersicht – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
-          name="description"
-          content="Detaillierte Kostenübersicht zur systemischen Therapie. Erfahren Sie mehr über Honorar, Terminwahrnehmung, Zahlungsziel, Absagefristen und Ausfallhonorare in der Psychotherapie Praxis in Lübeck."
+            name="description"
+            content="Detaillierte Kostenübersicht zur systemischen Therapie. Erfahren Sie mehr über Honorar, Terminwahrnehmung, Zahlungsziel, Absagefristen und Ausfallhonorare in der Psychotherapie Praxis in Lübeck."
         />
+        <link rel="canonical" href="https://www.therapie-tolk.de/pricing"/>
       </Helmet>
       <Box
-        component="section"
-        aria-labelledby="overview-heading"
+          component="section"
+          aria-labelledby="overview-heading"
         sx={{
           position: 'relative',
           display: 'flex',
