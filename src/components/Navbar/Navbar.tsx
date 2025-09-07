@@ -79,7 +79,7 @@ function Navbar() {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Therapie Paulina Tolk – Psychotherapie in Lübeck</title>
+        <title>Therapie Paulina Tolk – Systemische Therapeutin und Beraterin in Lübeck</title>
         <meta
           name="description"
           content="Individuelle psychotherapeutische Beratung und maßgeschneiderte Behandlung in Lübeck – Therapie Paulina Tolk."

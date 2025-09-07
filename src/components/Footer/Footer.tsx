@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet';
 import { Box, Typography, Link, Stack, useMediaQuery, useTheme } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
@@ -62,20 +61,13 @@ const Footer = () => {
 
   return (
     <ThemeProvider theme={customTheme}>
-    <Helmet>
-        <title>Therapie Paulina Tolk – Footer</title>
-        <meta
-          name="description"
-          content="Footer der Website von Therapie Paulina Tolk – Psychotherapie in Lübeck. Alle Rechte vorbehalten."
-        />
-      </Helmet>
       <Box
         component="footer"
         position="sticky"
         marginTop={3}
         sx={{
           width: '100%',
-          height: '150px', // Feste Höhe
+          height: '150px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center'

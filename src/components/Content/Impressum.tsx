@@ -79,7 +79,7 @@ const Impressum = () => {
   return (
       <ThemeProvider theme={customTheme}>
         <Helmet>
-          <title>Impressum – Psychotherapie Praxis Lübeck | Paulina Tolk</title>
+          <title>Impressum – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
           <meta
               name="description"
               content="Impressum – Informationen zur Privatpraxis für Psychotherapie und Coaching von M.Sc. Psych., HP Psych. Paulina Tolk in Lübeck. Alle rechtlichen Angaben im Überblick."

@@ -101,7 +101,7 @@ const Pricing = () => {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Kostenübersicht – Psychotherapie in Lübeck | Paulina Tolk</title>
+        <title>Kostenübersicht – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
           content="Detaillierte Kostenübersicht zur systemischen Therapie. Erfahren Sie mehr über Honorar, Terminwahrnehmung, Zahlungsziel, Absagefristen und Ausfallhonorare in der Psychotherapie Praxis in Lübeck."

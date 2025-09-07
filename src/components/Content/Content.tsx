@@ -98,7 +98,7 @@ const Content = () => {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Systemische Therapie – Psychotherapie in Lübeck | Paulina Tolk</title>
+        <title>Systemische Therapie – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
           content="Erfahren Sie mehr über den Ansatz der systemischen Therapie, bei der der Mensch als Teil eines größeren sozialen Kontexts betrachtet wird. Optimieren Sie Ihre Beziehungen und Kommunikationsmuster."

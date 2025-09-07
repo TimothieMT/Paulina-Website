@@ -131,7 +131,7 @@ const Service = () => {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Meine Leistungen – Psychotherapie in Lübeck | Paulina Tolk</title>
+        <title>Meine Leistungen – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
           content="Entdecken Sie unsere individuellen psychotherapeutischen Leistungen: Psychotherapie, Paartherapie, Persönlichkeitsentwicklung, Angstbewältigung und Familientherapie in Lübeck."

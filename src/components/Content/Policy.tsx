@@ -86,7 +86,7 @@ const Policy = () => {
   return (
     <ThemeProvider theme={customTheme}>
     <Helmet>
-        <title>Datenschutzerklärung – Psychotherapie Praxis Lübeck | Paulina Tolk</title>
+        <title>Datenschutzerklärung –Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
           name="description"
           content="Lesen Sie die Datenschutzerklärung der Psychotherapie Praxis in Lübeck von M.Sc. Psych., HP Psych. Paulina Tolk. Alle Informationen zum Datenschutz und zur Datenverarbeitung finden Sie hier."

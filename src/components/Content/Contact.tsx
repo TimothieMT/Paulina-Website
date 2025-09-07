@@ -180,14 +180,14 @@ function MainContactFullWidth() {
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
-        <title>Kontakt – Psychotherapie Lübeck | Paulina Tolk, systemische Therapeutin</title>
+        <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische Therapeutin</title>
         <meta
           name="description"
           content="Kontaktieren Sie die Psychotherapie-Praxis Lübeck von M.Sc. Psych. Paulina Tolk, systemische Therapeutin (SG). Vereinbaren Sie unkompliziert Ihren Termin für Beratung und Therapie."
         />
         <meta
           name="keywords"
-          content="Psychotherapie Lübeck, systemische Therapeutin Lübeck, Paulina Tolk, Kontakt Psychotherapie, Therapie Lübeck, Beratung Lübeck"
+          content="Psychotherapie Lübeck, systemische Therapeutin Lübeck, Paulina Tolk, Kontakt Psychotherapie, Therapie Lübeck, Beratung Lübeck, Systemische Therapeutin und Beraterin in Lübeck, Systemische Therapeutin"
         />
         <script type="application/ld+json">
           {`
