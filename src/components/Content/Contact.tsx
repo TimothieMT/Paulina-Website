@@ -255,28 +255,34 @@ function MainContactFullWidth() {
                   Kontakt
                 </Typography>
                 <Typography component="p">
-                  Nun ist der Zeitpunkt für Veränderung gekommen! Kontaktieren Sie mich gerne.
+                  Jetzt ist der richtige Moment für positive Veränderungen! Nehmen Sie unverbindlich Kontakt mit mir auf – ich freue mich, von Ihnen zu hören.
                 </Typography>
                 <Typography component="p">
-                  Für akute Fälle halte ich zeitnahe Termine frei, da es mir am Herzen liegt, dass jeder mit seinen Anliegen gesehen wird und ein Impuls gegen die lange Wartezeit gesetzt wird. Weisen Sie in diesem Fall bitte auf die Dringlichkeit hin.
+                  Für dringende Anliegen halte ich kurzfristige Termine bereit, da mir schnelle Unterstützung besonders wichtig ist. Bitte weisen Sie bei Ihrer Anfrage auf die Dringlichkeit hin, damit ich entsprechend reagieren kann.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
                   <Typography component="p">
-                    Telefonisch erreichen Sie mich zu meinen Sprechzeiten. Diese sind wie folgt:
+                    Telefonisch erreichen Sie mich während meiner Sprechzeiten:
                   </Typography>
                   <Box component="ul" p={3} sx={{ listStyleType: 'none', pl: 0, m: 0 }}>
                     <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Montag: 11 - 12 Uhr</Typography>
+                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>
+                        Montag von 11:00–12:00 Uhr
+                      </Typography>
                     </Box>
                     <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>Donnerstag: 11 - 12 Uhr</Typography>
+                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>
+                        Donnerstag von 11:00–12:00 Uhr
+                      </Typography>
                     </Box>
                   </Box>
                   <Typography component="p">
-                    Alternativ können Sie mir jederzeit eine Terminanfrage per Mailbox oder E-Mail stellen.
+                    Außerhalb dieser Zeiten können Sie mir jederzeit eine Nachricht auf der Mailbox oder per E-Mail zukommen lassen.
                   </Typography>
                 </Box>
-                <Typography component="p">Ich freue mich auf Sie.</Typography>
+                <Typography component="p">
+                  Ich freue mich darauf, Sie kennenzulernen!
+                </Typography>
               </Box>
 
               <Box sx={{ mb: 4 }}>
@@ -346,10 +352,7 @@ function MainContactFullWidth() {
                     Standort
                   </Typography>
                   <Typography component="p">
-                    Meine Praxis befindet sich an der Ecke Beckergrube - Breite Straße in unmittelbarer Nachbarschaft
-                    der Fußgängerzone Lübeck und des Stadttheaters im dritten Stockwerk mit Blick auf die Lübecker
-                    Marienkirche. Die Praxis ist barrierearm; Sie müssen 5 Stufen im Eingangsbereich überwinden und
-                    können dann den Aufzug hinter der Glastür auf der rechten Seite im Treppenhaus nehmen.
+                    Meine Praxis finden Sie an der Ecke Beckergrube / Breite Straße – direkt in der Nähe der Lübecker Fußgängerzone und des Stadttheaters. Sie erreichen mich im dritten Stock mit Ausblick auf die Marienkirche. Die Räumlichkeiten sind barrierearm: Sie überwinden lediglich fünf Stufen im Eingangsbereich, dann steht Ihnen ein Aufzug (rechts hinter der Glastür) zur Verfügung.
                   </Typography>
                 </Box>
               </Box>
