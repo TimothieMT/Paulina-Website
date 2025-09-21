@@ -13,6 +13,7 @@ import {
 import { styled } from '@mui/material/styles';
 import Grid2 from '@mui/material/Grid2';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Paper from "@mui/material/Paper";
 
 const customTheme = createTheme({
   typography: {
@@ -101,6 +102,15 @@ interface ContactApiResponse {
   success?: boolean;
   message?: string;
 }
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+  border: 'none',
+}));
 
 function MainContactFullWidth() {
   const [success, setSuccess] = useState(false);
@@ -261,6 +271,20 @@ function MainContactFullWidth() {
                   Für dringende Anliegen halte ich kurzfristige Termine bereit, da mir schnelle Unterstützung besonders wichtig ist. Bitte weisen Sie bei Ihrer Anfrage auf die Dringlichkeit hin, damit ich entsprechend reagieren kann.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
+                  <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', p: 0, mb: 2 }}>
+                    <Box
+                        component="img"
+                        src="/titelzwei.jpg"
+                        alt="Porträt einer lächelnden Frau mit langen blonden Haaren und Brille, die in einem Büro vor einem Fenster sitzt."
+                        sx={{
+                          width: '100%',
+                          aspectRatio: '14/10', // Beispiel: Seitenverhältnis flacher machen
+                          objectFit: 'contain',
+                          borderRadius: '6px',
+                          display: 'block',
+                        }}
+                    />
+                  </Item>
                   <Typography component="p">
                     Telefonisch erreichen Sie mich während meiner Sprechzeiten:
                   </Typography>

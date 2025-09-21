@@ -135,7 +135,7 @@ const Vita = () => {
                     alt="Porträt einer lächelnden Frau mit langen blonden Haaren und Brille, die in einem Büro vor einem Fenster sitzt."
                     sx={{
                       width: '100%',
-                      aspectRatio: '16/8', // Beispiel: Seitenverhältnis flacher machen
+                      aspectRatio: '16/10', // Beispiel: Seitenverhältnis flacher machen
                       objectFit: 'cover',
                       borderRadius: '6px',
                       display: 'block',
@@ -162,6 +162,9 @@ const Vita = () => {
           <section>
             <Typography variant="h6" component="h2" sx={{ mt: 3, mb: 1 }}>
               Weiterbildungen & Zusatzausbildungen
+            </Typography>
+            <Typography component="p" sx={{ mt: 1 }}>
+              Ich habe sowohl im Bachelor- als auch im Masterstudium Psychologie an der Elite Universität FU Berlin studiert.
             </Typography>
             <Typography component="p" sx={{ mt: 1 }}>
               Um meine fachliche Kompetenz als klinische Psychologin zu erweitern und meinen persönlichen Ansatz zu vertiefen, habe ich mich in verschiedenen therapeutischen Methoden weitergebildet:

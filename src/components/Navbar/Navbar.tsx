@@ -95,6 +95,7 @@ function Navbar() {
         >
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3 }}>
             {[
+              { name: 'Startseite', path: '/' },
               { name: 'Über mich', path: '/aboutme' },
               { name: 'Leistungen', path: '/services' },
               { name: 'Kostenübersicht', path: '/pricing' },
@@ -169,6 +170,7 @@ function Navbar() {
             >
 
               {[
+                { name: 'Startseite', path: '/' },
                 { name: 'Leistungen', path: '/services' },
                 { name: 'Über mich', path: '/aboutme' },
                 { name: 'Kostenübersicht', path: '/pricing' },
