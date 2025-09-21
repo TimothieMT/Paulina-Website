@@ -117,10 +117,6 @@ const Impressum = () => {
               Impressum
             </Typography>
 
-            <Typography component="p" sx={{ mb: 3 }}>
-              Angaben gemäß § 5 TMG
-            </Typography>
-
             <Typography component="p">
               Privatpraxis für Psychotherapie und Coaching, zugelassen zur Psychotherapie nach dem Heilpraktikergesetz
             </Typography>

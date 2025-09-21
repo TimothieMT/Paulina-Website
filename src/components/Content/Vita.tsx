@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet';
 import { Box, Divider, Typography } from '@mui/material';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import {createTheme, styled, ThemeProvider} from '@mui/material/styles';
+import Paper from "@mui/material/Paper";
 
 const customTheme = createTheme({
   typography: {
@@ -75,6 +76,15 @@ const customTheme = createTheme({
   },
 });
 
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: theme.palette.text.secondary,
+  border: 'none',
+}));
+
 const Vita = () => {
   return (
     <ThemeProvider theme={customTheme}>
@@ -114,9 +124,25 @@ const Vita = () => {
           }}
         >
           <header>
-            <Typography variant="h4" component="h2" gutterBottom>
-              Über mich
-            </Typography>
+            <>
+              <Typography variant="h4" component="h2" gutterBottom>
+                Über mich
+              </Typography>
+              <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', p: 0 }}>
+                <Box
+                    component="img"
+                    src="/uebermich.jpg"
+                    alt="Porträt einer lächelnden Frau mit langen blonden Haaren und Brille, die in einem Büro vor einem Fenster sitzt."
+                    sx={{
+                      width: '100%',
+                      aspectRatio: '16/8', // Beispiel: Seitenverhältnis flacher machen
+                      objectFit: 'cover',
+                      borderRadius: '6px',
+                      display: 'block',
+                    }}
+                />
+              </Item>
+            </>
           </header>
 
           <section>

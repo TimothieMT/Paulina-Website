@@ -95,9 +95,9 @@ function Navbar() {
         >
           <Box sx={{ display: { xs: 'none', md: 'flex' }, gap: 3 }}>
             {[
-              { name: 'Kostenübersicht', path: '/pricing' },
               { name: 'Über mich', path: '/aboutme' },
               { name: 'Leistungen', path: '/services' },
+              { name: 'Kostenübersicht', path: '/pricing' },
             ].map((page) => (
               <Button
                 key={page.name}

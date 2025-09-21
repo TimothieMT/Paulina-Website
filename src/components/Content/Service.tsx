@@ -110,7 +110,7 @@ const services = [
   {
     title: 'Mutterschaft',
     description:
-      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Unsere Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft ressourcenreich und erfüllt zu erleben.',
+      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Meine Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft ressourcenreich und erfüllt zu erleben.',
     image: '/park.jpg',
   },
   {

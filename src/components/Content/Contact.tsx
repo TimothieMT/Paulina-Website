@@ -255,7 +255,7 @@ function MainContactFullWidth() {
                   Kontakt
                 </Typography>
                 <Typography component="p">
-                  Jetzt ist der richtige Moment für positive Veränderungen! Nehmen Sie unverbindlich Kontakt mit mir auf – ich freue mich, von Ihnen zu hören.
+                  Jetzt ist der richtige Moment für positive Veränderungen! Nehmen Sie unverbindlich Kontakt mit mir auf ich freue mich, von Ihnen zu hören.
                 </Typography>
                 <Typography component="p">
                   Für dringende Anliegen halte ich kurzfristige Termine bereit, da mir schnelle Unterstützung besonders wichtig ist. Bitte weisen Sie bei Ihrer Anfrage auf die Dringlichkeit hin, damit ich entsprechend reagieren kann.
