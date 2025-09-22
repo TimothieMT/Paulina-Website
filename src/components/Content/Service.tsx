@@ -122,7 +122,7 @@ const services = [
   {
     title: 'Hypnose',
     description:
-        'Der Himmel mit vielen weißen Schäfchenwolken, die dicht aneinandergereiht über das Blau des Himmels ziehen.',
+        'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
     image: '/clouds-4811772_1280.jpg',
   }
 ];
