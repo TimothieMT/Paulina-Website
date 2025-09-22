@@ -132,7 +132,7 @@ const Vita = () => {
                 <Box
                     component="img"
                     src="/uebermich.jpg"
-                    alt="Porträt einer lächelnden Frau mit langen blonden Haaren und Brille, die in einem Büro vor einem Fenster sitzt."
+                    alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
                     sx={{
                       width: '100%',
                       aspectRatio: '16/10', // Beispiel: Seitenverhältnis flacher machen

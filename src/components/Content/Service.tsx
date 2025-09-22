@@ -122,8 +122,8 @@ const services = [
   {
     title: 'Hypnose',
     description:
-        'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
-    image: '/hypnosis.jpg',
+        'Der Himmel mit vielen weißen Schäfchenwolken, die dicht aneinandergereiht über das Blau des Himmels ziehen.',
+    image: '/clouds-4811772_1280.jpg',
   }
 ];
 
@@ -187,7 +187,19 @@ const Service = () => {
                   alt={service.title}
                 />
                 <CardContent>
-                  <Typography gutterBottom variant="body3" component="div">
+                  <Typography
+                      gutterBottom
+                      variant="body3"
+                      component="div"
+                      sx={{
+                        wordBreak: 'break-word',
+                        whiteSpace: 'normal',
+                        fontSize: { xs: '1.1rem', sm: '1.5rem' },
+                        lineHeight: 1.3,
+                        minHeight: { xs: 0, sm: 'unset' },
+                        textAlign: 'left',
+                      }}
+                  >
                     {service.title}
                   </Typography>
                   <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -196,6 +208,8 @@ const Service = () => {
                 </CardContent>
               </Card>
             ))}
+            <Typography component="p" textAlign={'center'}>
+              Unabhängig von Ihrem individuellen Anliegen dürfen Sie sich vertrauensvoll an mich wenden. Ihr Thema ist bei mir willkommen und wird mit Wertschätzung und Professionalität und Offenheit behandelt.            </Typography>
           </Grid>
         </Box>
       </Box>

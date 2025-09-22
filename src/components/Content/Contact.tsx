@@ -275,10 +275,10 @@ function MainContactFullWidth() {
                     <Box
                         component="img"
                         src="/titelzwei.jpg"
-                        alt="Porträt einer lächelnden Frau mit langen blonden Haaren und Brille, die in einem Büro vor einem Fenster sitzt."
+                        alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
                         sx={{
                           width: '100%',
-                          aspectRatio: '14/10', // Beispiel: Seitenverhältnis flacher machen
+                          aspectRatio: '14/10',
                           objectFit: 'contain',
                           borderRadius: '6px',
                           display: 'block',
