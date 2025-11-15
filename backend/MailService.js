@@ -18,6 +18,9 @@ if (missing.length) {
   console.error(`[startup] Fehlende ENV Variablen: ${missing.join(', ')}`);
 }
 
+// Optional verbose logging for mail transport when debugging
+const DEBUG_EMAIL = (process.env.DEBUG_EMAIL || '').toLowerCase() === 'true';
+
 // Create reusable transporter using SMTP (recommended for Gmail App Passwords)
 const transporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
@@ -27,6 +30,7 @@ const transporter = nodemailer.createTransport({
     user: process.env.GMAIL_USER,
     pass: process.env.GMAIL_APP_PASSWORD,
   },
+  logger: DEBUG_EMAIL,
 });
 
 // Verify connection on startup for clearer diagnostics
@@ -44,7 +48,7 @@ app.post('/api/contact', async (req, res) => {
   const { name, email, message } = req.body;
 
   const mailOptions = {
-    from: process.env.GMAIL_USER,
+    from: `Therapie Tolk <${process.env.GMAIL_USER}>`,
     replyTo: email,
     to: process.env.GMAIL_USER,
     subject: `Neue Kontaktanfrage von ${name}`,
@@ -55,8 +59,24 @@ app.post('/api/contact', async (req, res) => {
     await transporter.sendMail(mailOptions);
     res.status(200).json({ success: true, message: 'E-Mail erfolgreich gesendet!' });
   } catch (error) {
-    console.error('Mailfehler:', error?.message || error);
-    res.status(500).json({ success: false, message: 'Fehler beim Senden der E-Mail.' });
+    console.error('Mailfehler:', {
+      message: error?.message,
+      code: error?.code,
+      response: error?.response,
+      responseCode: error?.responseCode,
+      command: error?.command,
+    });
+    const base = { success: false, message: 'Fehler beim Senden der E-Mail.' };
+    if (DEBUG_EMAIL) {
+      base.error = {
+        message: error?.message,
+        code: error?.code,
+        response: error?.response,
+        responseCode: error?.responseCode,
+        command: error?.command,
+      };
+    }
+    res.status(500).json(base);
   }
 });
 
