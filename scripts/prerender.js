@@ -54,6 +54,17 @@ const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact
   }
 
   await browser.close();
-  // shut down preview
-  preview.kill('SIGINT');
+
+  // Gracefully shut down the preview server and wait for exit
+  const killProcess = (child, timeoutMs = 5000) => new Promise((resolve) => {
+    let resolved = false;
+    const done = () => { if (!resolved) { resolved = true; resolve(); } };
+    child.once('exit', done);
+    child.once('close', done);
+    try { child.kill('SIGTERM'); } catch {}
+    setTimeout(() => { try { child.kill('SIGKILL'); } catch {} }, timeoutMs);
+    setTimeout(done, timeoutMs + 500);
+  });
+
+  await killProcess(preview);
 })();
