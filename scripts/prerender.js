@@ -37,7 +37,10 @@ const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact
 
   await waitForPort(port, host);
 
-  const browser = await puppeteer.launch({ headless: 'new' });
+  const browser = await puppeteer.launch({
+    headless: 'new',
+    args: ['--no-sandbox', '--disable-setuid-sandbox']
+  });
   const page = await browser.newPage();
 
   for (const route of routes) {
