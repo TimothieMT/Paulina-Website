@@ -1,0 +1,56 @@
+import fs from 'fs';
+import path from 'path';
+import net from 'net';
+import { spawn } from 'child_process';
+import puppeteer from 'puppeteer';
+
+const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact', '/policy', '/services'];
+
+(async () => {
+  const distDir = path.resolve('dist');
+  const host = '127.0.0.1';
+  const port = 4173;
+  const base = `http://${host}:${port}`;
+
+  // start vite preview serving the dist directory
+  const preview = spawn('npx', ['vite', 'preview', '--strictPort', '--port', String(port), '--host', host], {
+    stdio: 'inherit',
+    env: process.env,
+  });
+
+  const waitForPort = (p, h, timeoutMs = 15000) => new Promise((resolve, reject) => {
+    const start = Date.now();
+    const tryOnce = () => {
+      const socket = new net.Socket();
+      socket.setTimeout(2000);
+      socket.once('connect', () => { socket.destroy(); resolve(true); });
+      socket.once('timeout', () => { socket.destroy(); retry(); });
+      socket.once('error', () => { socket.destroy(); retry(); });
+      socket.connect(p, h);
+    };
+    const retry = () => {
+      if (Date.now() - start > timeoutMs) return reject(new Error('Timed out waiting for preview server'));
+      setTimeout(tryOnce, 200);
+    };
+    tryOnce();
+  });
+
+  await waitForPort(port, host);
+
+  const browser = await puppeteer.launch({ headless: 'new' });
+  const page = await browser.newPage();
+
+  for (const route of routes) {
+    const url = `${base}${route}`;
+    await page.goto(url, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('#root');
+    const html = await page.content();
+    const fileName = route === '/' ? 'index.html' : `${route.replace(/^\//,'')}.html`;
+    fs.writeFileSync(path.join(distDir, fileName), html);
+    console.log('Prerendered:', fileName);
+  }
+
+  await browser.close();
+  // shut down preview
+  preview.kill('SIGINT');
+})();

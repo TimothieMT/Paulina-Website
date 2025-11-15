@@ -104,6 +104,19 @@ const Content = () => {
               content="Erfahren Sie mehr über den Ansatz der systemischen Therapie, bei der der Mensch als Teil eines größeren sozialen Kontexts betrachtet wird. Optimieren Sie Ihre Beziehungen und Kommunikationsmuster."
           />
           <link rel="canonical" href="https://www.therapie-tolk.de/" />
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: "Systemische Therapie Paulina Tolk",
+              url: "https://www.therapie-tolk.de/",
+              image: "https://www.therapie-tolk.de/titelbild.jpg",
+              areaServed: "Lübeck und Online",
+              priceRange: "€€",
+              description:
+                "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
+            })}
+          </script>
         </Helmet>
 
         <Grid

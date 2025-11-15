@@ -1,11 +1,28 @@
-# dependencies
-/node_modules
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# All Webstorm
-.idea
+# Build output
+dist/
+build/
 
-# All VSCode
-.vscode
+# Cache
+.cache/
+.next/
+out/
+.temp/
+*.log
 
-# Environment variables
-.env
+# NPM user files
+.npm/
+.update-notifier-last-checked
+
+# IDE settings
+.vscode/
+.idea/
+
+# Misc
+.DS_Store
+.env*
