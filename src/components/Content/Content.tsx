@@ -117,6 +117,8 @@ const Content = () => {
                 "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
             })}
           </script>
+          {/* Preload the LCP hero image on the homepage */}
+          <link rel="preload" as="image" href="/titelbild.jpg" fetchpriority="high"/>
         </Helmet>
 
         <Grid
@@ -131,19 +133,25 @@ const Content = () => {
         >
           <Grid size={{ xs: 12, md: 6 }} alignContent={'center'} padding={0}>
             <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', padding: 0 }}>
-              <Box
+              <picture>
+                <source type="image/avif" srcSet="/optimized/forestBeach-800.avif 800w, /optimized/forestBeach-1200.avif 1200w, /optimized/forestBeach-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
+                <source type="image/webp" srcSet="/optimized/forestBeach-800.webp 800w, /optimized/forestBeach-1200.webp 1200w, /optimized/forestBeach-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
+                <Box
                   component="img"
                   src="/forestBeach.jpg"
                   alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                  height={{ xs: 'auto', md: '700px' }}
+                  loading="lazy"
+                  decoding="async"
                   sx={{
                     width: '100%',
+                    aspectRatio: '3 / 2',
                     borderTopLeftRadius: '6px',
                     borderTopRightRadius: '6px',
                     borderBottomRightRadius: 0,
                     borderBottomLeftRadius: '6px',
                   }}
-              />
+                />
+              </picture>
             </Item>
           </Grid>
           <Grid
@@ -222,20 +230,27 @@ const Content = () => {
           </Grid>
           <Grid size={{ xs: 12, md: 6 }} alignContent={'center'} marginBottom={2} marginTop={1}>
             <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', padding: 0 }}>
-              <Box
+              <picture>
+                <source type="image/avif" srcSet="/optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
+                <source type="image/webp" srcSet="/optimized/titelbild-800.webp 800w, /optimized/titelbild-1200.webp 1200w, /optimized/titelbild-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
+                <Box
                   component="img"
                   src="/titelbild.jpg"
                   alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                  height={{ xs: 'auto', md: '800px' }}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                   sx={{
                     width: '100%',
+                    aspectRatio: '3 / 2',
                     objectFit: 'cover',
                     borderTopLeftRadius: 0,
                     borderTopRightRadius: '6px',
                     borderBottomRightRadius: '6px',
                     borderBottomLeftRadius: '6px',
                   }}
-              />
+                />
+              </picture>
             </Item>
           </Grid>
         </Grid>

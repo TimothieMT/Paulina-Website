@@ -129,18 +129,24 @@ const Vita = () => {
                 Über mich
               </Typography>
               <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', p: 0 }}>
-                <Box
-                    component="img"
-                    src="/uebermich.jpg"
-                    alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
-                    sx={{
-                      width: '100%',
-                      aspectRatio: '16/10', // Beispiel: Seitenverhältnis flacher machen
-                      objectFit: 'cover',
-                      borderRadius: '6px',
-                      display: 'block',
-                    }}
-                />
+                <picture>
+                  <source type="image/avif" srcSet="/optimized/uebermich-800.avif 800w, /optimized/uebermich-1200.avif 1200w, /optimized/uebermich-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 90vw" />
+                  <source type="image/webp" srcSet="/optimized/uebermich-800.webp 800w, /optimized/uebermich-1200.webp 1200w, /optimized/uebermich-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 90vw" />
+                  <Box
+                      component="img"
+                      src="/uebermich.jpg"
+                      alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
+                      loading="lazy"
+                      decoding="async"
+                      sx={{
+                        width: '100%',
+                        aspectRatio: '16/10',
+                        objectFit: 'cover',
+                        borderRadius: '6px',
+                        display: 'block',
+                      }}
+                  />
+                </picture>
               </Item>
             </>
           </header>

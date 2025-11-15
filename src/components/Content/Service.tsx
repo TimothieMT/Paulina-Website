@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet';
-import { Box, Typography, Card, CardMedia, CardContent } from '@mui/material';
+import { Box, Typography, Card, CardContent } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 
@@ -128,6 +128,26 @@ const services = [
 ];
 
 const Service = () => {
+  const ResponsiveCardImage = ({ image, alt }: { image: string; alt: string }) => {
+    const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
+    return (
+      <Box sx={{ width: '100%', height: 200, overflow: 'hidden', borderTopLeftRadius: '4px', borderTopRightRadius: '4px' }}>
+        <picture>
+          <source
+            type="image/avif"
+            srcSet={`/optimized/${base}-400.avif 400w, /optimized/${base}-800.avif 800w, /optimized/${base}-1200.avif 1200w`}
+            sizes="(min-width: 900px) 400px, 90vw"
+          />
+          <source
+            type="image/webp"
+            srcSet={`/optimized/${base}-400.webp 400w, /optimized/${base}-800.webp 800w, /optimized/${base}-1200.webp 1200w`}
+            sizes="(min-width: 900px) 400px, 90vw"
+          />
+          <Box component="img" src={image} alt={alt} loading="lazy" decoding="async" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        </picture>
+      </Box>
+    );
+  };
   return (
     <ThemeProvider theme={customTheme}>
       <Helmet>
@@ -180,12 +200,7 @@ const Service = () => {
           >
             {services.map((service, index) => (
               <Card sx={{ maxWidth: 450, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
-                <CardMedia
-                  component="img"
-                  height="200"
-                  image={service.image}
-                  alt={service.title}
-                />
+                <ResponsiveCardImage image={service.image} alt={service.title} />
                 <CardContent>
                   <Typography
                       gutterBottom

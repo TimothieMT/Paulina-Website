@@ -431,18 +431,25 @@ function MainContactFullWidth() {
           underline="none"
           target={'_blank'}
         >
-          <Box
-            component="img"
-            src="/place.png"
-            alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-            sx={{
-              width: '80vw',
-              height: '600px',
-              objectFit: 'cover',
-              borderRadius: 4,
-              border: '1px solid #85ab7f',
-            }}
-          />
+          <picture>
+            <source type="image/avif" srcSet="/optimized/place-800.avif 800w, /optimized/place-1200.avif 1200w, /optimized/place-1600.avif 1600w" sizes="80vw" />
+            <source type="image/webp" srcSet="/optimized/place-800.webp 800w, /optimized/place-1200.webp 1200w, /optimized/place-1600.webp 1600w" sizes="80vw" />
+            <Box
+              component="img"
+              src="/place.png"
+              alt="Praxisstandort Karte – Beckergrube 2, Lübeck"
+              loading="lazy"
+              decoding="async"
+              sx={{
+                width: '80vw',
+                height: '600px',
+                objectFit: 'cover',
+                borderRadius: 4,
+                border: '1px solid #85ab7f',
+                display: 'block',
+              }}
+            />
+          </picture>
         </MuiLink>
       </Box>
     </ThemeProvider>

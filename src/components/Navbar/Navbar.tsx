@@ -129,7 +129,9 @@ function Navbar() {
                     component="img"
                     src="/Logo.png"
                     alt="Logo"
-                    sx={{ width: isSmallScreen ? '250px' : '400px', height: 'auto' }}
+                    loading="eager"
+                    decoding="async"
+                    sx={{ width: isSmallScreen ? '250px' : '400px', height: 'auto', aspectRatio: '4 / 1' }}
                 />
               </Link>
             </Box>
