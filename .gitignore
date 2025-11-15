@@ -41,3 +41,6 @@ Thumbs.db
 .env.development
 .env.production
 .env.test
+
+# Local deployment scripts (keep server-only helpers out of VCS)
+scripts/deploy.sh
