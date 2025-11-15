@@ -16,6 +16,8 @@ tmp/
 .next/
 out/
 .temp/
+.npm-cache/
+backend/.npm-cache/
 .eslintcache
 .stylelintcache
 *.log
