@@ -12,82 +12,9 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Grid2 from '@mui/material/Grid2';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
 import Paper from "@mui/material/Paper";
 
-const customTheme = createTheme({
-  typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    p: {
-      fontFamily: 'thin, sans-serif',
-      fontSize: '0.8rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body1: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    subtitle1: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body2: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body3: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    }
-  },
-});
-
+// Theme is provided globally via ThemeProvider in index.tsx
 const CleanGrid = styled(Grid2, {
   shouldForwardProp: (prop) => prop !== 'item',
 })({});
@@ -188,7 +115,7 @@ function MainContactFullWidth() {
   };
 
   return (
-    <ThemeProvider theme={customTheme}>
+    <>
       <Helmet>
         <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische
           Therapeutin</title>
@@ -452,7 +379,7 @@ function MainContactFullWidth() {
           </picture>
         </MuiLink>
       </Box>
-    </ThemeProvider>
+    </>
   );
 }
 

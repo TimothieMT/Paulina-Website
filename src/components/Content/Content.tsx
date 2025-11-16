@@ -3,87 +3,8 @@ import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+// Theme is provided globally via ThemeProvider in index.tsx
 
-const customTheme = createTheme({
-  typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    p: {
-      fontFamily: 'thin, sans-serif',
-      fontSize: '0.8rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body1: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    subtitle1: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body2: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body3: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    body4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-  },
-});
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -96,7 +17,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 const Content = () => {
   return (
-      <ThemeProvider theme={customTheme}>
+      <>
         <Helmet>
           <title>Systemische Therapie – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
           <meta
@@ -118,7 +39,7 @@ const Content = () => {
             })}
           </script>
           {/* Preload the LCP hero image on the homepage */}
-          <link rel="preload" as="image" href="/titelbild.jpg" fetchpriority="high"/>
+          <link rel="preload" as="image" href="/titelbild.jpg" fetchPriority="high"/>
         </Helmet>
 
         <Grid
@@ -254,7 +175,7 @@ const Content = () => {
             </Item>
           </Grid>
         </Grid>
-      </ThemeProvider>
+      </>
   );
 };
 

@@ -3,78 +3,6 @@ import { Box, Divider, Typography } from '@mui/material';
 import {createTheme, styled, ThemeProvider} from '@mui/material/styles';
 import Paper from "@mui/material/Paper";
 
-const customTheme = createTheme({
-  typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    },
-    p: {
-      fontFamily: 'thin, sans-serif',
-      fontSize: '0.8rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body1: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    subtitle1: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body2: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-    },
-    body3: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 3,
-      lineHeight: 1.5,
-      color: '#85ab7f',
-    }
-  },
-});
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -87,7 +15,7 @@ const Item = styled(Paper)(({ theme }) => ({
 
 const Vita = () => {
   return (
-    <ThemeProvider theme={customTheme}>
+    <>
       <Helmet>
         <title>Über mich – Mein Werdegang & Qualifikationen | Systemische Therapeutin und Beraterin in Lübeck</title>
         <meta
@@ -204,7 +132,7 @@ const Vita = () => {
           </section>
         </Box>
       </Box>
-    </ThemeProvider>
+    </>
   );
 };
 

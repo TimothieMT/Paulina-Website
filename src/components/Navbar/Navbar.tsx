@@ -10,57 +10,8 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import { Link } from 'react-router-dom';
 import { useMediaQuery, useTheme } from '@mui/material';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
 
-const customTheme = createTheme({
-  typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-    },
-    h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-    },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-    },
-    p: {
-      fontFamily: 'thin, sans-serif',
-      fontSize: '0.8rem',
-      color: '#737373',
-    },
-    body1: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-    },
-    subtitle1: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.1rem',
-      color: '#737373',
-    },
-    body2: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-    },
-    body3: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1rem',
-      color: '#85ab7f',
-    }
-  },
-});
+// Using global theme via ThemeProvider at the app root
 
 function Navbar() {
   const theme = useTheme();
@@ -76,7 +27,6 @@ function Navbar() {
   };
 
   return (
-      <ThemeProvider theme={customTheme}>
         <AppBar
             position="sticky"  // <- changed from "static" to "sticky"
             sx={{
@@ -211,7 +161,6 @@ function Navbar() {
             </Box>
           </Toolbar>
         </AppBar>
-      </ThemeProvider>
   );
 }
 

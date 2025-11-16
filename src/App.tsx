@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 import Impressum from './components/Content/Impressum';
 import Content from './components/Content/Content';
 import Vita from './components/Content/Vita.tsx';
@@ -13,6 +14,11 @@ import { Divider } from '@mui/material';
 function App() {
   return (
     <Router>
+      <Helmet>
+        <meta name="theme-color" content="#85ab7f" />
+        <meta property="og:site_name" content="Therapie Paulina Tolk" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
       <Navbar />
       <Divider />
       <Routes>

@@ -1,56 +1,8 @@
 import { Box, Typography, Link, Stack, useMediaQuery, useTheme } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
-import Grid2 from '@mui/material/Grid2';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
 
-const customTheme = createTheme({
-  typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-    },
-    h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-
-    },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-    },
-    p: {
-      fontFamily: 'thin, sans-serif',
-      fontSize: '0.8rem',
-      color: '#737373',
-    },
-    body1: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-    },
-    subtitle1: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.1rem',
-      color: '#737373',
-    },
-    body2: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1rem',
-      color: '#737373',
-    }
-  },
-});
-
-const CleanGrid = styled(Grid2, {
+const CleanGrid = styled(Grid, {
   shouldForwardProp: (prop) => prop !== 'item',
 })({});
 
@@ -60,7 +12,6 @@ const Footer = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
-    <ThemeProvider theme={customTheme}>
       <Box
         component="footer"
         position="sticky"
@@ -132,7 +83,6 @@ const Footer = () => {
           © {currentYear} Therapie Paulina Tolk. Alle Rechte vorbehalten.
         </Typography>
       </Box>
-    </ThemeProvider>
   );
 };
 
