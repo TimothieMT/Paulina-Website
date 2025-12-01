@@ -1,17 +1,7 @@
 import { Helmet } from 'react-helmet';
 import { Box, Divider, Typography } from '@mui/material';
-import {createTheme, styled, ThemeProvider} from '@mui/material/styles';
-import Paper from "@mui/material/Paper";
-
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: theme.palette.text.secondary,
-  border: 'none',
-}));
+import PageWrapper from '../layout/PageWrapper';
+import ResponsiveImage from '../common/ResponsiveImage';
 
 const Vita = () => {
   return (
@@ -23,59 +13,52 @@ const Vita = () => {
             content="Ein persönlicher Einblick in meinen Werdegang, Qualifikationen und beruflichen Erfahrungen. Erfahren Sie, wie meine Leidenschaft für Psychotherapie mich geprägt hat."
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/aboutme"/>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: 'Paulina Tolk',
+            jobTitle: 'Systemische Therapeutin und Beraterin',
+            url: 'https://www.therapie-tolk.de/aboutme',
+            image: 'https://www.therapie-tolk.de/optimized/uebermich-800.avif',
+            hasCredential: [
+              {
+                '@type': 'EducationalOccupationalCredential',
+                credentialCategory: 'M.Sc. Psych.'
+              },
+              {
+                '@type': 'EducationalOccupationalCredential',
+                credentialCategory: 'HP Psych.'
+              }
+            ]
+          })}
+        </script>
       </Helmet>
-      <Box
-          component="main"
-          sx={{
-            position: 'relative',
+      <PageWrapper maxWidth="md">
+        <Box component="article" sx={{
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
-          alignItems: 'center',
-          mt: { xs: 4, sm: 8 },
-          mb: { xs: 4, sm: 8 },
-          px: { xs: 2, sm: 4 },
-        }}
-        minHeight={{ xs: 'auto', md: '80vh' }}
-      >
-        <Box
-          component="article"
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'flex-start',
-            textAlign: 'left',
-            backgroundColor: '#efeeee',
-            width: { xs: '90%', sm: '70%' },
-            p: { xs: 2, sm: 4 },
-          }}
-        >
+          alignItems: 'flex-start',
+          textAlign: 'left',
+          backgroundColor: (t) => t.palette.background.default,
+          width: '90%',
+          p: { xs: 2, sm: 4 },
+        }}>
           <header>
             <>
               <Typography variant="h4" component="h2" gutterBottom>
                 Über mich
               </Typography>
-              <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', p: 0 }}>
-                <picture>
-                  <source type="image/avif" srcSet="/optimized/uebermich-800.avif 800w, /optimized/uebermich-1200.avif 1200w, /optimized/uebermich-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 90vw" />
-                  <source type="image/webp" srcSet="/optimized/uebermich-800.webp 800w, /optimized/uebermich-1200.webp 1200w, /optimized/uebermich-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 90vw" />
-                  <Box
-                      component="img"
-                      src="/uebermich.jpg"
-                      alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
-                      loading="lazy"
-                      decoding="async"
-                      sx={{
-                        width: '100%',
-                        aspectRatio: '16/10',
-                        objectFit: 'cover',
-                        borderRadius: '6px',
-                        display: 'block',
-                      }}
-                  />
-                </picture>
-              </Item>
+              <Box sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, width: '100%' }}>
+                <ResponsiveImage
+                  name="uebermich"
+                  dir="/optimized"
+                  alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
+                  sizes="(min-width: 900px) 50vw, 90vw"
+                  aspectRatio="16/10"
+                  fallbackSrc="/uebermich.jpg"
+                />
+              </Box>
             </>
           </header>
 
@@ -103,35 +86,31 @@ const Vita = () => {
             <Typography component="p" sx={{ mt: 1 }}>
               Um meine fachliche Kompetenz als klinische Psychologin zu erweitern und meinen persönlichen Ansatz zu vertiefen, habe ich mich in verschiedenen therapeutischen Methoden weitergebildet:
             </Typography>
-            <Box component="ul" sx={{ listStyle: 'none', pl: 0, m: 0, mt: 2 }}>
-              <Box component="li">
-                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
-                  Systemische Therapie
-                </Typography>
-                <Typography component="span">&nbsp;
-                  mit Fokus auf Einzelpersonen sowie auf die Dynamik in Familien- und Paarbeziehungen, auch im Mehrpersonensetting.
-                </Typography>
-              </Box>
-              <Box component="li" sx={{ mt: 2 }}>
-                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
-                  Hypnose
-                </Typography>
-                <Typography component="span">&nbsp;
-                  Einsatz von Trance, Suggestion und Interaktion, um therapeutische Prozesse zu unterstützen.
-                </Typography>
-              </Box>
-              <Box component="li" sx={{ mt: 2 }}>
-                <Typography component="span" sx={{ fontFamily: 'medium, sans-serif' }}>
-                  Teilearbeit
-                </Typography>
-                <Typography component="span">&nbsp;
-                  die Arbeit mit unterschiedlichen Persönlichkeitsanteilen und inneren Zuständen.
-                </Typography>
-              </Box>
+            <Box component="dl" sx={{ m: 0, mt: 2 }}>
+              <Typography component="dt" sx={{ fontFamily: 'medium, sans-serif', mt: 0 }}>
+                Systemische Therapie
+              </Typography>
+              <Typography component="dd" sx={{ m: 0, mt: 0.5 }}>
+                mit Fokus auf Einzelpersonen sowie auf die Dynamik in Familien- und Paarbeziehungen, auch im Mehrpersonensetting.
+              </Typography>
+
+              <Typography component="dt" sx={{ fontFamily: 'medium, sans-serif', mt: 2 }}>
+                Hypnose
+              </Typography>
+              <Typography component="dd" sx={{ m: 0, mt: 0.5 }}>
+                Einsatz von Trance, Suggestion und Interaktion, um therapeutische Prozesse zu unterstützen.
+              </Typography>
+
+              <Typography component="dt" sx={{ fontFamily: 'medium, sans-serif', mt: 2 }}>
+                Teilearbeit
+              </Typography>
+              <Typography component="dd" sx={{ m: 0, mt: 0.5 }}>
+                die Arbeit mit unterschiedlichen Persönlichkeitsanteilen und inneren Zuständen.
+              </Typography>
             </Box>
           </section>
         </Box>
-      </Box>
+      </PageWrapper>
     </>
   );
 };

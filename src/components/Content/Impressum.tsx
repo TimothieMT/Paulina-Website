@@ -1,5 +1,7 @@
 import { Helmet } from 'react-helmet';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
+import PageWrapper from '../layout/PageWrapper';
+import AddressBlock from '../common/AddressBlock';
 // Theme provided globally via ThemeProvider in index.tsx
 
 
@@ -14,33 +16,16 @@ const Impressum = () => {
           />
           <link rel="canonical" href="https://www.therapie-tolk.de/impressum"/>
         </Helmet>
-        <Box
-            component="main"
-            sx={{
-              position: 'relative',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              mt: { xs: 4, sm: 8 },
-              mb: { xs: 4, sm: 8 },
-              px: { xs: 2, sm: 4 },
-            }}
-            minHeight={{ xs: 'auto', md: '80vh' }}
-        >
-          <Box
-              component="article"
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'flex-start',
-                textAlign: 'left',
-                backgroundColor: '#efeeee',
-                width: { xs: '90%', sm: '70%' },
-                p: { xs: 2, sm: 4 },
-              }}
-          >
+        <PageWrapper maxWidth="md">
+          <Box component="article" sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            textAlign: 'left',
+            backgroundColor: (t) => t.palette.background.default,
+            width: '90%',
+            p: { xs: 2, sm: 4 },
+          }}>
             <Typography variant="h4" component="h1" gutterBottom>
               Impressum
             </Typography>
@@ -49,24 +34,20 @@ const Impressum = () => {
               Privatpraxis für Psychotherapie und Coaching, zugelassen zur Psychotherapie nach dem Heilpraktikergesetz
             </Typography>
 
-            <Box component="address" sx={{ fontStyle: 'normal', mt: 2 }}>
-              <Typography component="p">M.Sc. Psych., HP Psych. Paulina Tolk</Typography>
-              <Typography component="p">Systemische Therapeutin und Beraterin (SG)</Typography>
-              <Typography component="p">Praxis für Psychotherapie</Typography>
-              <Typography component="p">Beckergrube 2</Typography>
-              <Typography component="p">23552 Lübeck</Typography>
+            <Box sx={{ mt: 2 }}>
+              <AddressBlock />
             </Box>
 
             <Box sx={{ mt: 2 }}>
               <Typography component="p">
                 Mobil:{' '}
-                <MuiLink href="tel:+4915755504410" underline="none" sx={{ color: '#737373', '&:hover': { color: '#85ab7f' } }}>
+                <MuiLink href="tel:+4915755504410" underline="none" sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}>
                   0157 55504410
                 </MuiLink>
               </Typography>
               <Typography component="p">
                 E-Mail:{' '}
-                <MuiLink href="mailto:therapie.tolk@gmail.com" underline="none" sx={{ color: '#737373', '&:hover': { color: '#85ab7f' } }}>
+                <MuiLink href="mailto:therapie.tolk@gmail.com" underline="none" sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}>
                   therapie.tolk@gmail.com
                 </MuiLink>
               </Typography>
@@ -205,7 +186,24 @@ const Impressum = () => {
               </Typography>
             </Box>
           </Box>
-        </Box>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'LocalBusiness',
+              name: 'Systemische Therapie – Paulina Tolk',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'Beckergrube 2',
+                addressLocality: 'Lübeck',
+                postalCode: '23552',
+                addressCountry: 'DE',
+              },
+              telephone: '+49 157 55504410',
+              email: 'therapie.tolk@gmail.com',
+              url: 'https://www.therapie-tolk.de/impressum',
+            })}
+          </script>
+        </PageWrapper>
       </>
   );
 };

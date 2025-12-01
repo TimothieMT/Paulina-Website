@@ -3,6 +3,8 @@ import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
+import PageWrapper from '../layout/PageWrapper';
+import ResponsiveImage from '../common/ResponsiveImage';
 // Theme is provided globally via ThemeProvider in index.tsx
 
 
@@ -42,48 +44,29 @@ const Content = () => {
           <link rel="preload" as="image" href="/titelbild.jpg" fetchPriority="high"/>
         </Helmet>
 
-        <Grid
-            container
-            marginTop={5}
-            sx={{
-              display: 'flex',
-              flexDirection: 'row',
-              justifyContent: 'space-around',
-            }}
-            minHeight={{ xs: 'auto', md: '80vh' }}
-        >
-          <Grid size={{ xs: 12, md: 6 }} alignContent={'center'} padding={0}>
-            <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', padding: 0 }}>
-              <picture>
-                <source type="image/avif" srcSet="/optimized/forestBeach-800.avif 800w, /optimized/forestBeach-1200.avif 1200w, /optimized/forestBeach-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
-                <source type="image/webp" srcSet="/optimized/forestBeach-800.webp 800w, /optimized/forestBeach-1200.webp 1200w, /optimized/forestBeach-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
-                <Box
-                  component="img"
-                  src="/forestBeach.jpg"
-                  alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                  loading="lazy"
-                  decoding="async"
-                  sx={{
-                    width: '100%',
-                    aspectRatio: '3 / 2',
-                    borderTopLeftRadius: '6px',
-                    borderTopRightRadius: '6px',
-                    borderBottomRightRadius: 0,
-                    borderBottomLeftRadius: '6px',
-                  }}
-                />
-              </picture>
+        <PageWrapper maxWidth="xl">
+        <Grid container marginTop={5} sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'center'}}>
+          <Grid size={{ xs: 12, md: 7 }} alignContent={'center'} padding={0}>
+            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0 }}>
+              <ResponsiveImage
+                name="forestBeach"
+                dir="/optimized"
+                alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
+                sizes="(min-width: 900px) 58vw, 100vw"
+                fallbackSrc="/forestBeach.jpg"
+                priority
+                imgProps={{ style: { borderTopLeftRadius: 6, borderTopRightRadius: 6, borderBottomRightRadius: 0, borderBottomLeftRadius: 6 } }}
+              />
             </Item>
           </Grid>
           <Grid
-              size={{ xs: 12, md: 6 }}
-              width={'600px'}
+              size={{ xs: 12, md: 5 }}
               alignContent={'center'}
               sx={{
-                paddingLeft: { xs: '40px', md: '40px' },
+                px: { xs: 0, md: 2 },
               }}
           >
-            <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', width: '90%' }}>
+            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', width: '100%' }}>
               <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
                 <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                   <Typography variant="body3">Herzlich willkommen!</Typography>
@@ -113,68 +96,60 @@ const Content = () => {
             </Item>
           </Grid>
           <Grid
-              size={{ xs: 12, md: 6 }}
-              width={'600px'}
-              alignContent={'start'}
+              size={{ xs: 12, md: 12 }}
+              container
+              spacing={4}
+              alignItems="center"
               sx={{
-                paddingLeft: { xs: '40px', md: '30px' },
+                px: { xs: 0, md: 2 },
               }}
               marginTop={3}
           >
-            <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', width: '90%' }}>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Die systemische Therapie ist ein Ansatz, der den Menschen nicht isoliert, sondern als Teil eines größeren sozialen Kontexts betrachtet.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Im Mittelpunkt stehen das persönliche Erleben sowie die Wechselwirkungen in Familien, Partnerschaften und anderen sozialen Gruppen, die oft den Kern individueller Probleme bilden.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
-              </Typography>
+            <Grid size={{ xs: 12, md: 7 }}>
+              <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none'}}>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Die systemische Therapie ist ein Ansatz, der den Menschen nicht isoliert, sondern als Teil eines größeren sozialen Kontexts betrachtet.
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Im Mittelpunkt stehen das persönliche Erleben sowie die Wechselwirkungen in Familien, Partnerschaften und anderen sozialen Gruppen, die oft den Kern individueller Probleme bilden.
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
+                </Typography>
 
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
-              </Typography>
-            </Item>
-          </Grid>
-          <Grid size={{ xs: 12, md: 6 }} alignContent={'center'} marginBottom={2} marginTop={1}>
-            <Item sx={{ backgroundColor: '#efeeee', boxShadow: 'none', padding: 0 }}>
-              <picture>
-                <source type="image/avif" srcSet="/optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
-                <source type="image/webp" srcSet="/optimized/titelbild-800.webp 800w, /optimized/titelbild-1200.webp 1200w, /optimized/titelbild-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" />
-                <Box
-                  component="img"
-                  src="/titelbild.jpg"
+                <Typography variant="body1" textAlign={'start'} mb={2} mt={10} gutterBottom>
+                  <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
+                </Typography>
+                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                  Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
+                </Typography>
+              </Item>
+            </Grid>
+            <Grid size={{ xs: 12, md: 5 }}>
+              <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0 }}>
+                <ResponsiveImage
+                  name="titelbild"
+                  dir="/optimized"
                   alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority="high"
-                  sx={{
-                    width: '100%',
-                    aspectRatio: '3 / 2',
-                    objectFit: 'cover',
-                    borderTopLeftRadius: 0,
-                    borderTopRightRadius: '6px',
-                    borderBottomRightRadius: '6px',
-                    borderBottomLeftRadius: '6px',
-                  }}
+                  sizes="(min-width: 1200px) 40vw, (min-width: 900px) 50vw, 90vw"
+                  fallbackSrc="/titelbild.jpg"
+                  priority
+                  imgProps={{ style: { borderTopLeftRadius: 0 , borderTopRightRadius: 6, borderBottomRightRadius: 6, borderBottomLeftRadius: 6 } }}
                 />
-              </picture>
-            </Item>
+              </Item>
+            </Grid>
           </Grid>
         </Grid>
+        </PageWrapper>
       </>
   );
 };

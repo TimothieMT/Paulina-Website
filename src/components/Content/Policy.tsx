@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import { useInView } from 'react-intersection-observer';
+import PageWrapper from '../layout/PageWrapper';
  
 
 
@@ -20,19 +21,8 @@ const Policy = () => {
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/policy"/>
       </Helmet>
-      <Box
-          ref={ref}
-          component="main"
-          sx={{
-            display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: '90vw',
-          p: { xs: 2, sm: 4 },
-        }}
-        minHeight={{ xs: 'auto', md: '80vh' }}
-      >
+      <PageWrapper maxWidth="md">
+        <Box ref={ref} component="section" aria-labelledby="policy-heading" sx={{ width: '100%' }}>
         {inView && (
           <Box
             component="section"
@@ -47,7 +37,7 @@ const Policy = () => {
           >
             <Box
                 sx={{
-                  backgroundColor: '#efeeee',
+                  backgroundColor: (t) => t.palette.background.default,
                   width: '100%',
                   maxWidth: {xs: '100%', sm: '70%'},
                   p: {xs: 2, sm: 4},
@@ -363,7 +353,40 @@ const Policy = () => {
             </Box>
           </Box>
         )}
-      </Box>
+        </Box>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: 'Welche Daten verarbeiten Sie bei einer Kontaktaufnahme?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Wir verarbeiten die von Ihnen im Formular angegebenen Daten (Name, E-Mail, Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage.'
+                }
+              },
+              {
+                '@type': 'Question',
+                name: 'Wie lange speichern Sie meine Daten?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Wir speichern personenbezogene Daten nur so lange, wie es für die Bearbeitung Ihrer Anfrage oder aufgrund gesetzlicher Pflichten erforderlich ist.'
+                }
+              },
+              {
+                '@type': 'Question',
+                name: 'An wen werden Daten weitergegeben?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Eine Weitergabe erfolgt nur, wenn dies für die Vertragserfüllung notwendig ist, eine gesetzliche Verpflichtung besteht oder Sie ausdrücklich einwilligen.'
+                }
+              }
+            ],
+          })}
+        </script>
+      </PageWrapper>
     </>
   );
 };

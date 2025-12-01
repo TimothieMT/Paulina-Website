@@ -1,9 +1,8 @@
 import { Helmet } from 'react-helmet';
-import { Box, Typography, Card, CardContent } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
- 
-
- 
+import PageWrapper from '../layout/PageWrapper';
+import ServiceCard from '../cards/ServiceCard';
 
 const services = [
   {
@@ -57,26 +56,6 @@ const services = [
 ];
 
 const Service = () => {
-  const ResponsiveCardImage = ({ image, alt }: { image: string; alt: string }) => {
-    const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
-    return (
-      <Box sx={{ width: '100%', height: 200, overflow: 'hidden', borderTopLeftRadius: '4px', borderTopRightRadius: '4px' }}>
-        <picture>
-          <source
-            type="image/avif"
-            srcSet={`/optimized/${base}-400.avif 400w, /optimized/${base}-800.avif 800w, /optimized/${base}-1200.avif 1200w`}
-            sizes="(min-width: 900px) 400px, 90vw"
-          />
-          <source
-            type="image/webp"
-            srcSet={`/optimized/${base}-400.webp 400w, /optimized/${base}-800.webp 800w, /optimized/${base}-1200.webp 1200w`}
-            sizes="(min-width: 900px) 400px, 90vw"
-          />
-          <Box component="img" src={image} alt={alt} loading="lazy" decoding="async" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        </picture>
-      </Box>
-    );
-  };
   return (
     <>
       <Helmet>
@@ -87,26 +66,8 @@ const Service = () => {
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/services"/>
       </Helmet>
-      <Box
-          component="section"
-          aria-labelledby="services-heading"
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          mt: { xs: 4, sm: 8 },
-          mb: { xs: 4, sm: 8 },
-        }}
-        minHeight={{ xs: 'auto', md: '80vh' }}
-      >
-        <Box
-          sx={{
-            backgroundColor: '#efeeee',
-            width: { xs: '90%', sm: '70%' },
-            p: { xs: 2, sm: 4 },
-            textAlign: 'left',
-          }}
-        >
+      <PageWrapper maxWidth="md">
+        <Box sx={{ backgroundColor: (t) => t.palette.background.default, width: 'auto', textAlign: 'left' }}>
           <Typography
             variant="h4"
             component="h2"
@@ -121,42 +82,24 @@ const Service = () => {
           </Typography>
 
           <Grid
-            size={{ xs: 12, md: 5 }}
             container
             spacing={4}
             component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center' }}
+            sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', alignItems: 'stretch' }}
           >
             {services.map((service, index) => (
-              <Card sx={{ maxWidth: 450, backgroundColor: '#efeeee', border: '1px solid #737373', height: 'auto' }} key={index}>
-                <ResponsiveCardImage image={service.image} alt={service.title} />
-                <CardContent>
-                  <Typography
-                      gutterBottom
-                      variant="body3"
-                      component="div"
-                      sx={{
-                        wordBreak: 'break-word',
-                        whiteSpace: 'normal',
-                        fontSize: { xs: '1.1rem', sm: '1.5rem' },
-                        lineHeight: 1.3,
-                        minHeight: { xs: 0, sm: 'unset' },
-                        textAlign: 'left',
-                      }}
-                  >
-                    {service.title}
-                  </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                    {service.description}
-                  </Typography>
-                </CardContent>
-              </Card>
+              <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }} component="li" sx={{ display: 'flex' }}>
+                <ServiceCard title={service.title} description={service.description} image={service.image} />
+              </Grid>
             ))}
-            <Typography component="p" textAlign={'center'}>
-              Unabhängig von Ihrem individuellen Anliegen dürfen Sie sich vertrauensvoll an mich wenden. Ihr Thema ist bei mir willkommen und wird mit Wertschätzung und Professionalität und Offenheit behandelt.            </Typography>
+            <Grid size={{ xs: 12 }}>
+              <Typography component="p" textAlign={'center'}>
+                Unabhängig von Ihrem individuellen Anliegen dürfen Sie sich vertrauensvoll an mich wenden. Ihr Thema ist bei mir willkommen und wird mit Wertschätzung und Professionalität und Offenheit behandelt.
+              </Typography>
+            </Grid>
           </Grid>
         </Box>
-      </Box>
+      </PageWrapper>
     </>
   );
 };

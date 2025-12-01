@@ -117,8 +117,10 @@ function Navbar() {
                   sx={{
                     '& .MuiPaper-root': {
                       backgroundColor: '#85ab7f',
-                      width: '93vw',
-                      maxWidth: '93%',
+                      width: '100vw',
+                      maxWidth: '90vw',
+                      margin: 0,
+                      borderRadius: 0,
                       left: 0,
                       right: 0,
                     },

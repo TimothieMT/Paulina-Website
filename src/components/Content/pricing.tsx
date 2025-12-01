@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet';
 import { Box, Card, CardContent, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import PageWrapper from '../layout/PageWrapper';
 // Theme is provided globally via ThemeProvider in index.tsx
 
 const services = [
@@ -35,34 +36,16 @@ const Pricing = () => {
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/pricing"/>
       </Helmet>
-      <Box
-          component="section"
-          aria-labelledby="overview-heading"
-        sx={{
-          position: 'relative',
+      <PageWrapper maxWidth="md">
+        <Box component="article" sx={{
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
           alignItems: 'center',
-          mt: { xs: 4, sm: 8 },
-          mb: { xs: 4, sm: 8 },
-          px: { xs: 2, sm: 4 },
-        }}
-        minHeight={{ xs: 'auto', md: '73vh' }}
-      >
-        <Box
-          component="article"
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            textAlign: 'center',
-            backgroundColor: '#efeeee',
-            width: { xs: '90%', sm: '70%' },
-            p: { xs: 2, sm: 4 },
-          }}
-        >
+          textAlign: 'center',
+          backgroundColor: (t) => t.palette.background.default,
+          width: '90%',
+          p: { xs: 2, sm: 4 },
+        }}>
           <Typography variant="h4" component="h1" id="overview-heading" gutterBottom>
             Kostenübersicht
           </Typography>
@@ -95,8 +78,29 @@ const Pricing = () => {
               </Card>
             ))}
           </Grid>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'OfferCatalog',
+              name: 'Therapieangebote',
+              itemListElement: services.map((s) => ({
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: s.title,
+                  description: s.description,
+                },
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  price: parseFloat((s.price || '0').replace(/[^0-9.,]/g, '').replace(',', '.')),
+                  priceCurrency: 'EUR',
+                },
+              })),
+              url: 'https://www.therapie-tolk.de/pricing',
+            })}
+          </script>
         </Box>
-      </Box>
+      </PageWrapper>
     </>
   );
 };

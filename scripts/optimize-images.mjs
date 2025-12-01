@@ -19,6 +19,7 @@ const IMAGES = [
   { name: 'kids', exts: ['jpg', 'jpeg', 'png'] },
   { name: 'clouds-4811772_1280', exts: ['jpg', 'jpeg', 'png'] },
   { name: 'uebermich', exts: ['jpg', 'jpeg', 'png'] },
+  { name: 'titelzwei', exts: ['jpg', 'jpeg', 'png'] },
   { name: 'place', exts: ['png', 'jpg', 'jpeg'] },
   { name: 'Logo', exts: ['png', 'jpg', 'jpeg'] },
 ];
