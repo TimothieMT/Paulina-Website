@@ -31,10 +31,21 @@ const Pricing = () => {
       <Helmet>
         <title>Kostenübersicht – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
-            name="description"
-            content="Detaillierte Kostenübersicht zur systemischen Therapie. Erfahren Sie mehr über Honorar, Terminwahrnehmung, Zahlungsziel, Absagefristen und Ausfallhonorare in der Psychotherapie Praxis in Lübeck."
+          name="description"
+          content="Kosten für Psychotherapie und systemische Beratung in Lübeck: Einzelsetting, Multi-Personen-Setting, Honorar, Zahlungsziel und Absagefristen. Transparente Preise."
         />
-        <link rel="canonical" href="https://www.therapie-tolk.de/pricing"/>
+        <meta name="robots" content="index,follow" />
+        <meta name="keywords" content="Kosten Psychotherapie Lübeck, Preise Systemische Therapie Lübeck, Psychotherapie Schleswig-Holstein Kosten" />
+        <meta property="og:title" content="Kosten Psychotherapie – Systemische Therapie in Lübeck" />
+        <meta property="og:description" content="Transparente Preise für Psychotherapie, Paartherapie und Beratung in Lübeck." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/pricing" />
+        <meta property="og:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Kosten Psychotherapie Lübeck" />
+        <meta name="twitter:description" content="Systemische Therapie – transparente Preise und Leistungen in Lübeck." />
+        <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/pricing" />
       </Helmet>
       <PageWrapper maxWidth="md">
         <Box component="article" sx={{
@@ -60,7 +71,7 @@ const Pricing = () => {
             sx={{ listStyle: 'none', p: 0, m: 0, mt: 7, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
-              <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #737373' }} key={index}>
+              <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #85ab7f' }} key={index}>
                 <CardContent>
                   <Typography gutterBottom variant="body3" component="div">
                     {service.title}
@@ -97,6 +108,16 @@ const Pricing = () => {
                 },
               })),
               url: 'https://www.therapie-tolk.de/pricing',
+            })}
+          </script>
+          <script type="application/ld+json">
+            {JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
+                { '@type': 'ListItem', position: 2, name: 'Kosten', item: 'https://www.therapie-tolk.de/pricing' }
+              ]
             })}
           </script>
         </Box>

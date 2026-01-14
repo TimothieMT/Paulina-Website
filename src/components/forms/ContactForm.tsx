@@ -46,7 +46,11 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
         body: JSON.stringify(data),
       });
 
-      let result: any = {};
+      let result: ContactFormData = {
+        name: '',
+        email: '',
+        message: ''
+      };
       try {
         result = await response.json();
       } catch (jsonError) {

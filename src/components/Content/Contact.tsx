@@ -31,48 +31,79 @@ function MainContactFullWidth() {
     <>
       <Helmet>
         <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische
-          Therapeutin</title>
+          Therapeutin in Schleswig-Holstein</title>
         <meta
-            name="description"
-            content="Kontaktieren Sie die Psychotherapie-Praxis Lübeck von M.Sc. Psych. Paulina Tolk, systemische Therapeutin (SG). Vereinbaren Sie unkompliziert Ihren Termin für Beratung und Therapie."
+          name="description"
+          content="Kontakt zur Psychotherapie in Lübeck: Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien. Termine kurzfristig verfügbar. Region: Lübeck und Schleswig-Holstein."
         />
         <meta
-            name="keywords"
-            content="Psychotherapie Lübeck, systemische Therapeutin Lübeck, Paulina Tolk, Kontakt Psychotherapie, Therapie Lübeck, Beratung Lübeck, Systemische Therapeutin und Beraterin in Lübeck, Systemische Therapeutin"
+          name="keywords"
+          content="Psychotherapie Lübeck, Psychotherapie Schleswig-Holstein, Systemische Therapie Lübeck, Therapie Lübeck, Psychotherapeutin Lübeck, Paartherapie Lübeck, Beratung Lübeck, Paulina Tolk"
         />
-        <link rel="canonical" href="https://www.therapie-tolk.de/contact"/>
+        <meta name="robots" content="index,follow" />
+        <meta property="og:title" content="Kontakt – Psychotherapie in Lübeck | Systemische Therapie Schleswig-Holstein" />
+        <meta property="og:description" content="Systemische Therapie und Beratung in Lübeck. Kontakt für Termine und Fragen – auch kurzfristig. Region: Lübeck & Schleswig-Holstein." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/contact" />
+        <meta property="og:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Kontakt – Psychotherapie in Lübeck" />
+        <meta name="twitter:description" content="Systemische Therapie & Beratung in Lübeck und Schleswig-Holstein. Vereinbaren Sie unkompliziert einen Termin." />
+        <meta name="twitter:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/contact" />
         <script type="application/ld+json">
-          {`
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Systemische Therapeutin und Beraterin in Lübeck – Paulina Tolk",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Beckergrube 2",
-          "addressLocality": "Lübeck",
-          "postalCode": "23552",
-          "addressCountry": "DE"
-        },
-        "telephone": "0157 55504410",
-        "email": "therapie.tolk@gmail.com",
-        "openingHours": [
-          "Mo 11:00-12:00",
-          "Do 11:00-12:00"
-        ]
-      }
-    `}
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["LocalBusiness", "ProfessionalService"],
+            name: "Psychotherapie & Systemische Therapie – Paulina Tolk",
+            url: "https://www.therapie-tolk.de/contact",
+            image: "https://www.therapie-tolk.de/titelzwei.jpg",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Beckergrube 2",
+              addressLocality: "Lübeck",
+              postalCode: "23552",
+              addressCountry: "DE"
+            },
+            telephone: "+49 157 55504410",
+            email: "therapie.tolk@gmail.com",
+            areaServed: ["Lübeck", "Schleswig-Holstein"],
+            openingHoursSpecification: [
+              { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "11:00", closes: "12:00" },
+              { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "11:00", closes: "12:00" }
+            ],
+            hasMap: "https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/",
+            makesOffer: [
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Psychotherapie Lübeck", areaServed: "Lübeck" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Systemische Therapie Lübeck", areaServed: "Lübeck" } },
+              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Paartherapie Lübeck", areaServed: "Lübeck" } }
+            ],
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              telephone: "+49 157 55504410",
+              areaServed: "Schleswig-Holstein"
+            }
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Startseite", item: "https://www.therapie-tolk.de/" },
+              { "@type": "ListItem", position: 2, name: "Kontakt", item: "https://www.therapie-tolk.de/contact" }
+            ]
+          })}
         </script>
       </Helmet>
-      <PageWrapper maxWidth="md">
+      <PageWrapper maxWidth="xl">
         <Box component="article" sx={{
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
           textAlign: 'left',
           backgroundColor: (t) => t.palette.background.default,
-          width: '90%',
-          p: { xs: 2, sm: 4 },
         }}>
           <CleanGrid
             container
@@ -86,7 +117,7 @@ function MainContactFullWidth() {
           >
             <CleanGrid>
               <Box sx={{ mb: 4 }}>
-                <Typography variant="h5" component="h2" gutterBottom>
+                <Typography variant="h5" component="h1" gutterBottom>
                   Kontakt
                 </Typography>
                 <Typography component="p">
@@ -152,20 +183,20 @@ function MainContactFullWidth() {
             </CleanGrid>
           </CleanGrid>
           <MuiLink
-          href="https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/@53.8697364,10.684798,17z/data=!3m1!4b1!4m6!3m5!1s0x47b209581b127343:0xb81bac90197179cb!8m2!3d53.8697364!4d10.6873729!16s%2Fg%2F11bw3xn3lb?entry=ttu&g_ep=EgoyMDI1MDMyNS4xIKXMDSoASAFQAw%3D%3D"
-          underline="none"
-          target={'_blank'}
-        >
-          <ResponsiveImage
-            name="place"
-            dir="/optimized"
-            alt="Praxisstandort Karte – Beckergrube 2, Lübeck"
-            sizes="90vw"
-            fallbackSrc="/place.png"
-            aspectRatio="4/3"
-            imgProps={{ style: { width: '100%', maxWidth: '90vw', height: 'auto', borderRadius: 4, border: '1px solid #85ab7f', marginTop: 20 } }}
-          />
-        </MuiLink>
+            href="https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/@53.8697364,10.684798,17z/data=!3m1!4b1!4m6!3m5!1s0x47b209581b127343:0xb81bac90197179cb!8m2!3d53.8697364!4d10.6873729!16s%2Fg%2F11bw3xn3lb?entry=ttu&g_ep=EgoyMDI1MDMyNS4xIKXMDSoASAFQAw%3D%3D"
+            underline="none"
+            target={'_blank'}
+            rel="noopener noreferrer"
+          >
+            <ResponsiveImage
+              name="place"
+              dir="/optimized"
+              alt="Praxisstandort Karte – Beckergrube 2, Lübeck"
+              sizes="90vw"
+              fallbackSrc="/place.png"
+              imgProps={{ style: { width: '100%', maxWidth: '90vw', height: 'auto', borderRadius: 4, border: '1px solid #85ab7f', marginTop: 20 } }}
+            />
+          </MuiLink>
         </Box>
       </PageWrapper>
     </>

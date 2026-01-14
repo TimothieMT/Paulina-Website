@@ -20,7 +20,6 @@ function App() {
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <Navbar />
-      <Divider />
       <Routes>
         <Route path="/" element={<Content />} />
         <Route path="/pricing" element={<Pricing />} />
@@ -31,7 +30,7 @@ function App() {
         <Route path="/policy" element={<Policy />} />
         <Route path="/services" element={<Service />} />
       </Routes>
-      <Divider />
+      <Divider sx={{ borderColor: '#85ab7f', marginTop: 3 }} />
       <Footer />
     </Router>
   );

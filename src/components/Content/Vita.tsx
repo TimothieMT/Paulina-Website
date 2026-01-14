@@ -9,10 +9,21 @@ const Vita = () => {
       <Helmet>
         <title>Über mich – Mein Werdegang & Qualifikationen | Systemische Therapeutin und Beraterin in Lübeck</title>
         <meta
-            name="description"
-            content="Ein persönlicher Einblick in meinen Werdegang, Qualifikationen und beruflichen Erfahrungen. Erfahren Sie, wie meine Leidenschaft für Psychotherapie mich geprägt hat."
+          name="description"
+          content="Über mich: Psychotherapeutin in Lübeck – Qualifikationen, Werdegang und Ansatz der systemischen Therapie. Persönlicher Einblick in meine Arbeit."
         />
-        <link rel="canonical" href="https://www.therapie-tolk.de/aboutme"/>
+        <meta name="robots" content="index,follow" />
+        <meta name="keywords" content="Psychotherapeutin Lübeck, Systemische Therapeutin Lübeck, Psychotherapie Schleswig-Holstein" />
+        <meta property="og:title" content="Über mich – Psychotherapeutin in Lübeck" />
+        <meta property="og:description" content="Qualifikationen und Werdegang – Systemische Therapie in Lübeck." />
+        <meta property="og:type" content="profile" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/aboutme" />
+        <meta property="og:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Über mich – Psychotherapeutin in Lübeck" />
+        <meta name="twitter:description" content="Systemische Therapie – Qualifikationen und persönlicher Ansatz." />
+        <meta name="twitter:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/aboutme" />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
@@ -33,8 +44,18 @@ const Vita = () => {
             ]
           })}
         </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
+              { '@type': 'ListItem', position: 2, name: 'Über mich', item: 'https://www.therapie-tolk.de/aboutme' }
+            ]
+          })}
+        </script>
       </Helmet>
-      <PageWrapper maxWidth="md">
+      <PageWrapper maxWidth="xl">
         <Box component="article" sx={{
           display: 'flex',
           flexDirection: 'column',
@@ -46,7 +67,7 @@ const Vita = () => {
         }}>
           <header>
             <>
-              <Typography variant="h4" component="h2" gutterBottom>
+              <Typography variant="h4" component="h1" gutterBottom>
                 Über mich
               </Typography>
               <Box sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, width: '100%' }}>
@@ -55,7 +76,6 @@ const Vita = () => {
                   dir="/optimized"
                   alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
                   sizes="(min-width: 900px) 50vw, 90vw"
-                  aspectRatio="16/10"
                   fallbackSrc="/uebermich.jpg"
                 />
               </Box>

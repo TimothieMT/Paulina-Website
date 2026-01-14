@@ -12,77 +12,60 @@ const Footer = () => {
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
   return (
-      <Box
-        component="footer"
-        position="sticky"
-        marginTop={3}
-        sx={{
-          width: '100%',
-          height: '150px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center'
-        }}
+    <Box
+      component="footer"
+      position="sticky"
+      sx={{
+        width: '100%',
+        height: '150px',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+      }}
+    >
+      <Grid
+        container
+        justifyContent="space-between"
+        alignItems="center"
+        direction="row"
       >
-        <Grid
-          container
-          justifyContent="space-between"
-          alignItems="center"
-          direction="row"
-        >
-          <CleanGrid>
-            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', md: 'flex-start' }, marginLeft: 3 }}>
-              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' } }}>
-                <Link href="/#" aria-label="Zur Startseite">
-                  <Box
-                    component="img"
-                    src="/Logo.png"
-                    alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort „THERAPIE“ und rechts daneben „TOLK“, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz „SYSTEMISCHE THERAPIE“ in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
-                    sx={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
-                  />
-                </Link>
-              </Box>
+        <CleanGrid>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', md: 'flex-start' }, marginLeft: 3 }}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' } }}>
+              <Link href="/#" aria-label="Zur Startseite">
+                <Box
+                  component="img"
+                  src="/Logo.png"
+                  alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort „THERAPIE“ und rechts daneben „TOLK“, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz „SYSTEMISCHE THERAPIE“ in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
+                  sx={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
+                />
+              </Link>
             </Box>
-          </CleanGrid>
-
-          <CleanGrid>
-            <Box component="nav" aria-label="Footer Navigation">
-              <Stack
-                direction={{ xs: 'column', md: 'row' }}
-                spacing={1}
-                marginRight={2}
-                alignItems="center"
-                justifyContent={{ xs: 'center', md: 'flex-end' }}
-                sx={{
-                  '& a': {
-                    color: '#737373',
-                    textDecoration: 'none',
-                    padding: '4px',
-                  }
-                }}
-              >
-                <Link href="/contact" variant="subtitle1" sx={{ '&:hover': { color: '#85ab7f' } }}>
-                  Kontakt
-                </Link>
-                <Link href="/policy" variant="subtitle1" sx={{ '&:hover': { color: '#85ab7f' } }}>
-                  Datenschutz
-                </Link>
-                <Link href="/impressum" variant="subtitle1" sx={{ '&:hover': { color: '#85ab7f' } }}>
-                  Impressum
-                </Link>
-              </Stack>
-            </Box>
-          </CleanGrid>
-        </Grid>
+          </Box>
+        </CleanGrid>
+      </Grid>
+      <Box sx={{
+        display: { xs: 'block', md: 'flex' },
+        justifyContent: 'center', alignItems: 'baseline', flexDirection: { xs: 'column', sm: 'row' }
+      }}>
         <Typography
           variant="body2"
           align="center"
           fontSize={10}
-          sx={{ color: '#737373', mt: 2, marginRight: 3 }}
+          sx={{ color: '#737373', mt: 2 }}
         >
-          © {currentYear} Therapie Paulina Tolk. Alle Rechte vorbehalten.
+          © {currentYear} Therapie Paulina Tolk.
         </Typography>
+        <Link href="/policy" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
+          - Datenschutz
+        </Link>
+        <Link href="/impressum" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
+          - Impressum
+        </Link>
       </Box>
+    </Box>
   );
 };
 

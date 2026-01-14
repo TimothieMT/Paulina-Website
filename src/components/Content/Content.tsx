@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet';
+import { useEffect, useRef, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
-import PageWrapper from '../layout/PageWrapper';
 import ResponsiveImage from '../common/ResponsiveImage';
 // Theme is provided globally via ThemeProvider in index.tsx
 
@@ -18,139 +18,169 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Content = () => {
+  // Höhe der rechten Textspalte messen und für Bildspalte übernehmen
+  const textRef = useRef<HTMLDivElement | null>(null);
+  const [textHeight, setTextHeight] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const h = entries[0]?.contentRect?.height;
+      if (h) setTextHeight(h);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
-      <>
-        <Helmet>
-          <title>Systemische Therapie – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
-          <meta
-              name="description"
-              content="Erfahren Sie mehr über den Ansatz der systemischen Therapie, bei der der Mensch als Teil eines größeren sozialen Kontexts betrachtet wird. Optimieren Sie Ihre Beziehungen und Kommunikationsmuster."
-          />
-          <link rel="canonical" href="https://www.therapie-tolk.de/" />
-          <script type="application/ld+json">
-            {JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "Systemische Therapie Paulina Tolk",
-              url: "https://www.therapie-tolk.de/",
-              image: "https://www.therapie-tolk.de/titelbild.jpg",
-              areaServed: "Lübeck und Online",
-              priceRange: "€€",
-              description:
-                "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
-            })}
-          </script>
-          {/* Preload the LCP hero image on the homepage */}
-          <link rel="preload" as="image" href="/titelbild.jpg" fetchPriority="high"/>
-        </Helmet>
+    <>
+      <Helmet>
+        <title>Systemische Therapie – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
+        <meta
+          name="description"
+          content="Psychotherapie in Lübeck: Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien. Vor Ort in Lübeck und online. Kurzfristige Termine möglich."
+        />
+        <meta name="robots" content="index,follow" />
+        <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Therapie Lübeck, Psychotherapeutin Lübeck, Psychotherapie Schleswig-Holstein" />
+        <meta property="og:title" content="Psychotherapie Lübeck – Systemische Therapie" />
+        <meta property="og:description" content="Systemische Therapie & Beratung in Lübeck und online. Termine und Leistungen im Überblick." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/" />
+        <meta property="og:image" content="https://www.therapie-tolk.de/titelbild.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Psychotherapie Lübeck – Systemische Therapie" />
+        <meta name="twitter:description" content="Beratung für Einzelpersonen, Paare und Familien – vor Ort & online." />
+        <meta name="twitter:image" content="https://www.therapie-tolk.de/titelbild.jpg" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            name: "Systemische Therapie Paulina Tolk",
+            url: "https://www.therapie-tolk.de/",
+            image: "https://www.therapie-tolk.de/titelbild.jpg",
+            areaServed: ["Lübeck", "Schleswig-Holstein", "Online"],
+            priceRange: "€€",
+            description:
+              "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Startseite", item: "https://www.therapie-tolk.de/" }
+            ]
+          })}
+        </script>
+        {/* Preload the LCP hero image on the homepage */}
+        <link rel="preload" as="image" href="/titelbild.jpg" fetchPriority="high" />
+      </Helmet>
 
-        <PageWrapper maxWidth="xl">
-        <Grid container marginTop={5} sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'center'}}>
-          <Grid size={{ xs: 12, md: 7 }} alignContent={'center'} padding={0}>
-            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0 }}>
-              <ResponsiveImage
-                name="forestBeach"
-                dir="/optimized"
-                alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                sizes="(min-width: 900px) 58vw, 100vw"
-                fallbackSrc="/forestBeach.jpg"
-                priority
-                imgProps={{ style: { borderTopLeftRadius: 6, borderTopRightRadius: 6, borderBottomRightRadius: 0, borderBottomLeftRadius: 6 } }}
-              />
-            </Item>
-          </Grid>
-          <Grid
-              size={{ xs: 12, md: 5 }}
-              alignContent={'center'}
-              sx={{
-                px: { xs: 0, md: 2 },
-              }}
-          >
-            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', width: '100%' }}>
-              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  <Typography variant="body3">Herzlich willkommen!</Typography>
-                </Typography>
-                <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={2} gutterBottom>
-                  Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
-                </Typography>
-                <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={4} gutterBottom>
-                  Sowohl von überall aus in Form von Online-Therapie als auch vor Ort in der Lübecker Altstadt möglich.
-                </Typography>
-              </Box>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Die systemische Therapie ist ein ganzheitlicher Ansatz, der Menschen in ihrem Facettenreichtum und Kontext betrachtet.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Jeder Mensch erlebt die Welt auf seine Weise, geprägt von individuellen Erfahrungen und Perspektiven. Entsprechend steht jeder vor Herausforderungen, die passgenaue und auf die eigene Situation abgestimmte Lösungen erfordern.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Ich lade Sie ein, aus starren, potenziell dysfunktionalen und festgefahrenen kognitiven Mustern auszubrechen, um gemeinsam mit mir Ihre persönlichen Ressourcen zu entdecken.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                Rückenwind dürfen Sie in Ihren Herausforderungen erfahren mithilfe von Möglichkeitsräumen und multidimensionalen Perspektiven finden Sie neue Wege zu dynamischen Veränderungen, neuen Lösungen und einem erfüllteren Leben.
-              </Typography>
-              <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                So entsteht Raum für mehr Stärke, Leichtigkeit und Zufriedenheit.
-              </Typography>
-            </Item>
-          </Grid>
-          <Grid
-              size={{ xs: 12, md: 12 }}
-              container
-              spacing={4}
-              alignItems="center"
-              sx={{
-                px: { xs: 0, md: 2 },
-              }}
-              marginTop={3}
-          >
-            <Grid size={{ xs: 12, md: 7 }}>
-              <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none'}}>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Die systemische Therapie ist ein Ansatz, der den Menschen nicht isoliert, sondern als Teil eines größeren sozialen Kontexts betrachtet.
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Im Mittelpunkt stehen das persönliche Erleben sowie die Wechselwirkungen in Familien, Partnerschaften und anderen sozialen Gruppen, die oft den Kern individueller Probleme bilden.
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
-                </Typography>
+      <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 }, display: { xs: 'none', md: 'block' } }}>
+        <ResponsiveImage
+          name="forestBeach"
+          dir="/optimized"
+          alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
+          sizes="(min-width: 900px) 58vw, 100vw"
+          fallbackSrc="/forestBeach.jpg"
+          priority
+        />
+      </Item>
 
-                <Typography variant="body1" textAlign={'start'} mb={2} mt={10} gutterBottom>
-                  <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
-                </Typography>
-                <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                  Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
-                </Typography>
-              </Item>
-            </Grid>
-            <Grid size={{ xs: 12, md: 5 }}>
-              <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0 }}>
-                <ResponsiveImage
-                  name="titelbild"
-                  dir="/optimized"
-                  alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-                  sizes="(min-width: 1200px) 40vw, (min-width: 900px) 50vw, 90vw"
-                  fallbackSrc="/titelbild.jpg"
-                  priority
-                  imgProps={{ style: { borderTopLeftRadius: 0 , borderTopRightRadius: 6, borderBottomRightRadius: 6, borderBottomLeftRadius: 6 } }}
-                />
-              </Item>
-            </Grid>
-          </Grid>
+      {/* Zwei-Spalten-Layout: Bild links, Text rechts in Abschnitte unterteilt */}
+      <Grid container spacing={{ xs: 2, md: 4 }} sx={{ mt: { xs: 2, md: 10 }, mb: 4, alignItems: 'stretch', marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 } }}>
+        {/* Linke Spalte: Titelbild, gleich hohe Spalte durch Stretch */}
+        <Grid size={{ xs: 12, md: 5, xl: 3 }} sx={{ height: { xs: 'auto', md: textHeight } }}>
+          <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: '100%', display: 'flex' }}>
+            <ResponsiveImage
+              name="titelbild"
+              dir="/optimized"
+              alt="Person mit langen blonden Haaren sitzt in einem hellen Büro; schwarzer Blazer, blau‑weiß gestreiftes Hemd."
+              sizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
+              fallbackSrc="/titelbild.jpg"
+              priority
+              imgProps={{ style: { width: '100%', height: '100%', objectFit: 'cover' } }}
+            />
+          </Item>
         </Grid>
-        </PageWrapper>
-      </>
+
+        {/* Rechte Spalte: Text, sinnvoll in Absätze/Abschnitte gegliedert */}
+        <Grid size={{ xs: 12, md: 7 }}>
+          <Box ref={textRef}>
+            <Grid container rowSpacing={4}>
+              {/* Abschnitt: Einleitung */}
+              <Grid size={{ xs: 12 }}>
+                <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', width: '100%' }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                    <Typography variant="h4" component="h1" textAlign={'start'} mb={2} gutterBottom>
+                      Systemische Therapie in Lübeck
+                    </Typography>
+                    <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                      <Typography variant="body3">Herzlich willkommen!</Typography>
+                    </Typography>
+                    <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={2} gutterBottom>
+                      Psychotherapie für Einzelpersonen, Paare, Familien und andere Mehrpersonensettings.
+                    </Typography>
+                    <Typography variant="body4" textAlign={'start'} sx={{ float: 'left' }} mb={4} gutterBottom>
+                      Sowohl von überall aus in Form von Online-Therapie als auch vor Ort in der Lübecker Altstadt möglich.
+                    </Typography>
+                  </Box>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Die systemische Therapie ist ein ganzheitlicher Ansatz, der Menschen in ihrem Facettenreichtum und Kontext betrachtet.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Jeder Mensch erlebt die Welt auf seine Weise, geprägt von individuellen Erfahrungen und Perspektiven. Entsprechend steht jeder vor Herausforderungen, die passgenaue und auf die eigene Situation abgestimmte Lösungen erfordern.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Ich lade Sie ein, aus starren, potenziell dysfunktionalen und festgefahrenen kognitiven Mustern auszubrechen, um gemeinsam mit mir Ihre persönlichen Ressourcen zu entdecken.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Rückenwind dürfen Sie in Ihren Herausforderungen erfahren mithilfe von Möglichkeitsräumen und multidimensionalen Perspektiven finden Sie neue Wege zu dynamischen Veränderungen, neuen Lösungen und einem erfüllteren Leben.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    So entsteht Raum für mehr Stärke, Leichtigkeit und Zufriedenheit.
+                  </Typography>
+                </Item>
+              </Grid>
+
+              {/* Abschnitt: Systemische Psychotherapie */}
+              <Grid size={{ xs: 12 }}>
+                <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none' }}>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Die systemische Therapie ist ein Ansatz, der den Menschen nicht isoliert, sondern als Teil eines größeren sozialen Kontexts betrachtet.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Im Mittelpunkt stehen das persönliche Erleben sowie die Wechselwirkungen in Familien, Partnerschaften und anderen sozialen Gruppen, die oft den Kern individueller Probleme bilden.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
+                  </Typography>
+
+                  <Typography variant="body1" textAlign={'start'} mb={2} mt={10} gutterBottom>
+                    <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
+                  </Typography>
+                  <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+                    Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
+                  </Typography>
+                </Item>
+              </Grid>
+            </Grid>
+          </Box>
+        </Grid>
+      </Grid>
+    </>
   );
 };
 

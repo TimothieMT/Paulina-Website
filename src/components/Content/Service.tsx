@@ -50,7 +50,7 @@ const services = [
   {
     title: 'Hypnose',
     description:
-        'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
+      'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann.',
     image: '/clouds-4811772_1280.jpg',
   }
 ];
@@ -61,16 +61,50 @@ const Service = () => {
       <Helmet>
         <title>Meine Leistungen – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
         <meta
-            name="description"
-            content="Entdecken Sie unsere individuellen psychotherapeutischen Leistungen: Psychotherapie, Paartherapie, Persönlichkeitsentwicklung, Angstbewältigung und Familientherapie in Lübeck."
+          name="description"
+          content="Psychotherapie, Paartherapie, Angstbewältigung, Familientherapie und Persönlichkeitsentwicklung in Lübeck. Systemische Therapie in Schleswig-Holstein – individuell und evidenzbasiert."
         />
-        <link rel="canonical" href="https://www.therapie-tolk.de/services"/>
+        <meta name="robots" content="index,follow" />
+        <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Paartherapie Lübeck, Familientherapie Lübeck, Psychotherapeutin Schleswig-Holstein" />
+        <meta property="og:title" content="Leistungen – Psychotherapie & Systemische Therapie in Lübeck" />
+        <meta property="og:description" content="Individuelle Psychotherapie und systemische Beratung für Lübeck & Schleswig-Holstein." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/services" />
+        <meta property="og:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Leistungen – Psychotherapie in Lübeck" />
+        <meta name="twitter:description" content="Systemische Therapie, Paartherapie, Angstbewältigung und mehr in Lübeck." />
+        <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/services" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Leistungen – Psychotherapie & Systemische Therapie',
+            itemListElement: services.map((s, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: s.title,
+              url: 'https://www.therapie-tolk.de/services'
+            })),
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
+              { '@type': 'ListItem', position: 2, name: 'Leistungen', item: 'https://www.therapie-tolk.de/services' }
+            ]
+          })}
+        </script>
       </Helmet>
-      <PageWrapper maxWidth="md">
+      <PageWrapper maxWidth="xl">
         <Box sx={{ backgroundColor: (t) => t.palette.background.default, width: 'auto', textAlign: 'left' }}>
           <Typography
             variant="h4"
-            component="h2"
+            component="h1"
             gutterBottom
             id="services-heading"
             textAlign="center"
@@ -85,7 +119,7 @@ const Service = () => {
             container
             spacing={4}
             component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', alignItems: 'stretch' }}
+            sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', alignItems: 'stretch', marginTop: 10 }}
           >
             {services.map((service, index) => (
               <Grid key={index} size={{ xs: 12, sm: 6, md: 4 }} component="li" sx={{ display: 'flex' }}>
