@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink } from '@mui/material';
 
 export interface ContactFormData {
+  success: boolean;
   name: string;
   email: string;
   message: string;
@@ -37,6 +38,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       name: String(formData.get('name') || ''),
       email: String(formData.get('email') || ''),
       message: String(formData.get('message') || ''),
+      success: false
     };
 
     try {
@@ -49,7 +51,8 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       let result: ContactFormData = {
         name: '',
         email: '',
-        message: ''
+        message: '',
+        success: false
       };
       try {
         result = await response.json();

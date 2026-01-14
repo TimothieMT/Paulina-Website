@@ -1,4 +1,4 @@
-import { Box, Typography, Link, Stack, useMediaQuery, useTheme } from '@mui/material';
+import { Box, Typography, Link, useMediaQuery, useTheme } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 
