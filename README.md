@@ -48,3 +48,6 @@ export default tseslint.config({
   },
 })
 ```
+
+
+root@therapie-tolk-server:/usr/local/bin#

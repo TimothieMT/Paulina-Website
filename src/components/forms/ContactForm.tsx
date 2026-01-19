@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink } from '@mui/material';
+import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink, Checkbox, FormControlLabel } from '@mui/material';
 
 export interface ContactFormData {
   success: boolean;
   name: string;
   email: string;
+  onlineAppointment?: boolean;
   message: string;
 }
 
@@ -25,21 +26,49 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [onlineAppointment, setOnlineAppointment] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [messageError, setMessageError] = useState<string | null>(null);
+
+  const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     setSuccess(false);
+    setNameError(null);
+    setEmailError(null);
+    setMessageError(null);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const data: ContactFormData = {
-      name: String(formData.get('name') || ''),
-      email: String(formData.get('email') || ''),
-      message: String(formData.get('message') || ''),
-      success: false
-    };
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    // Client-side validation
+    let hasError = false;
+    if (!name) {
+      setNameError('Bitte geben Sie Ihren Namen ein.');
+      hasError = true;
+    }
+    if (!email || !validateEmail(email)) {
+      setEmailError('Bitte eine gültige E-Mail-Adresse eingeben.');
+      hasError = true;
+    }
+    if (!message || message.length < 20) {
+      setMessageError('Ihre Nachricht muss mindestens 20 Zeichen enthalten.');
+      hasError = true;
+    }
+
+    if (hasError) {
+      setLoading(false);
+      return;
+    }
+
+    const data: ContactFormData = { name, email, message, onlineAppointment, success: false };
 
     try {
       const response = await fetch(action, {
@@ -52,6 +81,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
         name: '',
         email: '',
         message: '',
+        onlineAppointment: false,
         success: false
       };
       try {
@@ -62,6 +92,11 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       }
 
       form.reset();
+      // Also reset local validation and checkbox state after a send attempt
+      setOnlineAppointment(false);
+      setNameError(null);
+      setEmailError(null);
+      setMessageError(null);
 
       if (response.ok && result.success) {
         setSuccess(true);
@@ -100,6 +135,8 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           required
           fullWidth
           aria-label="Ihr Name"
+          error={!!nameError}
+          helperText={nameError || ''}
           sx={textFieldSx}
           disabled={loading}
         />
@@ -110,6 +147,8 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           required
           fullWidth
           aria-label="Ihre E-Mail-Adresse"
+          error={!!emailError}
+          helperText={emailError || ''}
           sx={{ ...textFieldSx, mt: 2 }}
           disabled={loading}
         />
@@ -121,11 +160,19 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           rows={5}
           fullWidth
           aria-label="Ihre Nachricht"
+          error={!!messageError}
+          helperText={messageError || ''}
           sx={{ ...textFieldSx, mt: 2 }}
           disabled={loading}
         />
+        <Stack direction="row" justifyContent="flex-start" alignItems={'center'} sx={{ mt: 2 }}>
+          <FormControlLabel
+            control={<Checkbox checked={onlineAppointment} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOnlineAppointment((e.target as HTMLInputElement).checked)} />}
+            label={<Typography variant="body2" component="span"> Ich möchte einen Online Termin</Typography>}
+          />
+        </Stack>
         <Stack direction="row" spacing={2} justifyContent="flex-end" sx={{ mt: 2 }}>
-          <Button type="submit" color="primary" disabled={loading} aria-disabled={loading}>
+          <Button type="submit" color="primary" sx={{ border: '1px solid #85ab7f', '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' }, }} disabled={loading} aria-disabled={loading}>
             {loading ? 'Senden…' : 'Absenden'}
           </Button>
         </Stack>

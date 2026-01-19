@@ -45,14 +45,53 @@ app.get('/api/health', (req, res) => {
 });
 
 app.post('/api/contact', async (req, res) => {
-  const { name, email, message } = req.body;
+  const { name, email, message, onlineAppointment } = req.body;
+
+  // Robust boolean coercion to handle various client payloads
+  const toBoolean = (v) => {
+    if (typeof v === 'boolean') return v;
+    if (typeof v === 'number') return v === 1;
+    if (typeof v === 'string') {
+      const s = v.trim().toLowerCase();
+      return ['true', '1', 'yes', 'ja', 'on'].includes(s);
+    }
+    return false;
+  };
+  const wantsOnline = toBoolean(onlineAppointment);
+
+  // Optional: trace incoming payload for diagnostics when debugging
+  if (DEBUG_EMAIL) {
+    console.log('[contact] incoming body:', req.body);
+  }
+
+  // Basic server-side validation
+  const clean = (v) => (typeof v === 'string' ? v.trim() : '');
+  const cName = clean(name);
+  const cEmail = clean(email);
+  const cMessage = clean(message);
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const validationErrors = [];
+  if (!cName) validationErrors.push('Name ist erforderlich.');
+  if (!emailRe.test(cEmail)) validationErrors.push('E-Mail-Adresse ist ungültig.');
+  if (!cMessage || cMessage.length < 20) validationErrors.push('Nachricht muss mindestens 20 Zeichen enthalten.');
+  if (validationErrors.length) {
+    return res.status(400).json({ success: false, message: validationErrors.join(' ') });
+  }
 
   const mailOptions = {
     from: `Therapie Tolk <${process.env.GMAIL_USER}>`,
-    replyTo: email,
+    replyTo: cEmail,
     to: process.env.GMAIL_USER,
-    subject: `Neue Kontaktanfrage von ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\n\nNachricht:\n${message}`,
+    subject: `Neue Kontaktanfrage von ${cName}`,
+    text: `Name: ${cName}\nEmail: ${cEmail}\n\nNachricht:\n${cMessage}\nOnline Termin: ${wantsOnline ? 'Ja' : 'Nein'}`,
+    html: `
+      <div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.45;">
+        <p><strong>Name:</strong> ${cName}</p>
+        <p><strong>Email:</strong> ${cEmail}</p>
+        <p><strong>Nachricht:</strong><br/>${(cMessage || '').replace(/\n/g, '<br/>')}</p>
+        <p><strong>Online Termin:</strong> ${wantsOnline ? 'Ja' : 'Nein'}</p>
+      </div>
+    `,
   };
 
   try {
