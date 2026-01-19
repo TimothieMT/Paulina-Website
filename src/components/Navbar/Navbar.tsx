@@ -106,6 +106,8 @@ function Navbar() {
                   alt="Logo"
                   loading="eager"
                   decoding="async"
+                  width={1896}
+                  height={522}
                   sx={{ width: { xs: 250, md: 300, lg: 400 }, height: 'auto', aspectRatio: '4 / 1' }}
                 />
               </Link>
@@ -123,6 +125,8 @@ function Navbar() {
               alt="Logo"
               loading="eager"
               decoding="async"
+              width={1896}
+              height={522}
               sx={{ width: 220, height: 'auto', aspectRatio: '4 / 1' }}
             />
           </Link>

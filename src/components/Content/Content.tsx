@@ -96,6 +96,9 @@ const Content = () => {
             sizes="(min-width: 900px) 58vw, 100vw"
             fallbackSrc="/forestBeach.jpg"
             priority
+            aspectRatio="16 / 9"
+            intrinsicWidth={1600}
+            intrinsicHeight={900}
           />
         </Item>
 
@@ -111,7 +114,10 @@ const Content = () => {
                 sizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
                 fallbackSrc="/titelbild.jpg"
                 priority
-                imgProps={{ style: { width: '100%', height: '100%', objectFit: 'cover' }, decoding: 'async' }}
+                aspectRatio="16 / 9"
+                intrinsicWidth={1600}
+                intrinsicHeight={900}
+                imgProps={{ style: { width: '100%', objectFit: 'cover' }, decoding: 'async' }}
               />
             </Item>
           </Grid>

@@ -16,6 +16,8 @@ export interface ResponsiveImageProps {
   priority?: boolean;
   fallbackSrc?: string;
   aspectRatio?: string;
+  intrinsicWidth?: number;
+  intrinsicHeight?: number;
   objectFit?: React.CSSProperties['objectFit'];
   borderRadius?: number | string;
   imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
@@ -35,6 +37,8 @@ export function ResponsiveImage({
   priority = false,
   fallbackSrc,
   aspectRatio,
+  intrinsicWidth,
+  intrinsicHeight,
   objectFit = 'cover',
   imgProps,
 }: ResponsiveImageProps) {
@@ -47,6 +51,18 @@ export function ResponsiveImage({
 
   const fetchPriority = priority ? 'high' : 'auto';
   const finalLoading: ImgLoading = priority ? 'eager' : loading;
+
+  // Try to compute height from aspect ratio if only width provided
+  let widthAttr = intrinsicWidth ?? Math.max(...widths);
+  let heightAttr = intrinsicHeight;
+  if (!heightAttr && aspectRatio && widthAttr) {
+    const parts = aspectRatio.split('/').map((p) => Number(String(p).trim()));
+    if (parts.length === 2 && parts.every((n) => !Number.isNaN(n) && n > 0)) {
+      const [w, h] = parts;
+      const ratio = w / h;
+      heightAttr = Math.round(widthAttr / ratio);
+    }
+  }
 
   return (
     <Box component="picture" sx={{ display: 'block' }}>
@@ -65,6 +81,8 @@ export function ResponsiveImage({
         loading={finalLoading}
         decoding={decoding}
         fetchPriority={fetchPriority}
+        width={widthAttr}
+        height={heightAttr}
         sx={{
           width: '100%',
           display: 'block',
