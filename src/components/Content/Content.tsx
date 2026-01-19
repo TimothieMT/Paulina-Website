@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet';
 import { useEffect, useRef, useState } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Link as MuiLink } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
@@ -44,7 +44,7 @@ const Content = () => {
             content="Psychotherapie in Lübeck: Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien. Vor Ort in Lübeck und online. Kurzfristige Termine möglich."
           />
           <meta name="robots" content="index,follow" />
-          <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Therapie Lübeck, Psychotherapeutin Lübeck, Psychotherapie Schleswig-Holstein" />
+          <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Therapie Lübeck, Psychotherapeutin Lübeck, Psychotherapie Schleswig-Holstein, Sexualtherapie Lübeck, Sexual therapie Lübeck, Familientherapie Lübeck, Familienberatung Lübeck, Familien beratung Lübeck, Paartherapie Lübeck, Paarberatung Lübeck, Paar beratung Lübeck" />
           <meta property="og:title" content="Psychotherapie Lübeck – Systemische Therapie" />
           <meta property="og:description" content="Systemische Therapie & Beratung in Lübeck und online. Termine und Leistungen im Überblick." />
           <meta property="og:type" content="website" />
@@ -77,8 +77,15 @@ const Content = () => {
               ]
             })}
           </script>
-          {/* Preload the LCP hero image on the homepage */}
-          <link rel="preload" as="image" href="/titelbild.jpg" fetchPriority="high" />
+          {/* Preload the LCP hero image (optimized AVIF) */}
+          <link
+            rel="preload"
+            as="image"
+            href="/optimized/titelbild-800.avif"
+            imageSrcSet="/optimized/titelbild-400.avif 400w, /optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w"
+            imageSizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
+            fetchPriority="high"
+          />
         </Helmet>
 
         <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 }, display: { xs: 'none', md: 'block' } }}>
@@ -95,8 +102,8 @@ const Content = () => {
         {/* Zwei-Spalten-Layout: Bild links, Text rechts in Abschnitte unterteilt */}
         <Grid container spacing={{ xs: 2, md: 4, xl: 6 }} sx={{ mt: { xs: 2, md: 10 }, mb: 4, alignItems: 'stretch', marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 } }}>
           {/* Linke Spalte: Titelbild, gleich hohe Spalte durch Stretch */}
-          <Grid size={{ xs: 12, md: 5, xl: 3 }} sx={{ height: { xs: 'auto', md: textHeight } }}>
-            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: '100%', display: 'flex' }}>
+          <Grid size={{ xs: 12, md: 5, xl: 6 }} sx={{ height: { xs: 'auto', md: textHeight } }}>
+            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: { xs: 'auto', md: '70%' }, display: 'flex', marginTop: { xs: 0, md: '4%' } }}>
               <ResponsiveImage
                 name="titelbild"
                 dir="/optimized"
@@ -104,13 +111,13 @@ const Content = () => {
                 sizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
                 fallbackSrc="/titelbild.jpg"
                 priority
-                imgProps={{ style: { width: '100%', height: '100%', objectFit: 'cover' } }}
+                imgProps={{ style: { width: '100%', height: '100%', objectFit: 'cover' }, decoding: 'async' }}
               />
             </Item>
           </Grid>
 
           {/* Rechte Spalte: Text, sinnvoll in Absätze/Abschnitte gegliedert */}
-          <Grid size={{ xs: 12, md: 7, xl: 9 }}>
+          <Grid size={{ xs: 12, md: 7, xl: 6 }}>
             <Box ref={textRef}>
               <Grid container rowSpacing={4}>
                 {/* Abschnitt: Einleitung */}
@@ -151,9 +158,11 @@ const Content = () => {
                 {/* Abschnitt: Systemische Psychotherapie */}
                 <Grid size={{ xs: 12 }}>
                   <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none' }}>
+
                     <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                       <Typography variant="body3">Was ist systemische Psychotherapie?</Typography>
                     </Typography>
+
                     <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                       Die systemische Therapie ist ein Ansatz, der den Menschen nicht isoliert, sondern als Teil eines größeren sozialen Kontexts betrachtet.
                     </Typography>
@@ -164,9 +173,10 @@ const Content = () => {
                       Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
                     </Typography>
 
-                    <Typography variant="body1" textAlign={'start'} mb={2} mt={10} gutterBottom>
+                    <Typography variant="body1" textAlign={'start'} mb={2} mt={6} gutterBottom>
                       <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
                     </Typography>
+
                     <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                       Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
                     </Typography>
@@ -187,4 +197,4 @@ const Content = () => {
   );
 };
 
-export default Content;
+export default Content;    

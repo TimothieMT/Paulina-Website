@@ -57,7 +57,8 @@ app.post('/api/contact', async (req, res) => {
     }
     return false;
   };
-  const wantsOnline = toBoolean(onlineAppointment);
+  const hasSelection = typeof onlineAppointment !== 'undefined' && onlineAppointment !== null;
+  const wantsOnline = hasSelection ? toBoolean(onlineAppointment) : null;
 
   // Optional: trace incoming payload for diagnostics when debugging
   if (DEBUG_EMAIL) {
@@ -74,6 +75,7 @@ app.post('/api/contact', async (req, res) => {
   if (!cName) validationErrors.push('Name ist erforderlich.');
   if (!emailRe.test(cEmail)) validationErrors.push('E-Mail-Adresse ist ungültig.');
   if (!cMessage || cMessage.length < 20) validationErrors.push('Nachricht muss mindestens 20 Zeichen enthalten.');
+  if (!hasSelection) validationErrors.push('Bitte wählen Sie die Terminart (Online oder Praxis).');
   if (validationErrors.length) {
     return res.status(400).json({ success: false, message: validationErrors.join(' ') });
   }
@@ -83,13 +85,13 @@ app.post('/api/contact', async (req, res) => {
     replyTo: cEmail,
     to: process.env.GMAIL_USER,
     subject: `Neue Kontaktanfrage von ${cName}`,
-    text: `Name: ${cName}\nEmail: ${cEmail}\n\nNachricht:\n${cMessage}\nOnline Termin: ${wantsOnline ? 'Ja' : 'Nein'}`,
+    text: `Name: ${cName}\nEmail: ${cEmail}\n\nNachricht:\n${cMessage}\nTerminart: ${wantsOnline ? 'Online' : 'Praxis'}`,
     html: `
       <div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.45;">
         <p><strong>Name:</strong> ${cName}</p>
         <p><strong>Email:</strong> ${cEmail}</p>
         <p><strong>Nachricht:</strong><br/>${(cMessage || '').replace(/\n/g, '<br/>')}</p>
-        <p><strong>Online Termin:</strong> ${wantsOnline ? 'Ja' : 'Nein'}</p>
+        <p><strong>Terminart:</strong> ${wantsOnline ? 'Online' : 'Praxis'}</p>
       </div>
     `,
   };

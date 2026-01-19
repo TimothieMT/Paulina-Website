@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink, Checkbox, FormControlLabel } from '@mui/material';
+import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink, FormControlLabel, Radio, RadioGroup, FormControl, FormHelperText } from '@mui/material';
 
 export interface ContactFormData {
   success: boolean;
@@ -26,10 +26,11 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [onlineAppointment, setOnlineAppointment] = useState(false);
+  const [appointmentType, setAppointmentType] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [messageError, setMessageError] = useState<string | null>(null);
+  const [appointmentError, setAppointmentError] = useState<string | null>(null);
 
   const validateEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -41,6 +42,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     setNameError(null);
     setEmailError(null);
     setMessageError(null);
+    setAppointmentError(null);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -62,13 +64,17 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       setMessageError('Ihre Nachricht muss mindestens 20 Zeichen enthalten.');
       hasError = true;
     }
+    if (!appointmentType) {
+      setAppointmentError('Bitte wählen Sie Online Termin oder Termin in der Praxis.');
+      hasError = true;
+    }
 
     if (hasError) {
       setLoading(false);
       return;
     }
 
-    const data: ContactFormData = { name, email, message, onlineAppointment, success: false };
+    const data: ContactFormData = { name, email, message, onlineAppointment: appointmentType === 'online', success: false };
 
     try {
       const response = await fetch(action, {
@@ -93,10 +99,11 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
 
       form.reset();
       // Also reset local validation and checkbox state after a send attempt
-      setOnlineAppointment(false);
+      setAppointmentType(null);
       setNameError(null);
       setEmailError(null);
       setMessageError(null);
+      setAppointmentError(null);
 
       if (response.ok && result.success) {
         setSuccess(true);
@@ -165,12 +172,18 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           sx={{ ...textFieldSx, mt: 2 }}
           disabled={loading}
         />
-        <Stack direction="row" justifyContent="flex-start" alignItems={'center'} sx={{ mt: 2 }}>
-          <FormControlLabel
-            control={<Checkbox checked={onlineAppointment} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setOnlineAppointment((e.target as HTMLInputElement).checked)} />}
-            label={<Typography variant="body2" component="span"> Ich möchte einen Online Termin</Typography>}
-          />
-        </Stack>
+        <FormControl component="fieldset" sx={{ mt: 2 }} error={!!appointmentError}>
+          <RadioGroup
+            row
+            name="appointmentType"
+            value={appointmentType ?? ''}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAppointmentType(e.target.value)}
+          >
+            <FormControlLabel value="online" control={<Radio />} label={<Typography variant="body2" component="span">Online Termin</Typography>} />
+            <FormControlLabel value="praxis" control={<Radio />} label={<Typography variant="body2" component="span">Termin in der Praxis</Typography>} />
+          </RadioGroup>
+          <FormHelperText>{appointmentError || ''}</FormHelperText>
+        </FormControl>
         <Stack direction="row" spacing={2} justifyContent="flex-end" sx={{ mt: 2 }}>
           <Button type="submit" color="primary" sx={{ border: '1px solid #85ab7f', '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' }, }} disabled={loading} aria-disabled={loading}>
             {loading ? 'Senden…' : 'Absenden'}

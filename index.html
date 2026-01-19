@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="/src/assets/Logo.png" />
+  <!-- Early preload of homepage LCP image (optimized AVIF) -->
+  <link rel="preload" as="image" href="/optimized/titelbild-800.avif"
+    imagesrcset="/optimized/titelbild-400.avif 400w, /optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w"
+    imagesizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw" fetchpriority="high" />
   <!-- Route-specific meta tags (title, description, canonical, OG, preloads) are managed via react-helmet in components. -->
 </head>
+
 <body>
-<div id="root"></div>
-<script type="module" src="/src/index.tsx"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
 </body>
+
 </html>

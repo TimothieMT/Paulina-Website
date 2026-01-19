@@ -58,7 +58,7 @@ function Navbar() {
         <Grid container columns={{ xs: 12, md: 12 }} alignItems="center" width="100%" justifyContent="space-around" sx={{ display: { md: 'inline-flex', lg: 'flex' }, flexDirection: { md: 'column', lg: 'row' } }}>
           {/* Links mittig: einzeilige horizontale Liste, nur md+ */}
           <Grid size={{ xs: 0, md: 8 }} sx={{ display: { xs: 'none', md: 'flex' }, minWidth: 0 }}>
-            <Box sx={{ display: 'flex', gap: 2, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'nowrap' }}>
+            <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'nowrap' }}>
               {[
                 { name: 'Startseite', path: '/' },
                 { name: 'Über mich', path: '/aboutme' },

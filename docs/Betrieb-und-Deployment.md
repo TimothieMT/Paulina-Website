@@ -101,6 +101,20 @@ server {
   location / {
     try_files $uri $uri.html /index.html;
   }
+
+  # Caching für optimierte Bilder und versionierte Assets
+  # Ziel: Lange Cachezeit für statische, versionierte Dateien
+  # Hinweis: Wenn Dateien ohne Hash ausgeliefert werden, nutze moderatere max-age Werte.
+  location /optimized/ {
+    add_header Cache-Control "public, max-age=2592000"; # 30 Tage
+  }
+  location /assets/ {
+    add_header Cache-Control "public, max-age=31536000, immutable"; # 1 Jahr, für gehashte Assets
+  }
+  # HTML selbst nicht cachen, damit Releases sofort sichtbar sind
+  location = /index.html {
+    add_header Cache-Control "no-cache";
+  }
 }
 ```
 - Reload nach Änderungen:

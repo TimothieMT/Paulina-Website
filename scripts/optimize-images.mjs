@@ -22,6 +22,7 @@ const IMAGES = [
   { name: 'titelzwei', exts: ['jpg', 'jpeg', 'png'] },
   { name: 'place', exts: ['png', 'jpg', 'jpeg'] },
   { name: 'Logo', exts: ['png', 'jpg', 'jpeg'] },
+  { name: 'sexuality', exts: ['jpg', 'jpeg', 'png'] },
 ];
 
 const SIZES = [400, 800, 1200, 1600];
@@ -37,7 +38,7 @@ async function findSourceFile(baseName, exts) {
     try {
       await fs.promises.access(p, fs.constants.R_OK);
       return p;
-    } catch {}
+    } catch { }
   }
   // Fallback: project root (less likely)
   for (const ext of exts) {
@@ -45,7 +46,7 @@ async function findSourceFile(baseName, exts) {
     try {
       await fs.promises.access(p, fs.constants.R_OK);
       return p;
-    } catch {}
+    } catch { }
   }
   return null;
 }

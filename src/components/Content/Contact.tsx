@@ -132,7 +132,7 @@ function MainContactFullWidth() {
                       name="titelzwei"
                       dir="/optimized"
                       alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
-                      sizes="(min-width: 900px) 600px, 90vw"
+                      sizes="(min-width: 1400px) 900px, (min-width: 1100px) 800px, (min-width: 900px) 700px, 90vw"
                       aspectRatio="14/10"
                       objectFit="contain"
                       fallbackSrc="/titelzwei.jpg"

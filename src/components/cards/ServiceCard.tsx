@@ -9,11 +9,20 @@ export interface ServiceCardProps {
 
 export default function ServiceCard({ title, description, image }: ServiceCardProps) {
   const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
+    const slug = title
+      .toLowerCase()
+      .replace(/ä/g, 'ae')
+      .replace(/ö/g, 'oe')
+      .replace(/ü/g, 'ue')
+      .replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
   return (
     <Card
       component="article"
       itemScope
       itemType="https://schema.org/Service"
+          id={slug}
       sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: (t) => t.palette.background.default, border: '1px solid', borderColor: '#85ab7f' }}
     >
       <ResponsiveImage

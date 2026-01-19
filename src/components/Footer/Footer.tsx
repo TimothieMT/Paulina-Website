@@ -20,7 +20,7 @@ const Footer = () => {
         height: '150px',
         display: 'flex',
         flexDirection: 'column',
-        alignItems: 'center',
+        alignItems: { xs: 'center', md: 'stretch' },
         justifyContent: 'center',
         flexWrap: 'wrap',
       }}
@@ -28,43 +28,55 @@ const Footer = () => {
       <Grid
         container
         justifyContent="space-between"
-        alignItems="center"
-        direction="row"
+        alignItems={isSmallScreen ? 'flex-start' : 'center'}
+        direction={isSmallScreen ? 'column' : 'row'}
       >
         <CleanGrid>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: { xs: 'center', md: 'flex-start' }, marginLeft: 3 }}>
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: { xs: 'center', md: 'flex-start' } }}>
               <Link href="/#" aria-label="Zur Startseite">
-                <Box
-                  component="img"
-                  src="/Logo.png"
-                  alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort „THERAPIE“ und rechts daneben „TOLK“, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz „SYSTEMISCHE THERAPIE“ in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
-                  sx={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
-                />
+                <Box component="picture" sx={{ display: 'block' }}>
+                  <source
+                    type="image/avif"
+                    srcSet="/optimized/Logo-400.avif 400w, /optimized/Logo-800.avif 800w"
+                    sizes="(max-width: 600px) 150px, 300px"
+                  />
+                  <Box
+                    component="img"
+                    src="/Logo.png"
+                    alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort „THERAPIE“ und rechts daneben „TOLK“, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz „SYSTEMISCHE THERAPIE“ in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
+                    loading="lazy"
+                    decoding="async"
+                    width={1896}
+                    height={522}
+                    sx={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
+                  />
+                </Box>
               </Link>
             </Box>
           </Box>
         </CleanGrid>
+        <Box sx={{
+          display: { xs: 'block', md: 'flex' },
+          justifyContent: 'center', alignItems: 'baseline', flexDirection: 'row',
+          marginRight: { xs: 0, md: 3 },
+        }}>
+          <Typography
+            variant="body2"
+            align="center"
+            fontSize={10}
+            sx={{ color: '#737373', mt: 2 }}
+          >
+            © {currentYear} Therapie Paulina Tolk.
+          </Typography>
+          <Link href="/policy" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
+            - Datenschutz
+          </Link>
+          <Link href="/impressum" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
+            - Impressum
+          </Link>
+        </Box>
       </Grid>
-      <Box sx={{
-        display: { xs: 'block', md: 'flex' },
-        justifyContent: 'center', alignItems: 'baseline', flexDirection: { xs: 'column', sm: 'row' }
-      }}>
-        <Typography
-          variant="body2"
-          align="center"
-          fontSize={10}
-          sx={{ color: '#737373', mt: 2 }}
-        >
-          © {currentYear} Therapie Paulina Tolk.
-        </Typography>
-        <Link href="/policy" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
-          - Datenschutz
-        </Link>
-        <Link href="/impressum" variant="body2" sx={{ color: '#737373', mt: 2 }} fontSize={10} underline='none'>
-          - Impressum
-        </Link>
-      </Box>
     </Box>
   );
 };

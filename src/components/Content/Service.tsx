@@ -12,9 +12,15 @@ const services = [
     image: '/psychotherapie.jpg',
   },
   {
-    title: 'Paartherapie',
+    title: 'Sexualtherapie',
     description:
-      'Die Paartherapie bietet Ihnen einen geschützten Raum, um Kommunikationsprobleme zu erkennen und gemeinsam nachhaltige Lösungen zu erarbeiten. Mit professioneller Unterstützung können Sie Ihre Beziehung stärken und wertvolle Erkenntnisse gewinnen.',
+      'Sexualtherapie unterstützt Sie dabei, sexuelle Schwierigkeiten, Leistungsdruck oder Kommunikationsprobleme sensibel und lösungsorientiert zu bearbeiten. Ich begleite Einzelpersonen und Paare, wertschätzend und diskret.',
+    image: '/sexuality.jpg',
+  },
+  {
+    title: 'Paartherapie & Paarberatung',
+    description:
+      'Paartherapie bietet Ihnen einen geschützten Raum, um Kommunikationsprobleme zu erkennen und gemeinsam nachhaltige Lösungen zu erarbeiten. Die Paarberatung hilft Ihnen, konkrete Beziehungsthemen kurz und mittelfristig zu klären: Kommunikation verbessern, Vertrauen stärken, Konflikte konstruktiv lösen.',
     image: '/couple.jpg',
   },
   {
@@ -30,7 +36,7 @@ const services = [
     image: '/angstbewältigung.jpg',
   },
   {
-    title: 'Familientherapie',
+    title: 'Familientherapie & Familienberatung',
     description:
       'Die Familientherapie unterstützt Familien dabei, bestehende Konflikte offen anzusprechen und gemeinsam konstruktive Lösungsansätze zu entwickeln. Fördern Sie eine harmonische Kommunikation und ein respektvolles Miteinander in Ihrem familiären Umfeld.',
     image: '/familientherapie.jpg',
@@ -65,7 +71,7 @@ const Service = () => {
           content="Psychotherapie, Paartherapie, Angstbewältigung, Familientherapie und Persönlichkeitsentwicklung in Lübeck. Systemische Therapie in Schleswig-Holstein – individuell und evidenzbasiert."
         />
         <meta name="robots" content="index,follow" />
-        <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Paartherapie Lübeck, Familientherapie Lübeck, Psychotherapeutin Schleswig-Holstein" />
+        <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Paartherapie Lübeck, Paar beratung Lübeck, Paarberatung Lübeck, Familientherapie Lübeck, Familien beratung Lübeck, Familienberatung Lübeck, Sexualtherapie Lübeck, Sexual therapie Lübeck, Psychotherapeutin Schleswig-Holstein" />
         <meta property="og:title" content="Leistungen – Psychotherapie & Systemische Therapie in Lübeck" />
         <meta property="og:description" content="Individuelle Psychotherapie und systemische Beratung für Lübeck & Schleswig-Holstein." />
         <meta property="og:type" content="website" />
