@@ -1,13 +1,11 @@
 import { Helmet } from 'react-helmet';
 import { useEffect, useRef, useState } from 'react';
-import { Box, Typography, Link as MuiLink } from '@mui/material';
+import { Box, Divider, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
 import Paper from '@mui/material/Paper';
 import ResponsiveImage from '../common/ResponsiveImage';
 import PageWrapper from '../layout/PageWrapper';
-// Theme is provided globally via ThemeProvider in index.tsx
-
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -19,9 +17,9 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Content = () => {
-  // Höhe der rechten Textspalte messen und für Bildspalte übernehmen
   const textRef = useRef<HTMLDivElement | null>(null);
   const [textHeight, setTextHeight] = useState<number | undefined>(undefined);
+  const [titleVisible, setTitleVisible] = useState(false);
 
   useEffect(() => {
     const el = textRef.current;
@@ -32,6 +30,12 @@ const Content = () => {
     });
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    // Trigger a subtle fade-in for the hero title on mount
+    const t = requestAnimationFrame(() => setTitleVisible(true));
+    return () => cancelAnimationFrame(t);
   }, []);
 
   return (
@@ -89,24 +93,64 @@ const Content = () => {
         </Helmet>
 
         <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 }, display: { xs: 'none', md: 'block' } }}>
-          <ResponsiveImage
-            name="forestBeach"
-            dir="/optimized"
-            alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-            sizes="(min-width: 900px) 58vw, 100vw"
-            fallbackSrc="/forestBeach.jpg"
-            priority
-            aspectRatio="16 / 9"
-            intrinsicWidth={1600}
-            intrinsicHeight={900}
-          />
+          <Box sx={{ position: 'relative' }}>
+            <ResponsiveImage
+              name="forestBeach"
+              dir="/optimized"
+              alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
+              sizes="(min-width: 900px) 58vw, 100vw"
+              fallbackSrc="/forestBeach.jpg"
+              priority
+              aspectRatio="16 / 9"
+              intrinsicWidth={1600}
+              intrinsicHeight={600}
+              imgSx={{ filter: 'brightness(0.85)' }}
+            />
+            <Box sx={{ position: 'absolute', inset: 0, zIndex: 1, background: 'linear-gradient(180deg, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.55) 100%)' }} />
+            <Box sx={{ position: 'absolute', inset: 0, zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', px: { xs: 2, md: 3 } }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Typography
+                  component="h1"
+                  sx={{
+                    color: '#fff !important',
+                    typography: { xs: 'h6', md: 'h4', lg: 'h3' },
+                    fontWeight: 600,
+                    textAlign: 'center',
+                    textShadow: '0 4px 24px rgba(0,0,0,0.6)',
+                    maxWidth: { xs: '92%', md: '80%' },
+                    opacity: titleVisible ? 1 : 0,
+                    transform: titleVisible ? 'translateY(0)' : 'translateY(6px)',
+                    transition: 'opacity 700ms ease, transform 700ms ease',
+                    willChange: 'opacity, transform',
+                  }}
+                >
+                  Systemische Therapie in Lübeck
+                </Typography>
+                <Typography
+                  component="h2"
+                  sx={{
+                    mt: 1.5,
+                    color: '#fff !important',
+                    typography: { xs: 'body2', md: 'body1' },
+                    textAlign: 'center',
+                    textShadow: '0 3px 18px rgba(0,0,0,0.55)',
+                    maxWidth: { xs: '92%', md: '70%' },
+                    opacity: titleVisible ? 1 : 0,
+                    transform: titleVisible ? 'translateY(0)' : 'translateY(4px)',
+                    transition: 'opacity 900ms ease 120ms, transform 900ms ease 120ms',
+                    willChange: 'opacity, transform',
+                  }}
+                >
+                  Im Dialog neue Perspektiven entdecken – für mehr Klarheit und Handlungsspielraum.
+                </Typography>
+              </Box>
+            </Box>
+          </Box>
         </Item>
 
-        {/* Zwei-Spalten-Layout: Bild links, Text rechts in Abschnitte unterteilt */}
         <Grid container spacing={{ xs: 2, md: 4, xl: 6 }} sx={{ mt: { xs: 2, md: 10 }, mb: 4, alignItems: 'stretch', marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 } }}>
-          {/* Linke Spalte: Titelbild, gleich hohe Spalte durch Stretch */}
-          <Grid size={{ xs: 12, md: 5, xl: 6 }} sx={{ height: { xs: 'auto', md: textHeight } }}>
-            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: { xs: 'auto', md: '70%' }, display: 'flex', marginTop: { xs: 0, md: '4%' } }}>
+          <Grid size={{ xs: 12, md: 5, xl: 6 }} sx={{ height: { xs: 'auto', md: textHeight ?? 'auto' } }}>
+            <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: '100%', display: 'flex' }}>
               <ResponsiveImage
                 name="titelbild"
                 dir="/optimized"
@@ -114,15 +158,12 @@ const Content = () => {
                 sizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
                 fallbackSrc="/titelbild.jpg"
                 priority
-                aspectRatio="16 / 9"
-                intrinsicWidth={1600}
-                intrinsicHeight={900}
-                imgProps={{ style: { width: '100%', objectFit: 'cover' }, decoding: 'async' }}
+                containerSx={{ height: '100%' }}
+                imgSx={{ height: '100%' }}
               />
             </Item>
           </Grid>
 
-          {/* Rechte Spalte: Text, sinnvoll in Absätze/Abschnitte gegliedert */}
           <Grid size={{ xs: 12, md: 7, xl: 6 }}>
             <Box ref={textRef}>
               <Grid container rowSpacing={4}>
@@ -130,9 +171,6 @@ const Content = () => {
                 <Grid size={{ xs: 12 }}>
                   <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', width: '100%' }}>
                     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                      <Typography variant="h4" component="h1" textAlign={'start'} mb={2} gutterBottom>
-                        Systemische Therapie in Lübeck
-                      </Typography>
                       <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                         <Typography variant="body3">Herzlich willkommen!</Typography>
                       </Typography>
@@ -161,7 +199,6 @@ const Content = () => {
                   </Item>
                 </Grid>
 
-                {/* Abschnitt: Systemische Psychotherapie */}
                 <Grid size={{ xs: 12 }}>
                   <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none' }}>
 
@@ -178,25 +215,30 @@ const Content = () => {
                     <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
                       Insgesamt unterstützt die systemische Therapie dabei, Konflikte zu lösen, gesündere Beziehungsstrukturen zu entwickeln und nachhaltige Veränderungen im gesamten System zu bewirken.
                     </Typography>
-
-                    <Typography variant="body1" textAlign={'start'} mb={2} mt={6} gutterBottom>
-                      <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
-                    </Typography>
-
-                    <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                      Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
-                    </Typography>
-                    <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                      Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
-                    </Typography>
-                    <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
-                      Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
-                    </Typography>
                   </Item>
                 </Grid>
               </Grid>
             </Box>
           </Grid>
+        </Grid>
+
+        <Grid size={{ xs: 12 }}>
+          <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none' }}>
+
+            <Typography variant="body1" textAlign={'start'} mb={2} mt={6} gutterBottom>
+              <Typography variant="body3">Wie kann ich Ihnen helfen?</Typography>
+            </Typography>
+
+            <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+              Ob Sie sich in einer persönlichen Krise befinden, Beziehungsprobleme haben oder einfach nur das Gefühl haben, festzustecken: Ich biete Ihnen einen sicheren Raum, in dem Sie sich öffnen, Erkenntnisse erlangen und wachsen können.
+            </Typography>
+            <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+              Gemeinsam arbeiten wir daran, Ihre Lebensqualität zu verbessern und neue Perspektiven zu entwickeln. Nun ist die richtige Zeit für neue Impulse und mögliche Veränderungen gekommen!
+            </Typography>
+            <Typography variant="body1" textAlign={'start'} mb={2} gutterBottom>
+              Die systemische Therapie ist ein wirksames und wissenschaftlich anerkanntes psychotherapeutisches Richtlinienverfahren.
+            </Typography>
+          </Item>
         </Grid>
       </PageWrapper >
     </>

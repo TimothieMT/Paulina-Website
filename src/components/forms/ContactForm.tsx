@@ -50,7 +50,6 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     const email = String(formData.get('email') || '').trim();
     const message = String(formData.get('message') || '').trim();
 
-    // Client-side validation
     let hasError = false;
     if (!name) {
       setNameError('Bitte geben Sie Ihren Namen ein.');
@@ -98,7 +97,6 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       }
 
       form.reset();
-      // Also reset local validation and checkbox state after a send attempt
       setAppointmentType(null);
       setNameError(null);
       setEmailError(null);

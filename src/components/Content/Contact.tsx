@@ -143,12 +143,12 @@ function MainContactFullWidth() {
                   </Typography>
                   <Box component="ul" p={3} sx={{ listStyleType: 'none', pl: 0, m: 0 }}>
                     <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>
+                      <Typography variant="subtitle1" component="span">
                         Montag von 11:00–12:00 Uhr
                       </Typography>
                     </Box>
                     <Box component="li">
-                      <Typography variant="subtitle1" component="span" fontFamily={'medium'}>
+                      <Typography variant="subtitle1" component="span">
                         Donnerstag von 11:00–12:00 Uhr
                       </Typography>
                     </Box>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box } from '@mui/material';
+import { Box, SxProps, Theme } from '@mui/material';
 
 type ImgLoading = 'lazy' | 'eager';
 type ImgDecoding = 'async' | 'auto' | 'sync';
@@ -21,6 +21,8 @@ export interface ResponsiveImageProps {
   objectFit?: React.CSSProperties['objectFit'];
   borderRadius?: number | string;
   imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
+  containerSx?: SxProps<Theme>;
+  imgSx?: SxProps<Theme>;
 }
 
 const defaultWidths = [400, 800, 1200, 1600];
@@ -41,6 +43,8 @@ export function ResponsiveImage({
   intrinsicHeight,
   objectFit = 'cover',
   imgProps,
+  containerSx,
+  imgSx,
 }: ResponsiveImageProps) {
   const makeSrcSet = (ext: string) =>
     widths.map((w) => `${dir}/${name}-${w}.${ext} ${w}w`).join(', ');
@@ -53,7 +57,7 @@ export function ResponsiveImage({
   const finalLoading: ImgLoading = priority ? 'eager' : loading;
 
   // Try to compute height from aspect ratio if only width provided
-  let widthAttr = intrinsicWidth ?? Math.max(...widths);
+  let widthAttr = intrinsicWidth;
   let heightAttr = intrinsicHeight;
   if (!heightAttr && aspectRatio && widthAttr) {
     const parts = aspectRatio.split('/').map((p) => Number(String(p).trim()));
@@ -65,7 +69,7 @@ export function ResponsiveImage({
   }
 
   return (
-    <Box component="picture" sx={{ display: 'block' }}>
+    <Box component="picture" sx={{ display: 'block', ...(containerSx || {}) }}>
       {formats.map((fmt) => (
         <source
           key={fmt}
@@ -88,6 +92,7 @@ export function ResponsiveImage({
           display: 'block',
           objectFit,
           ...(aspectRatio ? { aspectRatio } : {}),
+          ...(imgSx || {}),
         }}
         {...imgProps}
       />

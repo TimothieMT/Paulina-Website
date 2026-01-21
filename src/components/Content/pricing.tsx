@@ -1,8 +1,7 @@
 import { Helmet } from 'react-helmet';
-import { Box, Card, CardContent, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import PageWrapper from '../layout/PageWrapper';
-// Theme is provided globally via ThemeProvider in index.tsx
 
 const services = [
   {
@@ -47,11 +46,11 @@ const Pricing = () => {
         <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
         <link rel="canonical" href="https://www.therapie-tolk.de/pricing" />
       </Helmet>
-      <PageWrapper maxWidth="md">
+      <PageWrapper maxWidth="xl">
         <Box component="article" sx={{
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
+          alignItems: 'flex-start',
           textAlign: 'center',
           backgroundColor: (t) => t.palette.background.default,
           width: '90%',
@@ -64,29 +63,27 @@ const Pricing = () => {
             Die Kosten der systemischen Therapie trägt die Klientin/der Klient auf Selbstzahlerbasis in Eigenleistung.
           </Typography>
           <Grid
-            size={{ xs: 12, md: 6 }}
             container
-            spacing={8}
-            component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0, mt: 7, justifyContent: 'center' }}
+            spacing={6}
+            sx={{ mt: 7, justifyContent: 'center' }}
           >
             {services.map((service, index) => (
-              <Card sx={{ maxWidth: 345, backgroundColor: '#efeeee', border: '1px solid #85ab7f' }} key={index}>
-                <CardContent>
-                  <Typography gutterBottom variant="body3" component="div">
+              <Grid key={index} size={{ xs: 12, md: 6 }}>
+                <Box component="section" sx={{ textAlign: 'left' }}>
+                  <Typography variant="h6" component="h2">
                     {service.title}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', marginBottom: 2 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}>
                     {service.head}
                   </Typography>
-                  <Typography variant="h6" sx={{ color: 'text.secondary' }}>
+                  <Typography variant="subtitle1" sx={{ mt: 1.5 }}>
                     {service.price}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', mt: 3 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2 }}>
                     {service.description}
                   </Typography>
-                </CardContent>
-              </Card>
+                </Box>
+              </Grid>
             ))}
           </Grid>
           <script type="application/ld+json">

@@ -5,11 +5,13 @@ declare module '@mui/material/styles' {
   interface TypographyVariants {
     p: CSSProperties;
     body3: CSSProperties;
+    span: CSSProperties;
   }
 
   interface TypographyVariantsOptions {
     p?: CSSProperties;
     body3?: CSSProperties;
+    span?: CSSProperties;
   }
 }
 
@@ -17,6 +19,7 @@ declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     p: true;
     body3: true;
+    span: true;
   }
 }
 

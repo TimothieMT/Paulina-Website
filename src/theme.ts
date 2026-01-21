@@ -97,6 +97,13 @@ let theme = createTheme({
       letterSpacing: 3,
       lineHeight: 1.5,
     } as any,
+    span: {
+      fontFamily: 'light, sans-serif',
+      fontSize: '1.1rem',
+      letterSpacing: 3,
+      lineHeight: 1.5,
+      color: brandGreen,
+    } as any,
   },
 });
 

@@ -12,9 +12,6 @@ import { Link } from 'react-router-dom';
 import Grid from '@mui/material/Grid2';
 import { Divider } from '@mui/material';
 
-
-// Using global theme via ThemeProvider at the app root
-
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
 
@@ -28,7 +25,7 @@ function Navbar() {
 
   return (
     <AppBar
-      position="sticky"  // <- changed from "static" to "sticky"
+      position="sticky"
       sx={{
         background: '#efeeee',
         boxShadow: 'none',
@@ -36,8 +33,7 @@ function Navbar() {
         marginBottom: 3,
         marginTop: 4,
         top: 0,
-        zIndex: (theme) => theme.zIndex.drawer + 1, // ensures sticky stays above drawers/sidebars
-        // Fallback for Safari/iOS if needed:
+        zIndex: (theme) => theme.zIndex.drawer + 1,
         '@supports (-webkit-touch-callout: none)': {
           position: 'sticky !important',
         },
@@ -54,9 +50,7 @@ function Navbar() {
           width: '100%',
         }}
       >
-        {/* Desktop Grid neu: Logo (links) – Links (zentral, einzeilig) – CTA (rechts) */}
         <Grid container columns={{ xs: 12, md: 12 }} alignItems="center" width="100%" justifyContent="space-around" sx={{ display: { md: 'inline-flex', lg: 'flex' }, flexDirection: { md: 'column', lg: 'row' } }}>
-          {/* Links mittig: einzeilige horizontale Liste, nur md+ */}
           <Grid size={{ xs: 0, md: 8 }} sx={{ display: { xs: 'none', md: 'flex' }, minWidth: 0 }}>
             <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'nowrap' }}>
               {[
@@ -115,8 +109,6 @@ function Navbar() {
           </Grid>
         </Grid>
 
-
-        {/* Mobile Header: Logo links, IconButton rechts nebeneinander */}
         <Box sx={{ display: { xs: 'flex', md: 'none' }, width: '100%', alignItems: 'center', justifyContent: 'space-between', marginRight: 2 }}>
           <Link to="/">
             <Box
@@ -187,7 +179,6 @@ function Navbar() {
                 </Typography>
               </MenuItem>
             ))}
-
           </Menu>
         </Box>
       </Toolbar>
