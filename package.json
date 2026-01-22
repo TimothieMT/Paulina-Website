@@ -8,7 +8,8 @@
     "optimize-images": "node scripts/optimize-images.mjs",
     "build": "node scripts/optimize-images.mjs && vite build && node scripts/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lh:run": "node scripts/lh-ci.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.13.5",
@@ -40,6 +41,8 @@
     "puppeteer": "^23.7.0",
     "sharp": "^0.33.5",
     "typescript-eslint": "^8.11.0",
-    "vite": "^5.4.10"
+    "vite": "^5.4.10",
+    "lighthouse": "^12.0.0",
+    "chrome-launcher": "^1.0.0"
   }
 }

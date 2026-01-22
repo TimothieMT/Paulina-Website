@@ -5,9 +5,10 @@ export interface ServiceCardProps {
   title: string;
   description: string;
   image: string;
+  priority?: boolean;
 }
 
-export default function ServiceCard({ title, description, image }: ServiceCardProps) {
+export default function ServiceCard({ title, description, image, priority = false }: ServiceCardProps) {
   const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
   const slug = title
     .toLowerCase()
@@ -29,9 +30,14 @@ export default function ServiceCard({ title, description, image }: ServiceCardPr
         name={base}
         dir="/optimized"
         alt={title}
-        sizes="(min-width: 900px) 400px, 100vw"
+        widths={[320, 600, 800, 1200]}
+        sizes="(max-width: 600px) 88vw, (max-width: 1200px) 42vw, 240px"
+        priority={priority}
         objectFit="cover"
-        imgProps={{ style: { height: 200 }, itemProp: 'image', loading: 'lazy', decoding: 'async' }}
+        aspectRatio="4 / 3"
+        intrinsicWidth={800}
+        intrinsicHeight={600}
+        imgProps={{ itemProp: 'image' }}
       />
       <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
         <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />

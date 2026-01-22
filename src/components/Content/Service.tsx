@@ -82,6 +82,14 @@ const Service = () => {
         <meta name="twitter:description" content="Systemische Therapie, Paartherapie, Angstbewältigung und mehr in Lübeck." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
         <link rel="canonical" href="https://www.therapie-tolk.de/services" />
+        <link
+          rel="preload"
+          as="image"
+          href="/optimized/psychotherapie-320.avif"
+          imageSrcSet="/optimized/psychotherapie-320.avif 320w, /optimized/psychotherapie-600.avif 600w, /optimized/psychotherapie-800.avif 800w, /optimized/psychotherapie-1200.avif 1200w, /optimized/psychotherapie-1600.avif 1600w"
+          imageSizes="(min-width: 900px) 360px, 100vw"
+          fetchPriority="high"
+        />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
@@ -129,7 +137,7 @@ const Service = () => {
           >
             {services.map((service, index) => (
               <Grid key={index} size={{ xs: 12, sm: 6, md: 6 }} component="li" sx={{ display: 'flex' }}>
-                <ServiceCard title={service.title} description={service.description} image={service.image} />
+                <ServiceCard title={service.title} description={service.description} image={service.image} priority={index === 0} />
               </Grid>
             ))}
             <Grid size={{ xs: 12 }}>

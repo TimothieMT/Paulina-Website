@@ -51,6 +51,14 @@ function MainContactFullWidth() {
         <meta name="twitter:description" content="Systemische Therapie & Beratung in Lübeck und Schleswig-Holstein. Vereinbaren Sie unkompliziert einen Termin." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
         <link rel="canonical" href="https://www.therapie-tolk.de/contact" />
+        <link
+          rel="preload"
+          as="image"
+          href="/optimized/titelzwei-320.avif"
+          imageSrcSet="/optimized/titelzwei-320.avif 320w, /optimized/titelzwei-600.avif 600w, /optimized/titelzwei-800.avif 800w, /optimized/titelzwei-1200.avif 1200w, /optimized/titelzwei-1600.avif 1600w"
+          imageSizes="(max-width: 600px) 42vw, (max-width: 1200px) 30vw, 22vw"
+          fetchPriority="high"
+        />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -120,6 +128,22 @@ function MainContactFullWidth() {
                 <Typography variant="h5" component="h1" gutterBottom>
                   Kontakt
                 </Typography>
+                <Box component="div" sx={{ my: 2 }}>
+                  <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, mb: 2 }}>
+                    <ResponsiveImage
+                      name="titelzwei"
+                      dir="/optimized"
+                      alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
+                      sizes="(max-width: 600px) 46vw, (max-width: 1100px) 52vw, 38vw"
+                      aspectRatio="14/10"
+                      intrinsicWidth={1600}
+                      intrinsicHeight={1143}
+                      priority
+                      objectFit="contain"
+                      fallbackSrc="/titelzwei.jpg"
+                    />
+                  </Item>
+                </Box>
                 <Typography component="p">
                   Jetzt ist der richtige Moment für positive Veränderungen! Nehmen Sie unverbindlich Kontakt mit mir auf ich freue mich, von Ihnen zu hören.
                 </Typography>
@@ -127,17 +151,6 @@ function MainContactFullWidth() {
                   Für dringende Anliegen halte ich kurzfristige Termine bereit, da mir schnelle Unterstützung besonders wichtig ist. Bitte weisen Sie bei Ihrer Anfrage auf die Dringlichkeit hin, damit ich entsprechend reagieren kann.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
-                  <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, mb: 2 }}>
-                    <ResponsiveImage
-                      name="titelzwei"
-                      dir="/optimized"
-                      alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
-                      sizes="(min-width: 1400px) 900px, (min-width: 1100px) 800px, (min-width: 900px) 700px, 90vw"
-                      aspectRatio="14/10"
-                      objectFit="contain"
-                      fallbackSrc="/titelzwei.jpg"
-                    />
-                  </Item>
                   <Typography component="p">
                     Telefonisch erreichen Sie mich während meiner Sprechzeiten:
                   </Typography>
@@ -164,6 +177,51 @@ function MainContactFullWidth() {
 
               <Box sx={{ mb: 4 }}>
                 <ContactForm />
+              </Box>
+
+              <Box component="section" aria-labelledby="notfall-heading" sx={{ mb: 4 }}>
+                <Typography variant="h6" component="h3" gutterBottom id="notfall-heading">
+                  Wichtiger Hinweis bei akuten Krisen
+                </Typography>
+                <Typography component="p" sx={{ mb: 2 }}>
+                  Bei akuter Selbst- oder Fremdgefährdung wenden Sie sich bitte sofort an den Notruf
+                  <strong> 112</strong> oder die nächstgelegene psychiatrische Klinik. Folgende Anlaufstellen bieten
+                  Hilfe rund um die Uhr:
+                </Typography>
+                <Box component="ul" sx={{ listStyleType: 'none', pl: 0, m: 0 }}>
+                  <Box component="li" sx={{ mb: 1 }}>
+                    <Typography variant="subtitle1" component="span">
+                      Ärztlicher Bereitschaftsdienst:&nbsp;
+                      <MuiLink href="tel:116117" underline="none" color={"#737373"}>
+                        116&nbsp;117
+                      </MuiLink>
+                    </Typography>
+                  </Box>
+                  <Box component="li" sx={{ mb: 1 }}>
+                    <Typography variant="subtitle1" component="span">
+                      TelefonSeelsorge:&nbsp;
+                      <MuiLink href="tel:08001110111" underline="none" color={"#737373"}>
+                        0800&nbsp;111&nbsp;0&nbsp;111
+                      </MuiLink>
+                      &nbsp;/&nbsp;
+                      <MuiLink href="tel:08001110222" underline="none" color={"#737373"}>
+                        0800&nbsp;111&nbsp;0&nbsp;222
+                      </MuiLink>
+                    </Typography>
+                  </Box>
+                  <Box component="li" sx={{ mb: 1 }}>
+                    <Typography variant="subtitle1" component="span">
+                      Website:&nbsp;
+                      <MuiLink href="https://www.telefonseelsorge.de/" underline="none" target="_blank" rel="noopener noreferrer" sx={{ color: '#737373' }}>
+                        www.telefonseelsorge.de
+                      </MuiLink>
+                    </Typography>
+                  </Box>
+                </Box>
+                <Typography component="p" sx={{ mt: 2 }}>
+                  Die hier angebotene Therapie ersetzt keine akut-medizinische oder psychiatrische Behandlung.
+                  Bitte suchen Sie in Notfällen unmittelbar Hilfe.
+                </Typography>
               </Box>
 
               <Box>

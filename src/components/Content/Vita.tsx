@@ -25,6 +25,14 @@ const Vita = () => {
         <meta name="twitter:description" content="Systemische Therapie – Qualifikationen und persönlicher Ansatz." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
         <link rel="canonical" href="https://www.therapie-tolk.de/aboutme" />
+        <link
+          rel="preload"
+          as="image"
+          href="/optimized/uebermich-320.avif"
+          imageSrcSet="/optimized/uebermich-320.avif 320w, /optimized/uebermich-600.avif 600w, /optimized/uebermich-800.avif 800w, /optimized/uebermich-1200.avif 1200w, /optimized/uebermich-1600.avif 1600w"
+          imageSizes="(max-width: 600px) 38vw, (max-width: 1200px) 32vw, 22vw"
+          fetchPriority="high"
+        />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
@@ -70,8 +78,12 @@ const Vita = () => {
                   name="uebermich"
                   dir="/optimized"
                   alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
-                  sizes="(min-width: 900px) 45vw, 90vw"
+                  sizes="(max-width: 600px) 40vw, (max-width: 1200px) 32vw, 26vw"
                   fallbackSrc="/uebermich.jpg"
+                  priority
+                  aspectRatio="1 / 1"
+                  intrinsicWidth={800}
+                  intrinsicHeight={800}
                   containerSx={{ height: '100%' }}
                   imgSx={{ height: '100%' }}
                 />

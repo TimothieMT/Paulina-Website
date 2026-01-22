@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Divider, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { styled } from '@mui/material/styles';
@@ -17,20 +17,7 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const Content = () => {
-  const textRef = useRef<HTMLDivElement | null>(null);
-  const [textHeight, setTextHeight] = useState<number | undefined>(undefined);
   const [titleVisible, setTitleVisible] = useState(false);
-
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver((entries) => {
-      const h = entries[0]?.contentRect?.height;
-      if (h) setTextHeight(h);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
 
   useEffect(() => {
     // Trigger a subtle fade-in for the hero title on mount
@@ -85,9 +72,9 @@ const Content = () => {
           <link
             rel="preload"
             as="image"
-            href="/optimized/titelbild-800.avif"
-            imageSrcSet="/optimized/titelbild-400.avif 400w, /optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w"
-            imageSizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
+            href="/optimized/titelbild-320.avif"
+            imageSrcSet="/optimized/titelbild-320.avif 320w, /optimized/titelbild-600.avif 600w, /optimized/titelbild-800.avif 800w, /optimized/titelbild-1200.avif 1200w, /optimized/titelbild-1600.avif 1600w"
+            imageSizes="(max-width: 600px) 72vw, (max-width: 1200px) 38vw, 28vw"
             fetchPriority="high"
           />
         </Helmet>
@@ -98,7 +85,8 @@ const Content = () => {
               name="forestBeach"
               dir="/optimized"
               alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-              sizes="(min-width: 900px) 58vw, 100vw"
+              widths={[320, 600, 800, 1200]}
+              sizes="(max-width: 600px) 92vw, (max-width: 1200px) 70vw, 55vw"
               fallbackSrc="/forestBeach.jpg"
               priority
               aspectRatio="16 / 9"
@@ -149,15 +137,19 @@ const Content = () => {
         </Item>
 
         <Grid container spacing={{ xs: 2, md: 4, xl: 6 }} sx={{ mt: { xs: 2, md: 10 }, mb: 4, alignItems: 'stretch', marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 } }}>
-          <Grid size={{ xs: 12, md: 5, xl: 6 }} sx={{ height: { xs: 'auto', md: textHeight ?? 'auto' } }}>
+          <Grid size={{ xs: 12, md: 5, xl: 6 }}>
             <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, height: '100%', display: 'flex' }}>
               <ResponsiveImage
                 name="titelbild"
                 dir="/optimized"
                 alt="Person mit langen blonden Haaren sitzt in einem hellen Büro; schwarzer Blazer, blau‑weiß gestreiftes Hemd."
-                sizes="(min-width: 1200px) 23vw, (min-width: 900px) 40vw, 100vw"
+                widths={[320, 600, 800, 1200]}
+                sizes="(max-width: 600px) 72vw, (max-width: 1200px) 38vw, 28vw"
                 fallbackSrc="/titelbild.jpg"
                 priority
+                aspectRatio="5 / 7"
+                intrinsicWidth={800}
+                intrinsicHeight={1120}
                 containerSx={{ height: '100%' }}
                 imgSx={{ height: '100%' }}
               />
@@ -165,7 +157,7 @@ const Content = () => {
           </Grid>
 
           <Grid size={{ xs: 12, md: 7, xl: 6 }}>
-            <Box ref={textRef}>
+            <Box>
               <Grid container rowSpacing={4}>
                 {/* Abschnitt: Einleitung */}
                 <Grid size={{ xs: 12 }}>

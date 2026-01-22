@@ -41,15 +41,14 @@ const Footer = () => {
                     srcSet="/optimized/Logo-400.avif 400w, /optimized/Logo-800.avif 800w"
                     sizes="(max-width: 600px) 150px, 300px"
                   />
-                  <Box
-                    component="img"
+                  <img
                     src="/Logo.png"
-                    alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort „THERAPIE“ und rechts daneben „TOLK“, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz „SYSTEMISCHE THERAPIE“ in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
+                    alt="Das Logo zeigt mittig die Silhouette eines menschlichen Kopfes im Seitenprofil, der aus stilisierten grünen Blättern und Zweigen geformt ist und Wachstum, Gesundheit und Lebenskraft symbolisiert. Links neben der Silhouette steht das Wort \u201ETHERAPIE\u201C und rechts daneben \u201ETOLK\u201C, beide Wörter in klaren, grauen Großbuchstaben. Unterhalb des Logos befindet sich der Zusatz \u201ESYSTEMISCHE THERAPIE\u201C in kleinerer, ebenfalls grauer Schrift, was auf die therapeutische Fachrichtung hinweist."
                     loading="lazy"
                     decoding="async"
                     width={1896}
                     height={522}
-                    sx={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
+                    style={{ width: isSmallScreen ? '150px' : '300px', height: 'auto' }}
                   />
                 </Box>
               </Link>

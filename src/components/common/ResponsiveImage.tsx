@@ -25,7 +25,7 @@ export interface ResponsiveImageProps {
   imgSx?: SxProps<Theme>;
 }
 
-const defaultWidths = [400, 800, 1200, 1600];
+const defaultWidths = [320, 600, 800, 1200, 1600];
 
 export function ResponsiveImage({
   name,
@@ -53,8 +53,10 @@ export function ResponsiveImage({
   const fallback =
     fallbackSrc || `${dir}/${name}-${Math.min(...widths)}.${firstFormat}`;
 
+  // Determine final loading/decoding, priority takes precedence over any incoming imgProps
   const fetchPriority = priority ? 'high' : 'auto';
-  const finalLoading: ImgLoading = priority ? 'eager' : loading;
+  const finalLoading: ImgLoading = priority ? 'eager' : (imgProps?.loading as ImgLoading) || loading;
+  const finalDecoding: ImgDecoding = priority ? 'async' : (imgProps?.decoding as ImgDecoding) || decoding;
 
   // Try to compute height from aspect ratio if only width provided
   let widthAttr = intrinsicWidth;
@@ -65,6 +67,19 @@ export function ResponsiveImage({
       const [w, h] = parts;
       const ratio = w / h;
       heightAttr = Math.round(widthAttr / ratio);
+    }
+  }
+
+  // If no intrinsic sizes provided but aspect ratio exists, set a sensible
+  // width/height to preserve layout (helps Lighthouse "unsized-images").
+  if (!widthAttr && !heightAttr && aspectRatio) {
+    const maxW = Math.max(...widths);
+    const parts = aspectRatio.split('/').map((p) => Number(String(p).trim()));
+    if (parts.length === 2 && parts.every((n) => !Number.isNaN(n) && n > 0)) {
+      const [w, h] = parts;
+      const ratio = w / h;
+      widthAttr = maxW;
+      heightAttr = Math.round(maxW / ratio);
     }
   }
 
@@ -83,7 +98,7 @@ export function ResponsiveImage({
         src={fallback}
         alt={alt}
         loading={finalLoading}
-        decoding={decoding}
+        decoding={finalDecoding}
         fetchPriority={fetchPriority}
         width={widthAttr}
         height={heightAttr}
@@ -94,7 +109,10 @@ export function ResponsiveImage({
           ...(aspectRatio ? { aspectRatio } : {}),
           ...(imgSx || {}),
         }}
-        {...imgProps}
+        {...(() => {
+          const { loading: _l, decoding: _d, ...rest } = imgProps || {};
+          return rest;
+        })()}
       />
     </Box>
   );
