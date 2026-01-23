@@ -4,7 +4,10 @@ import net from 'net';
 import { spawn } from 'child_process';
 import puppeteer from 'puppeteer';
 
-const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact', '/policy', '/services'];
+const routes = ['/', '/preise', '/uebermich', '/impressum', '/startseite',
+  '/kontakt', '/policy', '/leistungen', '/systemische-therapie-luebeck',
+  '/paartherapie-luebeck', '/hypnose-luebeck', '/angst-innere-unruhe-luebeck', '/sexualtherapie-luebeck',
+  '/persoenlichkeitsentwicklung-luebeck', '/familientherapie-luebeck', '/mutterschaft-luebeck', '/elternschaft-luebeck'];
 
 (async () => {
   const distDir = path.resolve('dist');
@@ -48,7 +51,7 @@ const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact
     await page.goto(url, { waitUntil: 'networkidle2' });
     await page.waitForSelector('#root');
     const html = await page.content();
-    const fileName = route === '/' ? 'index.html' : `${route.replace(/^\//,'')}.html`;
+    const fileName = route === '/' ? 'index.html' : `${route.replace(/^\//, '')}.html`;
     fs.writeFileSync(path.join(distDir, fileName), html);
     console.log('Prerendered:', fileName);
   }
@@ -61,8 +64,8 @@ const routes = ['/', '/pricing', '/aboutme', '/impressum', '/content', '/contact
     const done = () => { if (!resolved) { resolved = true; resolve(); } };
     child.once('exit', done);
     child.once('close', done);
-    try { child.kill('SIGTERM'); } catch {}
-    setTimeout(() => { try { child.kill('SIGKILL'); } catch {} }, timeoutMs);
+    try { child.kill('SIGTERM'); } catch { }
+    setTimeout(() => { try { child.kill('SIGKILL'); } catch { } }, timeoutMs);
     setTimeout(done, timeoutMs + 500);
   });
 
