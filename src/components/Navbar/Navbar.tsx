@@ -55,9 +55,9 @@ function Navbar() {
             <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'nowrap' }}>
               {[
                 { name: 'Startseite', path: '/' },
-                { name: 'Über mich', path: '/aboutme' },
-                { name: 'Leistungen', path: '/services' },
-                { name: 'Kostenübersicht', path: '/pricing' },
+                { name: 'Über mich', path: '/uebermich' },
+                { name: 'Leistungen', path: '/leistungen' },
+                { name: 'Kostenübersicht', path: '/preise' },
               ].map((page) => (
                 <Button
                   key={page.name}
@@ -77,7 +77,7 @@ function Navbar() {
               <Button
                 component={Link}
                 variant="text"
-                to="/contact"
+                to="/kontakt"
                 sx={{
                   color: '#737373',
                   '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' },
@@ -152,10 +152,10 @@ function Navbar() {
 
             {[
               { name: 'Startseite', path: '/' },
-              { name: 'Leistungen', path: '/services' },
-              { name: 'Über mich', path: '/aboutme' },
-              { name: 'Kostenübersicht', path: '/pricing' },
-              { name: 'Termin vereinbaren', path: '/contact' },
+              { name: 'Leistungen', path: '/leistungen' },
+              { name: 'Über mich', path: '/uebermich' },
+              { name: 'Kostenübersicht', path: '/preise' },
+              { name: 'Termin vereinbaren', path: '/kontakt' },
             ].map((page, idx, arr) => (
               <MenuItem
                 key={page.name}

@@ -99,7 +99,6 @@ export function ResponsiveImage({
         alt={alt}
         loading={finalLoading}
         decoding={finalDecoding}
-        fetchPriority={fetchPriority}
         width={widthAttr}
         height={heightAttr}
         sx={{
@@ -109,6 +108,7 @@ export function ResponsiveImage({
           ...(aspectRatio ? { aspectRatio } : {}),
           ...(imgSx || {}),
         }}
+        {...{ fetchpriority: fetchPriority }}
         {...(() => {
           const { loading: _l, decoding: _d, ...rest } = imgProps || {};
           return rest;

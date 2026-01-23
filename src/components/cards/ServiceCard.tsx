@@ -1,4 +1,5 @@
-import { Card, CardContent, Typography } from '@mui/material';
+import { Card, CardContent, Typography, Button } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import ResponsiveImage from '../common/ResponsiveImage';
 
 export interface ServiceCardProps {
@@ -6,9 +7,10 @@ export interface ServiceCardProps {
   description: string;
   image: string;
   priority?: boolean;
+  link?: string;
 }
 
-export default function ServiceCard({ title, description, image, priority = false }: ServiceCardProps) {
+export default function ServiceCard({ title, description, image, priority = false, link }: ServiceCardProps) {
   const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
   const slug = title
     .toLowerCase()
@@ -18,6 +20,7 @@ export default function ServiceCard({ title, description, image, priority = fals
     .replace(/ß/g, 'ss')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+  const shortDescription = description.length > 240 ? `${description.slice(0, 240).trim()}…` : description;
   return (
     <Card
       component="article"
@@ -36,10 +39,10 @@ export default function ServiceCard({ title, description, image, priority = fals
         objectFit="cover"
         aspectRatio="4 / 3"
         intrinsicWidth={800}
-        intrinsicHeight={600}
+        intrinsicHeight={300}
         imgProps={{ itemProp: 'image' }}
       />
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5 }}>
         <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />
         <meta itemProp="serviceType" content={title} />
         <meta itemProp="category" content="Psychotherapie, Systemische Therapie" />
@@ -57,9 +60,21 @@ export default function ServiceCard({ title, description, image, priority = fals
         >
           {title}
         </Typography>
-        <Typography variant="subtitle1" component="p" sx={{ color: 'text.secondary', mt: 1 }} itemProp="description">
+        <Typography variant="subtitle1" component="p" sx={{ color: 'text.secondary', flexGrow: 1 }} itemProp="description">
           {description}
         </Typography>
+        {link && (
+          <Button
+            component={RouterLink}
+            to={link}
+            variant="outlined"
+            color="primary"
+            fullWidth
+            sx={{ mt: 'auto', '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' } }}
+          >
+            Mehr erfahren
+          </Button>
+        )}
       </CardContent>
     </Card>
   );

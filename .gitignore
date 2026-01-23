@@ -46,3 +46,6 @@ Thumbs.db
 
 # Local deployment scripts (keep server-only helpers out of VCS)
 scripts/deploy.sh
+
+# Lighthouse reports    
+lighthouse-report/

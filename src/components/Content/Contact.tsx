@@ -1,5 +1,5 @@
 // no React import needed with react-jsx
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import Grid2 from '@mui/material/Grid2';
@@ -9,13 +9,10 @@ import ResponsiveImage from '../common/ResponsiveImage';
 import AddressBlock from '../common/AddressBlock';
 import ContactForm from '../forms/ContactForm';
 
-// Theme is provided globally via ThemeProvider in index.tsx
-const CleanGrid = styled(Grid2, {
-  shouldForwardProp: (prop) => prop !== 'item',
-})({});
-
-// legacy styled form removed; ContactForm handles layout
-
+const CleanGrid = styled(Grid2)({
+  width: '100%',
+  maxWidth: '100%',
+});
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: theme.palette.mode === 'dark' ? '#1A2027' : '#fff',
@@ -54,9 +51,9 @@ function MainContactFullWidth() {
         <link
           rel="preload"
           as="image"
-          href="/optimized/titelzwei-320.avif"
-          imageSrcSet="/optimized/titelzwei-320.avif 320w, /optimized/titelzwei-600.avif 600w, /optimized/titelzwei-800.avif 800w, /optimized/titelzwei-1200.avif 1200w, /optimized/titelzwei-1600.avif 1600w"
-          imageSizes="(max-width: 600px) 42vw, (max-width: 1200px) 30vw, 22vw"
+          href="/optimized/titelzwei-400.avif"
+          imageSrcSet="/optimized/titelzwei-400.avif 400w, /optimized/titelzwei-800.avif 800w, /optimized/titelzwei-1200.avif 1200w, /optimized/titelzwei-1600.avif 1600w"
+          imageSizes="(max-width: 600px) 46vw, (max-width: 1100px) 52vw, 38vw"
           fetchPriority="high"
         />
         <script type="application/ld+json">
@@ -112,18 +109,22 @@ function MainContactFullWidth() {
           alignItems: 'flex-start',
           textAlign: 'left',
           backgroundColor: (t) => t.palette.background.default,
+          width: '100%',
+          overflow: 'hidden',
         }}>
           <CleanGrid
             container
-            spacing={4}
+            spacing={{ xs: 3, md: 4 }}
             sx={{
               display: 'flex',
               flexDirection: 'column',
               alignContent: 'center',
-              width: '100%'
+              alignItems: 'stretch',
+              width: '100%',
+              maxWidth: '100%',
             }}
           >
-            <CleanGrid>
+            <CleanGrid >
               <Box sx={{ mb: 4 }}>
                 <Typography variant="h5" component="h1" gutterBottom>
                   Kontakt
@@ -134,12 +135,13 @@ function MainContactFullWidth() {
                       name="titelzwei"
                       dir="/optimized"
                       alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
-                      sizes="(max-width: 600px) 46vw, (max-width: 1100px) 52vw, 38vw"
+                      sizes="(max-width: 600px) 100vw, (max-width: 1100px) 80vw, 60vw"
                       aspectRatio="14/10"
                       intrinsicWidth={1600}
                       intrinsicHeight={1143}
                       priority
-                      objectFit="contain"
+                      objectFit="cover"
+                      imgSx={{ maxHeight: { xs: 240, sm: 360, md: 600 } }}
                       fallbackSrc="/titelzwei.jpg"
                     />
                   </Item>
@@ -236,7 +238,7 @@ function MainContactFullWidth() {
               </Box>
             </CleanGrid>
 
-            <CleanGrid>
+            <CleanGrid >
               <AddressBlock />
             </CleanGrid>
           </CleanGrid>
@@ -245,14 +247,15 @@ function MainContactFullWidth() {
             underline="none"
             target={'_blank'}
             rel="noopener noreferrer"
+            sx={{ display: 'block', width: '100%' }}
           >
             <ResponsiveImage
               name="place"
               dir="/optimized"
               alt="Praxisstandort Karte – Beckergrube 2, Lübeck"
-              sizes="90vw"
+              sizes="(max-width: 600px) 100vw, 90vw"
               fallbackSrc="/place.png"
-              imgProps={{ style: { width: '100%', maxWidth: '90vw', height: 'auto', borderRadius: 4, border: '1px solid #85ab7f', marginTop: 20 } }}
+              imgProps={{ style: { width: '100%', maxWidth: '100%', height: 'auto', borderRadius: 4, border: '1px solid #85ab7f', marginTop: 20 } }}
             />
           </MuiLink>
         </Box>

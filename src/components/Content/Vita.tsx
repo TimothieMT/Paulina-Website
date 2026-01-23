@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Box, Divider, Typography } from '@mui/material';
 import PageWrapper from '../layout/PageWrapper';
 import ResponsiveImage from '../common/ResponsiveImage';
@@ -162,32 +162,32 @@ const Vita = () => {
             <Typography variant="subtitle1" component="h3" sx={{ mt: 2, mb: 1, color: '#85ab7f !important' }}>
               Akademische Ausbildung
             </Typography>
-            <Box component="ul" sx={{ pl: 3, m: 0, listStyleType: 'none' }}>
-              <Typography component="li" sx={{ mt: 0.5 }}>Master of Science in Klinischer- und Gesundheitspsychologie, Freie Universität Berlin</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Bachelor of Science in Psychologie, Freie Universität Berlin</Typography>
+            <Box component="div" sx={{ pl: 0, m: 0 }}>
+              <Typography component="p" sx={{ mt: 0.5 }}>Master of Science in Klinischer- und Gesundheitspsychologie, Freie Universität Berlin</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Bachelor of Science in Psychologie, Freie Universität Berlin</Typography>
             </Box>
 
             <Typography variant="subtitle1" component="h3" sx={{ mt: 3, mb: 1, color: '#85ab7f !important' }}>
               Therapeutische Weiterbildungen
             </Typography>
-            <Box component="ul" sx={{ pl: 3, m: 0, listStyleType: 'none' }}>
-              <Typography component="li" sx={{ mt: 0.5 }}>Systemische Therapie</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Familientherapie, Paartherapie und Sexualtherpie</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Klinische Hypnose / Hypnotherapie (M.E.G.)</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Ego-State-Therapie</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Systemische Beratung in der Sozialen Arbeit</Typography>
+            <Box component="div" sx={{ pl: 0, m: 0 }}>
+              <Typography component="p" sx={{ mt: 0.5 }}>Systemische Therapie</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Familientherapie, Paartherapie und Sexualtherpie</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Klinische Hypnose / Hypnotherapie (M.E.G.)</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Ego-State-Therapie</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Systemische Beratung in der Sozialen Arbeit</Typography>
             </Box>
 
             <Typography variant="subtitle1" component="h3" sx={{ mt: 3, mb: 1, color: '#85ab7f !important' }}>
               Schwerpunkte & Arbeitsweise
             </Typography>
-            <Box component="ul" sx={{ pl: 3, m: 0, listStyleType: 'none' }}>
-              <Typography component="li" sx={{ mt: 0.5 }}>Einzel-, Paar- und Familienberatung</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Arbeit mit Persönlichkeitsanteilen (Teilearbeit, Ego-State)</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Ressourcen- und lösungsorientierte Interventionen</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Emotionsfokussierte und achtsamkeitsbasierte Elemente</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Trance- und Imaginationstechniken</Typography>
-              <Typography component="li" sx={{ mt: 0.5 }}>Psychoedukation und Skills-Training</Typography>
+            <Box component="div" sx={{ pl: 0, m: 0 }}>
+              <Typography component="p" sx={{ mt: 0.5 }}>Einzel-, Paar- und Familienberatung</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Arbeit mit Persönlichkeitsanteilen (Teilearbeit, Ego-State)</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Ressourcen- und lösungsorientierte Interventionen</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Emotionsfokussierte und achtsamkeitsbasierte Elemente</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Trance- und Imaginationstechniken</Typography>
+              <Typography component="p" sx={{ mt: 0.5 }}>Psychoedukation und Skills-Training</Typography>
             </Box>
           </Grid>
         </Box>

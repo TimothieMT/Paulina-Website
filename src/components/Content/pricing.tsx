@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Box, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import PageWrapper from '../layout/PageWrapper';

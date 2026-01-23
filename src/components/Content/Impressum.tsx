@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import PageWrapper from '../layout/PageWrapper';
 import AddressBlock from '../common/AddressBlock';

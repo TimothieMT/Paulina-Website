@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import { useInView } from 'react-intersection-observer';
 import PageWrapper from '../layout/PageWrapper';
