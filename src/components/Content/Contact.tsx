@@ -181,51 +181,6 @@ function MainContactFullWidth() {
                 <ContactForm />
               </Box>
 
-              <Box component="section" aria-labelledby="notfall-heading" sx={{ mb: 4 }}>
-                <Typography variant="h6" component="h3" gutterBottom id="notfall-heading">
-                  Wichtiger Hinweis bei akuten Krisen
-                </Typography>
-                <Typography component="p" sx={{ mb: 2 }}>
-                  Bei akuter Selbst- oder Fremdgefährdung wenden Sie sich bitte sofort an den Notruf
-                  <strong> 112</strong> oder die nächstgelegene psychiatrische Klinik. Folgende Anlaufstellen bieten
-                  Hilfe rund um die Uhr:
-                </Typography>
-                <Box component="ul" sx={{ listStyleType: 'none', pl: 0, m: 0 }}>
-                  <Box component="li" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1" component="span">
-                      Ärztlicher Bereitschaftsdienst:&nbsp;
-                      <MuiLink href="tel:116117" underline="none" color={"#737373"}>
-                        116&nbsp;117
-                      </MuiLink>
-                    </Typography>
-                  </Box>
-                  <Box component="li" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1" component="span">
-                      TelefonSeelsorge:&nbsp;
-                      <MuiLink href="tel:08001110111" underline="none" color={"#737373"}>
-                        0800&nbsp;111&nbsp;0&nbsp;111
-                      </MuiLink>
-                      &nbsp;/&nbsp;
-                      <MuiLink href="tel:08001110222" underline="none" color={"#737373"}>
-                        0800&nbsp;111&nbsp;0&nbsp;222
-                      </MuiLink>
-                    </Typography>
-                  </Box>
-                  <Box component="li" sx={{ mb: 1 }}>
-                    <Typography variant="subtitle1" component="span">
-                      Website:&nbsp;
-                      <MuiLink href="https://www.telefonseelsorge.de/" underline="none" target="_blank" rel="noopener noreferrer" sx={{ color: '#737373' }}>
-                        www.telefonseelsorge.de
-                      </MuiLink>
-                    </Typography>
-                  </Box>
-                </Box>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Die hier angebotene Therapie ersetzt keine akut-medizinische oder psychiatrische Behandlung.
-                  Bitte suchen Sie in Notfällen unmittelbar Hilfe.
-                </Typography>
-              </Box>
-
               <Box>
                 <Box component="section" aria-labelledby="standort-heading">
                   <Typography variant="h6" component="h3" gutterBottom id="standort-heading">
@@ -242,6 +197,49 @@ function MainContactFullWidth() {
               <AddressBlock />
             </CleanGrid>
           </CleanGrid>
+
+          <CleanGrid>
+            <Box
+              component="section"
+              aria-labelledby="notfall-heading"
+              sx={{ mb: 4, mt: 6, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', flexWrap: 'wrap', width: '100%' }}
+            >
+              <Typography variant="h6" component="h3" gutterBottom id="notfall-heading">
+                Wichtiger Hinweis bei akuten Krisen
+              </Typography>
+              <Typography component="p" sx={{ mb: 2 }}>
+                Bei akuter Selbst- oder Fremdgefährdung wenden Sie sich bitte sofort an den Notruf
+                <strong> 112</strong> oder die nächstgelegene psychiatrische Klinik. Folgende Anlaufstellen bieten
+                Hilfe rund um die Uhr:
+              </Typography>
+              <Typography variant="subtitle1" component="p">
+                Ärztlicher Bereitschaftsdienst: {' '}
+                <MuiLink href="tel:116117" underline="none" color="#737373">
+                  116 117
+                </MuiLink>
+              </Typography>
+              <Typography variant="subtitle1" component="p" sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                TelefonSeelsorge: {' '}
+                <MuiLink href="tel:08001110111" underline="none" color="#737373">
+                  0800 111 0 111
+                </MuiLink>
+                <MuiLink href="tel:08001110222" underline="none" color="#737373">
+                  0800 111 0 222
+                </MuiLink>
+              </Typography>
+              <Typography variant="subtitle1" component="p">
+                Website: {' '}
+                <MuiLink href="https://www.telefonseelsorge.de/" underline="none" target="_blank" rel="noopener noreferrer" sx={{ color: '#737373' }}>
+                  www.telefonseelsorge.de
+                </MuiLink>
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Die hier angebotene Therapie ersetzt keine akut-medizinische oder psychiatrische Behandlung.
+                Bitte suchen Sie in Notfällen unmittelbar Hilfe.
+              </Typography>
+            </Box>
+          </CleanGrid>
+
           <MuiLink
             href="https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/@53.8697364,10.684798,17z/data=!3m1!4b1!4m6!3m5!1s0x47b209581b127343:0xb81bac90197179cb!8m2!3d53.8697364!4d10.6873729!16s%2Fg%2F11bw3xn3lb?entry=ttu&g_ep=EgoyMDI1MDMyNS4xIKXMDSoASAFQAw%3D%3D"
             underline="none"

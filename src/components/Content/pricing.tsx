@@ -15,7 +15,7 @@ const services = [
   },
   {
     title: 'Multi-Personen-Setting',
-    head: 'Therapiestunde (50 Minuten)',
+    head: 'Therapiestunde (90 Minuten)',
     price: '196 €',
     description:
       'In der Multi-Personen-Therapie können Sie gemeinsam mit Ihrem Partner oder anderen Bezugspersonen an Ihren Themen arbeiten. Ich unterstütze Sie dabei, Ihre Beziehungen zu stärken und Konflikte zu lösen.',
