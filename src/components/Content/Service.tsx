@@ -84,13 +84,13 @@ const Service = () => {
         <meta property="og:title" content="Leistungen – Psychotherapie & Systemische Therapie in Lübeck" />
         <meta property="og:description" content="Individuelle Psychotherapie und systemische Beratung für Lübeck & Schleswig-Holstein." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/services" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/leistungen" />
         <meta property="og:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Leistungen – Psychotherapie in Lübeck" />
         <meta name="twitter:description" content="Systemische Therapie, Paartherapie, Angstbewältigung und mehr in Lübeck." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/services" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/leistungen" />
         <link
           rel="preload"
           as="image"
@@ -108,7 +108,7 @@ const Service = () => {
               '@type': 'ListItem',
               position: i + 1,
               name: s.title,
-              url: 'https://www.therapie-tolk.de/services'
+              url: `https://www.therapie-tolk.de/leistungen#${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`
             })),
           })}
         </script>
@@ -118,7 +118,7 @@ const Service = () => {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-              { '@type': 'ListItem', position: 2, name: 'Leistungen', item: 'https://www.therapie-tolk.de/services' }
+              { '@type': 'ListItem', position: 2, name: 'Leistungen', item: 'https://www.therapie-tolk.de/leistungen' }
             ]
           })}
         </script>

@@ -92,13 +92,14 @@ const Content = () => {
           />
         </Helmet>
 
+        {/* Desktop Hero – landscape banner */}
         <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', padding: 0, marginLeft: { xs: 1, md: 4 }, marginRight: { xs: 1, md: 4 }, display: { xs: 'none', md: 'block' } }}>
           <Box sx={{ position: 'relative' }}>
             <ResponsiveImage
               name="forestBeach"
               dir="/optimized"
               alt="Ein schmaler, geschwungener Sandweg führt durch einen lichten Wald mit hohen, schlanken Bäumen entlang einer sanften, grasbewachsenen Böschung direkt am Meer."
-              sizes="(min-width: 900px) 58vw, 100vw"
+              sizes="100vw"
               fallbackSrc="/forestBeach.jpg"
               priority
               aspectRatio="16 / 9"

@@ -41,13 +41,13 @@ function MainContactFullWidth() {
         <meta property="og:title" content="Kontakt – Psychotherapie in Lübeck | Systemische Therapie Schleswig-Holstein" />
         <meta property="og:description" content="Systemische Therapie und Beratung in Lübeck. Kontakt für Termine und Fragen – auch kurzfristig. Region: Lübeck & Schleswig-Holstein." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/contact" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/kontakt" />
         <meta property="og:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Kontakt – Psychotherapie in Lübeck" />
         <meta name="twitter:description" content="Systemische Therapie & Beratung in Lübeck und Schleswig-Holstein. Vereinbaren Sie unkompliziert einen Termin." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/contact" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/kontakt" />
         <link
           rel="preload"
           as="image"
@@ -61,7 +61,7 @@ function MainContactFullWidth() {
             "@context": "https://schema.org",
             "@type": ["LocalBusiness", "ProfessionalService"],
             name: "Psychotherapie & Systemische Therapie – Paulina Tolk",
-            url: "https://www.therapie-tolk.de/contact",
+            url: "https://www.therapie-tolk.de/kontakt",
             image: "https://www.therapie-tolk.de/titelzwei.jpg",
             address: {
               "@type": "PostalAddress",

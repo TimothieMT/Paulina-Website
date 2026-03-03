@@ -18,13 +18,13 @@ const Vita = () => {
         <meta property="og:title" content="Über mich – Psychotherapeutin in Lübeck" />
         <meta property="og:description" content="Qualifikationen und Werdegang – Systemische Therapie in Lübeck." />
         <meta property="og:type" content="profile" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/aboutme" />
+        <meta property="og:url" content="https://www.therapie-tolk.de/uebermich" />
         <meta property="og:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Über mich – Psychotherapeutin in Lübeck" />
         <meta name="twitter:description" content="Systemische Therapie – Qualifikationen und persönlicher Ansatz." />
         <meta name="twitter:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/aboutme" />
+        <link rel="canonical" href="https://www.therapie-tolk.de/uebermich" />
         <link
           rel="preload"
           as="image"
@@ -39,7 +39,7 @@ const Vita = () => {
             '@type': 'Person',
             name: 'Paulina Tolk',
             jobTitle: 'Systemische Therapeutin und Beraterin',
-            url: 'https://www.therapie-tolk.de/aboutme',
+            url: 'https://www.therapie-tolk.de/uebermich',
             image: 'https://www.therapie-tolk.de/optimized/uebermich-800.avif',
             hasCredential: [
               {
@@ -59,7 +59,7 @@ const Vita = () => {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-              { '@type': 'ListItem', position: 2, name: 'Über mich', item: 'https://www.therapie-tolk.de/aboutme' }
+              { '@type': 'ListItem', position: 2, name: 'Über mich', item: 'https://www.therapie-tolk.de/uebermich' }
             ]
           })}
         </script>

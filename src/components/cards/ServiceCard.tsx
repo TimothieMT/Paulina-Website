@@ -33,13 +33,13 @@ export default function ServiceCard({ title, description, image, priority = fals
         name={base}
         dir="/optimized"
         alt={title}
-        widths={[320, 600, 800, 1200]}
-        sizes="(max-width: 600px) 88vw, (max-width: 1200px) 42vw, 240px"
+        widths={[320, 400, 600, 800, 1200]}
+        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) 42vw, 360px"
         priority={priority}
         objectFit="cover"
         aspectRatio="4 / 3"
         intrinsicWidth={800}
-        intrinsicHeight={300}
+        intrinsicHeight={600}
         imgProps={{ itemProp: 'image' }}
       />
       <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5 }}>
