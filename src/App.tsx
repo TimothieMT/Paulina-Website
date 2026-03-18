@@ -19,7 +19,6 @@ import PersoenlichkeitsentwicklungPage from './components/Content/Persoenlichkei
 import FamilientherapiePage from './components/Content/Familientherapie';
 import MutterschaftPage from './components/Content/Mutterschaft';
 import ElternschaftPage from './components/Content/Elternschaft';
-import { Divider } from '@mui/material';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -54,7 +53,31 @@ function App() {
       <Helmet>
         <meta name="theme-color" content="#85ab7f" />
         <meta property="og:site_name" content="Therapie Paulina Tolk" />
+        <meta property="og:locale" content="de_DE" />
         <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Paulina Tolk – Systemische Therapie",
+            url: "https://www.therapie-tolk.de",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Beckergrube 2",
+              addressLocality: "Lübeck",
+              postalCode: "23552",
+              addressCountry: "DE"
+            },
+            telephone: "+49 157 55504410",
+            email: "therapie.tolk@gmail.com",
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              telephone: "+49 157 55504410",
+              areaServed: "Schleswig-Holstein"
+            }
+          })}
+        </script>
       </Helmet>
       <Navbar />
       <Routes>
@@ -76,7 +99,6 @@ function App() {
         <Route path="/mutterschaft-luebeck" element={<MutterschaftPage />} />
         <Route path="/elternschaft-luebeck" element={<ElternschaftPage />} />
       </Routes>
-      <Divider sx={{ borderColor: '#85ab7f', marginTop: 3 }} />
       <Footer />
     </Router>
   );

@@ -34,6 +34,29 @@ const MutterschaftPage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Begleitung in der Mutterschaft Lübeck',
+                        description: 'Begleitung in der Mutterschaft in Lübeck: Identität klären, Erwartungen sortieren, Selbstfürsorge stärken.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/mutterschaft-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Kann ich mein Baby mitbringen?', acceptedAnswer: { '@type': 'Answer', text: 'Wenn es für Sie hilfreich ist, ja. Wir besprechen, wie Termine für Sie am besten machbar sind.' } },
+                            { '@type': 'Question', name: 'Was, wenn ich mich erschöpft fühle?', acceptedAnswer: { '@type': 'Answer', text: 'Dann priorisieren wir Entlastung und Selbstfürsorge. Kleine Schritte sind völlig ausreichend.' } },
+                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Termine sind nach Absprache möglich, wenn es für Sie praktischer ist.' } },
+                            { '@type': 'Question', name: 'Brauche ich ein konkretes Ziel?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Wir starten mit dem, was gerade drückt, und entwickeln Ziele Schritt für Schritt.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

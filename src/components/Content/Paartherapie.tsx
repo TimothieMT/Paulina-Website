@@ -34,6 +34,29 @@ const PaartherapiePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Paartherapie Lübeck',
+                        description: 'Paartherapie in Lübeck bei Konflikten, Distanz oder Krisen. Strukturierter Prozess, klare Ziele, respektvolle Moderation.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/paartherapie-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Müssen wir beide motiviert sein?', acceptedAnswer: { '@type': 'Answer', text: 'Idealerweise sind beide offen. Wenn eine Person unsicher ist, klären wir das im Erstgespräch.' } },
+                            { '@type': 'Question', name: 'Was, wenn wir im Termin streiten?', acceptedAnswer: { '@type': 'Answer', text: 'Das passiert. Meine Aufgabe ist es zu moderieren, zu entschleunigen und in einen konstruktiven Austausch zu bringen.' } },
+                            { '@type': 'Question', name: 'Können auch Einzeltermine sinnvoll sein?', acceptedAnswer: { '@type': 'Answer', text: 'Manchmal ja – etwa zum Sortieren oder bei asymmetrischen Themen. Wir besprechen das transparent.' } },
+                            { '@type': 'Question', name: 'Ist Paartherapie nur bei Krisen sinnvoll?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Viele Paare kommen präventiv oder zur Weiterentwicklung.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

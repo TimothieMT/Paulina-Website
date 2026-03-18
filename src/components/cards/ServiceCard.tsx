@@ -27,7 +27,17 @@ export default function ServiceCard({ title, description, image, priority = fals
       itemScope
       itemType="https://schema.org/Service"
       id={slug}
-      sx={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: (t) => t.palette.background.default, border: '1px solid', borderColor: '#85ab7f' }}
+      sx={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+        '&:hover': {
+          boxShadow: '0 6px 20px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.07)',
+          transform: 'translateY(-2px)',
+        },
+      }}
     >
       <ResponsiveImage
         name={base}
@@ -42,7 +52,7 @@ export default function ServiceCard({ title, description, image, priority = fals
         intrinsicHeight={600}
         imgProps={{ itemProp: 'image' }}
       />
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5 }}>
+      <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5, p: 3 }}>
         <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />
         <meta itemProp="serviceType" content={title} />
         <meta itemProp="category" content="Psychotherapie, Systemische Therapie" />
@@ -52,16 +62,20 @@ export default function ServiceCard({ title, description, image, priority = fals
           sx={{
             wordBreak: 'break-word',
             whiteSpace: 'normal',
-            lineHeight: 1.3,
-            minHeight: { xs: 0, sm: 'unset' },
+            lineHeight: 1.35,
             textAlign: 'left',
           }}
           itemProp="name"
         >
           {title}
         </Typography>
-        <Typography variant="subtitle1" component="p" sx={{ color: 'text.secondary', flexGrow: 1 }} itemProp="description">
-          {description}
+        <Typography
+          variant="body2"
+          component="p"
+          sx={{ color: 'text.secondary', flexGrow: 1, lineHeight: 1.7 }}
+          itemProp="description"
+        >
+          {shortDescription}
         </Typography>
         {link && (
           <Button
@@ -70,7 +84,7 @@ export default function ServiceCard({ title, description, image, priority = fals
             variant="outlined"
             color="primary"
             fullWidth
-            sx={{ mt: 'auto', '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' } }}
+            sx={{ mt: 'auto' }}
           >
             Mehr erfahren
           </Button>

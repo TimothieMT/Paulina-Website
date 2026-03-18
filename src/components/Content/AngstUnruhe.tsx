@@ -34,6 +34,29 @@ const AngstUnruhePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Angst und innere Unruhe Therapie Lübeck',
+                        description: 'Unterstützung bei Angst, innerer Unruhe, Stress und Überforderung in Lübeck. Strukturierter Ablauf und praktische Schritte.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/angst-innere-unruhe-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Was, wenn ich Angst habe, über die Angst zu sprechen?', acceptedAnswer: { '@type': 'Answer', text: 'Sehr verständlich. Wir gehen Schritt für Schritt. Sie bestimmen Tempo und Tiefe.' } },
+                            { '@type': 'Question', name: 'Muss ich Medikamente nehmen?', acceptedAnswer: { '@type': 'Answer', text: 'Das entscheiden Sie mit ärztlicher Begleitung. Hier geht es um psychotherapeutische Unterstützung und praktische Strategien.' } },
+                            { '@type': 'Question', name: 'Wie schnell wird es besser?', acceptedAnswer: { '@type': 'Answer', text: 'Manche spüren früh Entlastung, wenn Dinge sortiert sind und Tools greifen. Für stabile Veränderungen braucht es meist mehrere Schritte.' } },
+                            { '@type': 'Question', name: 'Kann das auch online funktionieren?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Sitzungen sind nach Absprache möglich, wenn das zum Thema passt und Sie sich damit wohlfühlen.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

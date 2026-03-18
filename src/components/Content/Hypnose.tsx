@@ -34,6 +34,29 @@ const HypnosePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Hypnose Lübeck',
+                        description: 'Hypnose in Lübeck als begleitende Methode bei Stress, innerer Unruhe und Blockaden. Transparent, respektvoll und eingebettet in einen therapeutischen Prozess.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/hypnose-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Bin ich in Hypnose weg oder kontrolllos?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Hypnose ist meist ein entspannter, fokussierter Zustand, in dem Sie viel mitbekommen.' } },
+                            { '@type': 'Question', name: 'Kann jede Person hypnotisiert werden?', acceptedAnswer: { '@type': 'Answer', text: 'Viele sind gut anleitbar. Entscheidend sind Vertrauen, Sicherheit und ein klares Ziel.' } },
+                            { '@type': 'Question', name: 'Wie viele Sitzungen braucht man?', acceptedAnswer: { '@type': 'Answer', text: 'Das hängt vom Thema ab. Nach den ersten Terminen besprechen wir, was sinnvoll ist.' } },
+                            { '@type': 'Question', name: 'Ist Hypnose gefährlich?', acceptedAnswer: { '@type': 'Answer', text: 'Bei seriöser, verantwortungsvoller Anwendung und klarer Indikation ist Hypnose in der Regel sicher.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

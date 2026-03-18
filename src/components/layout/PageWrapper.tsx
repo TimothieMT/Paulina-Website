@@ -9,7 +9,7 @@ export interface PageWrapperProps {
 export default function PageWrapper({
   children,
   maxWidth = 'xl',
-  paddingX = 1,
+  paddingX = 2,
 }: PropsWithChildren<PageWrapperProps>) {
   return (
     <Box
@@ -19,8 +19,8 @@ export default function PageWrapper({
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        mt: { xs: 4, sm: 8 },
-        mb: { xs: 4, sm: 8 },
+        mt: { xs: 3, sm: 6 },
+        mb: { xs: 6, sm: 10 },
         px: { xs: paddingX, sm: paddingX * 2 },
       }}
     >

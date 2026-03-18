@@ -34,6 +34,29 @@ const ElternschaftPage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Elternberatung Lübeck',
+                        description: 'Elternschaft in Lübeck: Erziehungsziele klären, Konflikte konstruktiv lösen, wertschätzende Kommunikation mit Kindern stärken.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/elternschaft-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Sollten beide Eltern teilnehmen?', acceptedAnswer: { '@type': 'Answer', text: 'Idealerweise ja, aber auch Einzeltermine sind möglich, wenn das praktikabler ist.' } },
+                            { '@type': 'Question', name: 'Sind Kinder bei Terminen dabei?', acceptedAnswer: { '@type': 'Answer', text: 'Je nach Alter und Thema. Wir entscheiden gemeinsam, was sinnvoll ist.' } },
+                            { '@type': 'Question', name: 'Bekommen wir Handouts oder Formulierungen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, Sie erhalten konkrete Vorschläge, die Sie im Alltag testen können.' } },
+                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online ist nach Absprache möglich, wenn das organisatorisch leichter ist.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

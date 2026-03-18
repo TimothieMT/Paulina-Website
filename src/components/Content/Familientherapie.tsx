@@ -34,6 +34,29 @@ const FamilientherapiePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Familientherapie Lübeck',
+                        description: 'Familientherapie und Familienberatung in Lübeck: Konflikte klären, Kommunikation stärken, tragfähige Vereinbarungen treffen.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/familientherapie-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Müssen immer alle Familienmitglieder dabei sein?', acceptedAnswer: { '@type': 'Answer', text: 'Nicht unbedingt. Manchmal sind Teilgruppen sinnvoll; das besprechen wir im Erstgespräch.' } },
+                            { '@type': 'Question', name: 'Wie beziehen wir Kinder oder Jugendliche ein?', acceptedAnswer: { '@type': 'Answer', text: 'Altersgerecht, transparent und mit klaren Absprachen, damit sich alle sicher fühlen.' } },
+                            { '@type': 'Question', name: 'Was, wenn jemand nicht mitkommen möchte?', acceptedAnswer: { '@type': 'Answer', text: 'Wir suchen nach geeigneten Formaten (Einzel, Teilgruppe) und arbeiten mit dem, was möglich ist.' } },
+                            { '@type': 'Question', name: 'Gibt es Hausaufgaben?', acceptedAnswer: { '@type': 'Answer', text: 'Oft kleine Vereinbarungen oder Übungen für den Alltag, damit Veränderungen wirken.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

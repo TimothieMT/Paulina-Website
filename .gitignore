@@ -7,6 +7,7 @@ pnpm-debug.log*
 
 # Build output
 build/
+dist/
 .tmp/
 temp/
 tmp/
@@ -47,5 +48,12 @@ Thumbs.db
 # Local deployment scripts (keep server-only helpers out of VCS)
 scripts/deploy.sh
 
-# Lighthouse reports    
+# Lighthouse reports
 lighthouse-report/
+
+# Claude Code tooling (not part of the project)
+.claude/
+.agents/
+skills-lock.json
+CLAUDE.md
+README.md

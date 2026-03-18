@@ -62,14 +62,27 @@ const Content = () => {
           <script type="application/ld+json">
             {JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "ProfessionalService",
+              "@type": ["LocalBusiness", "ProfessionalService"],
               name: "Systemische Therapie Paulina Tolk",
               url: "https://www.therapie-tolk.de/",
               image: "https://www.therapie-tolk.de/titelbild.jpg",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Beckergrube 2",
+                addressLocality: "Lübeck",
+                postalCode: "23552",
+                addressCountry: "DE"
+              },
+              telephone: "+49 157 55504410",
+              email: "therapie.tolk@gmail.com",
               areaServed: ["Lübeck", "Schleswig-Holstein", "Online"],
               priceRange: "€€",
-              description:
-                "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
+              description: "Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien in Lübeck und online.",
+              openingHoursSpecification: [
+                { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "11:00", closes: "12:00" },
+                { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "11:00", closes: "12:00" }
+              ],
+              hasMap: "https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/"
             })}
           </script>
           <script type="application/ld+json">

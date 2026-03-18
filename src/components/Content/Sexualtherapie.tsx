@@ -34,6 +34,29 @@ const SexualtherapiePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Sexualtherapie Lübeck',
+                        description: 'Sexualtherapie in Lübeck: sensibel, diskret und alltagsnah. Unterstützung bei Lustunterschieden, Schmerzen, Leistungsdruck oder Scham.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/sexualtherapie-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Müssen beide Partner motiviert sein?', acceptedAnswer: { '@type': 'Answer', text: 'Hilfreich, aber nicht zwingend. Wir klären im Erstgespräch, was machbar ist.' } },
+                            { '@type': 'Question', name: 'Gibt es eine medizinische Abklärung?', acceptedAnswer: { '@type': 'Answer', text: 'Bei körperlichen Beschwerden ist eine ärztliche Abklärung sinnvoll. In der Therapie arbeiten wir psychologisch-systemisch.' } },
+                            { '@type': 'Question', name: 'Arbeiten wir auch einzeln?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, wenn das hilfreich ist – z. B. für Vorbereitung oder Nachbesprechung.' } },
+                            { '@type': 'Question', name: 'Wie diskret ist die Begleitung?', acceptedAnswer: { '@type': 'Answer', text: 'Alle Gespräche sind vertraulich. Wir arbeiten in einem geschützten, respektvollen Rahmen.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

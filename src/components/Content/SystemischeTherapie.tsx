@@ -34,6 +34,31 @@ const SystemischeTherapiePage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Systemische Therapie Lübeck',
+                        description: 'Systemische Therapie in Lübeck für Einzelpersonen. Muster verstehen, Beziehungen entlasten, Handlungsspielraum gewinnen.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/systemische-therapie-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Ist systemische Therapie auch sinnvoll, wenn eigentlich alles okay ist?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Viele wünschen sich mehr Klarheit, Selbstsicherheit oder eine bessere Kommunikation – nicht nur in Krisen.' } },
+                            { '@type': 'Question', name: 'Muss ich über alles sprechen?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Sie bestimmen Tempo und Tiefe. Wir arbeiten so, wie es hilfreich und stimmig für Sie ist.' } },
+                            { '@type': 'Question', name: 'Arbeiten wir nur im Gespräch?', acceptedAnswer: { '@type': 'Answer', text: 'Hauptsächlich ja, ergänzt durch Methoden oder Übungen, wenn sie passen und Sie sie möchten.' } },
+                            { '@type': 'Question', name: 'Kann ich auch online Termine machen?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Termine sind nach Absprache möglich, wenn es zu Thema und Situation passt.' } },
+                            { '@type': 'Question', name: 'Wie schnell merke ich etwas?', acceptedAnswer: { '@type': 'Answer', text: 'Oft entsteht Entlastung, wenn Dinge sortiert sind und ein Plan steht. Für stabile Veränderungen braucht es meist mehrere Schritte.' } },
+                            { '@type': 'Question', name: 'Ist das Psychotherapie im Sinne der gesetzlichen Krankenkasse?', acceptedAnswer: { '@type': 'Answer', text: 'Ich arbeite als Heilpraktikerin für Psychotherapie im Rahmen von Privat- bzw. Selbstzahlerleistungen.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

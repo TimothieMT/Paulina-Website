@@ -34,6 +34,29 @@ const PersoenlichkeitsentwicklungPage = () => {
                         ]
                     })}
                 </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Service',
+                        name: 'Persönlichkeitsentwicklung Lübeck',
+                        description: 'Persönlichkeitsentwicklung in Lübeck: Klarheit über Werte, Grenzen und Ziele gewinnen. Selbstvertrauen stärken und Gewohnheiten aufbauen.',
+                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
+                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
+                        url: 'https://www.therapie-tolk.de/persoenlichkeitsentwicklung-luebeck'
+                    })}
+                </script>
+                <script type="application/ld+json">
+                    {JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'FAQPage',
+                        mainEntity: [
+                            { '@type': 'Question', name: 'Ist das Coaching oder Therapie?', acceptedAnswer: { '@type': 'Answer', text: 'Wir arbeiten therapeutisch-systemisch mit Fokus auf Entwicklung, wir klären im Erstgespräch, was passt.' } },
+                            { '@type': 'Question', name: 'Brauche ich ein klares Ziel?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Wir entwickeln Ziele gemeinsam, wenn sie noch unscharf sind.' } },
+                            { '@type': 'Question', name: 'Wie viel Zeit muss ich einplanen?', acceptedAnswer: { '@type': 'Answer', text: 'Das hängt von Ihrem Tempo ab. Zwischen den Terminen erhalten Sie kleine, machbare Schritte.' } },
+                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Sitzungen sind nach Absprache möglich.' } }
+                        ]
+                    })}
+                </script>
             </Helmet>
             <PageWrapper maxWidth="lg">
                 <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>

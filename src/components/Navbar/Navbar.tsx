@@ -10,7 +10,13 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import { Link } from 'react-router-dom';
 import Grid from '@mui/material/Grid2';
-import { Divider } from '@mui/material';
+
+const NAV_PAGES = [
+  { name: 'Startseite', path: '/' },
+  { name: 'Über mich', path: '/uebermich' },
+  { name: 'Leistungen', path: '/leistungen' },
+  { name: 'Kostenübersicht', path: '/preise' },
+];
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
@@ -23,17 +29,15 @@ function Navbar() {
     setAnchorElNav(null);
   };
 
+  const isOpen = Boolean(anchorElNav);
+
   return (
     <AppBar
       position="sticky"
       sx={{
-        background: '#efeeee',
-        boxShadow: 'none',
-        borderBottom: 'none',
-        marginBottom: 3,
-        marginTop: 4,
         top: 0,
         zIndex: (theme) => theme.zIndex.drawer + 1,
+        mb: 2,
         '@supports (-webkit-touch-callout: none)': {
           position: 'sticky !important',
         },
@@ -48,131 +52,165 @@ function Navbar() {
           rowGap: 1,
           columnGap: 2,
           width: '100%',
+          py: { xs: 1, md: 1.5 },
         }}
       >
-        <Grid container columns={{ xs: 12, md: 12 }} alignItems="center" width="100%" justifyContent="space-around" sx={{ display: { md: 'inline-flex', lg: 'flex' }, flexDirection: { md: 'column', lg: 'row' } }}>
-          <Grid size={{ xs: 0, md: 8 }} sx={{ display: { xs: 'none', md: 'flex' }, minWidth: 0 }}>
-            <Box sx={{ display: 'flex', gap: 1, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'nowrap' }}>
-              {[
-                { name: 'Startseite', path: '/' },
-                { name: 'Über mich', path: '/uebermich' },
-                { name: 'Leistungen', path: '/leistungen' },
-                { name: 'Kostenübersicht', path: '/preise' },
-              ].map((page) => (
+        {/* Desktop layout */}
+        <Grid
+          container
+          columns={{ xs: 12 }}
+          alignItems="center"
+          width="100%"
+          justifyContent="space-between"
+          sx={{ display: { xs: 'none', md: 'flex' } }}
+        >
+          {/* Logo */}
+          <Grid size={{ md: 4 }}>
+            <Link to="/" aria-label="Zur Startseite">
+              <Box
+                component="img"
+                src="/Logo.png"
+                alt="Therapie Tolk – Systemische Therapeutin in Lübeck"
+                loading="eager"
+                decoding="async"
+                width={3431}
+                height={1153}
+                sx={{ width: { md: 260, lg: 340 }, height: 'auto', display: 'block' }}
+              />
+            </Link>
+          </Grid>
+
+          {/* Nav items */}
+          <Grid size={{ md: 8 }}>
+            <Box
+              component="nav"
+              aria-label="Hauptnavigation"
+              sx={{ display: 'flex', gap: 0.5, justifyContent: 'flex-end', alignItems: 'center', pr: 2 }}
+            >
+              {NAV_PAGES.map((page) => (
                 <Button
                   key={page.name}
                   component={Link}
                   to={page.path}
                   variant="text"
                   sx={{
-                    color: '#737373',
-                    '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' },
+                    color: 'text.secondary',
+                    '&:hover': {
+                      backgroundColor: 'rgba(133,171,127,0.09)',
+                      color: 'primary.main',
+                    },
                     textTransform: 'none',
                     whiteSpace: 'nowrap',
+                    px: 1.5,
+                    py: 1,
+                    borderRadius: 2,
+                    fontSize: { md: 13, lg: 15 },
+                    fontFamily: 'regular, sans-serif',
+                    letterSpacing: 0.3
                   }}
                 >
-                  <Typography variant="subtitle1" sx={{ fontSize: { md: 13, lg: 16 } }}>{page.name}</Typography>
+                  {page.name}
                 </Button>
               ))}
               <Button
                 component={Link}
-                variant="text"
                 to="/kontakt"
+                variant="outlined"
+                color="primary"
                 sx={{
-                  color: '#737373',
-                  '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' },
-                  textTransform: 'none',
+                  ml: 1,
                   whiteSpace: 'nowrap',
-                  border: '1px solid #85ab7f',
-                  borderRadius: 1,
+                  fontSize: { md: 13, lg: 15 },
+                  fontFamily: 'regular, sans-serif',
+                  letterSpacing: 0.3,
+                  marginRight: 2,
                 }}
               >
-                <Typography variant="subtitle1" sx={{ fontSize: { md: 13, lg: 16 } }}>Termin vereinbaren</Typography>
+                Termin vereinbaren
               </Button>
-            </Box>
-          </Grid>
-          <Grid size={{ xs: 0, md: 4 }} sx={{ display: { xs: 'none', md: 'block' }, minWidth: 0, textAlign: 'center' }}>
-            <Box sx={{ display: 'flex', justifyContent: { md: 'flex-start' }, py: { md: 0 }, width: '100%' }}>
-              <Link to="/">
-                <Box
-                  component="img"
-                  src="/Logo.png"
-                  alt="Logo"
-                  loading="eager"
-                  decoding="async"
-                  width={1896}
-                  height={522}
-                  sx={{ width: { xs: 250, md: 300, lg: 400 }, height: 'auto', aspectRatio: '4 / 1' }}
-                />
-              </Link>
             </Box>
           </Grid>
         </Grid>
 
-        <Box sx={{ display: { xs: 'flex', md: 'none' }, width: '100%', alignItems: 'center', justifyContent: 'space-between', marginRight: 2 }}>
-          <Link to="/">
+        {/* Mobile layout */}
+        <Box
+          sx={{
+            display: { xs: 'flex', md: 'none' },
+            width: '100%',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 1,
+          }}
+        >
+          <Link to="/" aria-label="Zur Startseite">
             <Box
               component="img"
               src="/Logo.png"
-              alt="Logo"
+              alt="Therapie Tolk – Systemische Therapeutin in Lübeck"
               loading="eager"
               decoding="async"
-              width={1896}
-              height={522}
-              sx={{ width: 220, height: 'auto', aspectRatio: '4 / 1' }}
+              width={3431}
+              height={1153}
+              sx={{ width: 200, height: 'auto', display: 'block' }}
             />
           </Link>
 
           <IconButton
             size="large"
-            onClick={handleOpenNavMenu}
-            aria-label="Navigation Menü öffnen"
+            onClick={isOpen ? handleCloseNavMenu : handleOpenNavMenu}
+            aria-label={isOpen ? 'Navigation schließen' : 'Navigation öffnen'}
+            aria-expanded={isOpen}
+            aria-haspopup="true"
+            sx={{ color: 'primary.main', marginRight: 2 }}
           >
-            <MenuIcon sx={{ color: '#85ab7f', fontSize: '2rem', marginRight: 1 }} />
+            <MenuIcon sx={{ fontSize: '1.75rem' }} />
           </IconButton>
 
           <Menu
             anchorEl={anchorElNav}
-            open={Boolean(anchorElNav)}
+            open={isOpen}
             onClose={handleCloseNavMenu}
+            disableScrollLock
             sx={{
               '& .MuiPaper-root': {
-                backgroundColor: '#85ab7f',
+                backgroundColor: '#ffffff',
                 width: '100vw',
-                maxWidth: '90vw',
+                maxWidth: '100vw',
                 margin: 0,
-                borderRadius: 0,
-                left: 0,
+                borderRadius: '0 0 12px 12px',
+                left: '0 !important',
                 right: 0,
+                boxShadow: '0 8px 24px rgba(0,0,0,0.10)',
               },
             }}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             transformOrigin={{ vertical: 'top', horizontal: 'center' }}
+            MenuListProps={{ 'aria-label': 'Hauptnavigation' }}
           >
-
-            {[
-              { name: 'Startseite', path: '/' },
-              { name: 'Leistungen', path: '/leistungen' },
-              { name: 'Über mich', path: '/uebermich' },
-              { name: 'Kostenübersicht', path: '/preise' },
-              { name: 'Termin vereinbaren', path: '/kontakt' },
-            ].map((page, idx, arr) => (
+            {[...NAV_PAGES, { name: 'Termin vereinbaren', path: '/kontakt' }].map((page, idx, arr) => (
               <MenuItem
                 key={page.name}
                 onClick={handleCloseNavMenu}
                 component={Link}
                 to={page.path}
-                sx={{ justifyContent: 'center', py: 2 }}
+                sx={{
+                  justifyContent: 'center',
+                  py: 1.75,
+                  borderBottom: idx < arr.length - 1 ? '1px solid rgba(0,0,0,0.06)' : 'none',
+                  '&:last-child': {
+                    mt: 0.5,
+                    mb: 0.5,
+                  },
+                }}
               >
                 <Typography
                   textAlign="center"
-                  variant="subtitle1"
                   sx={{
-                    color: '#fff',
-                    letterSpacing: 0.9,
-                    lineHeight: 2,
-                    marginTop: 2,
-                    fontSize: idx === arr.length - 1 ? '16px' : '12px',
+                    color: idx === arr.length - 1 ? 'primary.main' : 'text.primary',
+                    fontSize: idx === arr.length - 1 ? '1rem' : '0.9rem',
+                    fontFamily: idx === arr.length - 1 ? 'medium, sans-serif' : 'regular, sans-serif',
+                    letterSpacing: 0.3,
+                    fontWeight: idx === arr.length - 1 ? 500 : 400,
                   }}
                 >
                   {page.name}
@@ -182,7 +220,6 @@ function Navbar() {
           </Menu>
         </Box>
       </Toolbar>
-      <Divider sx={{ borderColor: '#85ab7f', marginTop: 3 }} />
     </AppBar>
   );
 }
