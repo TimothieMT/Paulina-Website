@@ -71,10 +71,14 @@ export default function Seo({
       name: service.name,
       description: service.description,
       url,
-      areaServed: service.areaServed ?? ['Lübeck', 'Schleswig-Holstein'],
+      // "Deutschland" steht für Online-Angebote und wird als Land ausgezeichnet.
+      areaServed: (service.areaServed ?? ['Lübeck', 'Schleswig-Holstein']).map((area) =>
+        area === 'Deutschland' ? { '@type': 'Country', name: 'Deutschland' } : area,
+      ),
       provider: { '@id': PRACTICE_ID },
       availableChannel: {
         '@type': 'ServiceChannel',
+        ...(service.areaServed?.includes('Deutschland') ? { name: 'Online per Video' } : {}),
         serviceUrl: absoluteUrl('/kontakt'),
       },
     });

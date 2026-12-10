@@ -97,6 +97,12 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://www.therapie-tolk.de/online-therapie</loc>
+        <lastmod>2026-12-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://www.therapie-tolk.de/preise</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>

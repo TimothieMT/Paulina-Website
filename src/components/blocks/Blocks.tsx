@@ -84,15 +84,29 @@ export function Faq({ items, title = 'Häufige Fragen' }: { items: FaqItem[]; ti
   );
 }
 
-/** Praxisadresse mit Verweis auf die Kontaktseite. Optional ein seitenbezogener Zusatz. */
-export function PracticeNote({ children }: PropsWithChildren) {
+const ONLINE_LINKS = {
+  therapie: { path: '/online-therapie', label: 'Online-Therapie' },
+  coaching: { path: '/online-coaching', label: 'Online-Coaching' },
+};
+
+/**
+ * Praxisadresse mit Verweis auf die Kontaktseite. Optional ein seitenbezogener Zusatz.
+ * Mit `online` kommt der Hinweis auf Videotermine samt Link zur passenden Online-Seite dazu.
+ */
+export function PracticeNote({ children, online }: PropsWithChildren<{ online?: keyof typeof ONLINE_LINKS }>) {
   return (
-    <Section title="Praxis in der Lübecker Altstadt">
+    <Section title={online ? 'In Lübeck oder online' : 'Praxis in der Lübecker Altstadt'}>
       <P>
         Die Praxis liegt in der {PRACTICE.street}, {PRACTICE.postalCode} {PRACTICE.city}, an der Ecke zur Breiten Straße
         und in der Nähe von Fußgängerzone und Theater. Nach fünf Stufen im Eingang erreichen Sie den Aufzug in den
         dritten Stock. Mehr zur Anfahrt steht auf der <TextLink to="/kontakt">Kontaktseite</TextLink>.
       </P>
+      {online && (
+        <P>
+          Sie wohnen nicht in Lübeck? Termine sind nach Absprache auch per Video möglich, von überall in Deutschland.
+          Mehr dazu steht unter <TextLink to={ONLINE_LINKS[online].path}>{ONLINE_LINKS[online].label}</TextLink>.
+        </P>
+      )}
       {children}
     </Section>
   );

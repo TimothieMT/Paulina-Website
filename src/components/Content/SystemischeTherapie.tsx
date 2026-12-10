@@ -125,7 +125,7 @@ const SystemischeTherapiePage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="therapie" />
 
       <Cta
         title="Bereit für ein erstes Gespräch?"

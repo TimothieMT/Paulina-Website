@@ -129,7 +129,7 @@ const AngstUnruhePage = () => (
         </P>
       </Section>
 
-      <PracticeNote />
+      <PracticeNote online="therapie" />
 
       <Cta
         title="Erstgespräch anfragen"

@@ -16,7 +16,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Ist auch Therapie online möglich?',
-    a: 'Nach Absprache ja, wenn es zu Ihrem Thema und Ihrer Situation passt. Das klären wir im Erstgespräch.',
+    a: 'Nach Absprache ja, wenn es zu Ihrem Thema und Ihrer Situation passt. Mehr dazu steht auf der Seite Online-Therapie.',
   },
   {
     q: 'Was kostet eine Online-Sitzung?',
@@ -27,7 +27,7 @@ const FAQ: FaqItem[] = [
 const OnlineCoachingPage = () => (
   <>
     <Seo
-      title="Online-Coaching & Persönlichkeitsentwicklung | Paulina Tolk"
+      title="Online-Coaching deutschlandweit | Psychologin Paulina Tolk"
       description="Online-Coaching per Video, deutschlandweit: Persönlichkeitsentwicklung, Beruf, Stress. Vertraulich und ohne Anfahrt, mit Psychologin (M.Sc.) Paulina Tolk."
       path={PATH}
       image="/forestBeach.jpg"
@@ -42,7 +42,7 @@ const OnlineCoachingPage = () => (
     />
     <LandingPage
       title="Online-Coaching: Persönlichkeitsentwicklung per Video"
-      lead={`Sie brauchen einen ruhigen Platz, eine stabile Internetverbindung und ${PRICES.singleMinutes} Minuten Zeit. Wo Sie wohnen, spielt keine Rolle.`}
+      lead={`Sie brauchen einen ruhigen Platz, eine stabile Internetverbindung und ${PRICES.singleMinutes} Minuten Zeit. Wo in Deutschland Sie wohnen, spielt keine Rolle.`}
       crumbs={CRUMBS}
     >
       <Section title="Für wen Online-Coaching passt">
@@ -90,6 +90,8 @@ const OnlineCoachingPage = () => (
         />
         <P>
           Einen Überblick finden Sie unter <TextLink to={COACHING_HUB.path}>{COACHING_HUB.name}</TextLink>. Wenn Sie
+          etwas belastet und es eher um Therapie als um Coaching geht, lesen Sie bitte unter{' '}
+          <TextLink to="/online-therapie">Online-Therapie</TextLink> weiter. Und wenn Sie
           lieber persönlich kommen: Die Praxis liegt in der Lübecker Altstadt, die Anfahrt steht auf der{' '}
           <TextLink to="/kontakt">Kontaktseite</TextLink>.
         </P>

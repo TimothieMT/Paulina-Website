@@ -106,7 +106,8 @@ const Pricing = () => {
           <Typography component="p" sx={{ mt: 6, maxWidth: 820 }}>
             Welche Angebote es gibt, sehen Sie unter <TextLink to="/leistungen">Leistungen</TextLink> und unter{' '}
             <TextLink to={COACHING_HUB.path}>{COACHING_HUB.name}</TextLink>. Wenn Sie unsicher sind, welches Setting
-            für Sie infrage kommt, fragen Sie einfach nach.
+            für Sie infrage kommt, fragen Sie einfach nach. Termine per Video kosten dasselbe wie Termine in der
+            Praxis.
           </Typography>
           <Box sx={{ width: '100%' }}>
             <Cta

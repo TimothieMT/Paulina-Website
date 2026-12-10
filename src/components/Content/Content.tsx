@@ -7,7 +7,7 @@ import ResponsiveImage from '../common/ResponsiveImage';
 import PageWrapper from '../layout/PageWrapper';
 import Seo from '../seo/Seo';
 import { TextLink } from '../blocks/Blocks';
-import { COACHING_HUB, COACHING_PAGES, SITE_NAME, SITE_URL, THERAPY_PAGES } from '../../site';
+import { COACHING_HUB, COACHING_PAGES, ONLINE_THERAPY, SITE_NAME, SITE_URL, THERAPY_PAGES } from '../../site';
 
 const paragraphSx = { textAlign: 'start', mb: 2 } as const;
 
@@ -53,7 +53,7 @@ const Content = () => {
     <PageWrapper maxWidth="xl">
       <Seo
         title="Systemische Therapie & Coaching in Lübeck | Paulina Tolk"
-        description="Systemische Therapie, Paar- und Familientherapie sowie Persönlichkeitsentwicklung & Coaching in Lübeck. Privatpraxis in der Altstadt, auch online."
+        description="Systemische Therapie, Paartherapie sowie Persönlichkeitsentwicklung & Coaching: in der Lübecker Altstadt und deutschlandweit online per Video."
         path="/"
         image="/titelbild.jpg"
         jsonLd={[
@@ -146,7 +146,7 @@ const Content = () => {
                 willChange: 'opacity, transform',
               }}
             >
-              Für Einzelpersonen, Paare und Familien. In der Lübecker Altstadt und online.
+              Für Einzelpersonen, Paare und Familien. In der Lübecker Altstadt und deutschlandweit online.
             </Typography>
           </Box>
         </Box>
@@ -240,6 +240,16 @@ const Content = () => {
             <LinkList links={[...COACHING_PAGES, { name: 'Alle Coaching-Angebote im Überblick', path: COACHING_HUB.path }]} />
           </Grid>
         </Grid>
+      </Box>
+
+      <Box component="section" sx={{ mx: { xs: 0, md: 4 }, mt: { xs: 5, md: 8 }, p: 1 }}>
+        <SectionHeading>Online, von überall in Deutschland</SectionHeading>
+        <Typography sx={paragraphSx}>
+          Sie müssen nicht in Lübeck wohnen, um mit mir zu arbeiten. Gespräche sind auch per Video möglich, ob Sie in
+          Hamburg, Köln oder in einem Dorf ohne Praxis in der Nähe leben. Für Belastungen und Krisen gibt es die{' '}
+          <TextLink to={ONLINE_THERAPY.path}>Online-Therapie</TextLink>, für berufliche und persönliche Ziele das{' '}
+          <TextLink to="/online-coaching">Online-Coaching</TextLink>.
+        </Typography>
       </Box>
 
       <Box component="section" sx={{ mx: { xs: 0, md: 4 }, mt: { xs: 5, md: 8 }, p: 1 }}>

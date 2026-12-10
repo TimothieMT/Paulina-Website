@@ -150,7 +150,7 @@ const CoachingPage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="coaching" />
 
       <Cta
         title="Lassen Sie uns sprechen"

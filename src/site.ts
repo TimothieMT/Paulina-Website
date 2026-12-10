@@ -32,6 +32,9 @@ export interface NavLink {
   path: string;
 }
 
+// Eigene Seite für Online-Termine, damit das Angebot auch ohne Ortsbezug gefunden wird.
+export const ONLINE_THERAPY: NavLink = { name: 'Online-Therapie', path: '/online-therapie' };
+
 export const THERAPY_PAGES: NavLink[] = [
   { name: 'Systemische Therapie', path: '/systemische-therapie-luebeck' },
   { name: 'Angst & innere Unruhe', path: '/angst-innere-unruhe-luebeck' },
@@ -41,6 +44,7 @@ export const THERAPY_PAGES: NavLink[] = [
   { name: 'Mutterschaft', path: '/mutterschaft-luebeck' },
   { name: 'Elternschaft', path: '/elternschaft-luebeck' },
   { name: 'Hypnose', path: '/hypnose-luebeck' },
+  ONLINE_THERAPY,
 ];
 
 export const COACHING_HUB: NavLink = {

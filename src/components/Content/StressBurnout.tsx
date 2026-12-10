@@ -102,7 +102,7 @@ const StressBurnoutPage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="coaching" />
 
       <Cta
         title="Erstgespräch anfragen"

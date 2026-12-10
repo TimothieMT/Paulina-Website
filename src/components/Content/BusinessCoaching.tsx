@@ -111,7 +111,7 @@ const BusinessCoachingPage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="coaching" />
 
       <Cta
         title="Erstgespräch anfragen"

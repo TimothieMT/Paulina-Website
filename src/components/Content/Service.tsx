@@ -71,6 +71,13 @@ const therapy: ServiceEntry[] = [
     image: '/clouds-4811772_1280.jpg',
     link: '/hypnose-luebeck',
   },
+  {
+    title: 'Online-Therapie',
+    description:
+      'Systemische Therapie und Beratung per Video, von überall in Deutschland. Für Einzelpersonen und Paare, die nicht in Lübeck wohnen oder sich den Weg sparen möchten.',
+    image: '/titelzwei.jpg',
+    link: '/online-therapie',
+  },
 ];
 
 const coaching: ServiceEntry[] = [
@@ -165,7 +172,7 @@ const Service = () => {
             </Typography>
             <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
               Für Einzelpersonen, Paare und Familien. In der Praxis in der Lübecker Altstadt oder nach Absprache
-              online.
+              online, deutschlandweit.
             </Typography>
             <CardGrid entries={therapy} priorityFirst />
           </Box>
@@ -176,7 +183,7 @@ const Service = () => {
             </Typography>
             <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
               Für Menschen, die in keiner Krise stecken und trotzdem etwas klären, entscheiden oder besser machen
-              wollen. In der Praxis oder per Video.
+              wollen. In der Praxis oder per Video, deutschlandweit.
             </Typography>
             <CardGrid entries={coaching} />
             <Box sx={{ textAlign: 'center', mt: 5 }}>

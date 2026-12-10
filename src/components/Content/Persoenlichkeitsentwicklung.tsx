@@ -111,7 +111,7 @@ const PersoenlichkeitsentwicklungPage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="coaching" />
 
       <Cta
         title="Erstgespräch anfragen"

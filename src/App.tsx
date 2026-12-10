@@ -23,6 +23,7 @@ import CoachingPage from './components/Content/Coaching';
 import BusinessCoachingPage from './components/Content/BusinessCoaching';
 import StressBurnoutPage from './components/Content/StressBurnout';
 import OnlineCoachingPage from './components/Content/OnlineCoaching';
+import OnlineTherapiePage from './components/Content/OnlineTherapie';
 import NotFound from './components/Content/NotFound';
 import { PERSON_ID, PRACTICE, PRACTICE_ID, SITE_NAME, SITE_URL } from './site';
 
@@ -61,7 +62,7 @@ const practiceSchema = {
   '@id': PRACTICE_ID,
   name: PRACTICE.name,
   description:
-    'Privatpraxis für systemische Therapie, Paar- und Familientherapie sowie Persönlichkeitsentwicklung und Coaching in Lübeck und online.',
+    'Privatpraxis für systemische Therapie, Paar- und Familientherapie sowie Persönlichkeitsentwicklung und Coaching in Lübeck und deutschlandweit online per Video.',
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/titelbild.jpg`,
   logo: `${SITE_URL}/Logo.png`,
@@ -82,7 +83,12 @@ const practiceSchema = {
     longitude: PRACTICE.longitude,
   },
   hasMap: PRACTICE.mapUrl,
-  areaServed: ['Lübeck', 'Schleswig-Holstein', 'Deutschland (online)'],
+  // Vor Ort in Lübeck, per Video in ganz Deutschland.
+  areaServed: [
+    { '@type': 'City', name: 'Lübeck' },
+    { '@type': 'State', name: 'Schleswig-Holstein' },
+    { '@type': 'Country', name: 'Deutschland' },
+  ],
   founder: {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -135,6 +141,7 @@ function App() {
         <Route path="/business-coaching-luebeck" element={<BusinessCoachingPage />} />
         <Route path="/stress-burnout-coaching-luebeck" element={<StressBurnoutPage />} />
         <Route path="/online-coaching" element={<OnlineCoachingPage />} />
+        <Route path="/online-therapie" element={<OnlineTherapiePage />} />
         {/* Alte Adressen: /startseite war ein Duplikat der Startseite, /pricing ein toter Link. */}
         <Route path="/startseite" element={<Navigate to="/" replace />} />
         <Route path="/pricing" element={<Navigate to="/preise" replace />} />

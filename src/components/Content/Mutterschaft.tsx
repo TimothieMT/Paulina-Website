@@ -107,7 +107,7 @@ const MutterschaftPage = () => (
 
       <Faq items={FAQ} />
 
-      <PracticeNote />
+      <PracticeNote online="therapie" />
 
       <Cta
         title="Erstgespräch anfragen"
