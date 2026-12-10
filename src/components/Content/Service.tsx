@@ -1,96 +1,145 @@
 import { Helmet } from 'react-helmet-async';
-import { Box, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { Link as RouterLink } from 'react-router-dom';
 import PageWrapper from '../layout/PageWrapper';
 import ServiceCard from '../cards/ServiceCard';
+import Seo from '../seo/Seo';
+import { COACHING_HUB, absoluteUrl } from '../../site';
 
-const services = [
+interface ServiceEntry {
+  title: string;
+  description: string;
+  image: string;
+  link: string;
+}
+
+const therapy: ServiceEntry[] = [
   {
-    title: 'Psychotherapie',
+    title: 'Systemische Therapie',
     description:
-      'In der Psychotherapie lernen Sie, effektive Bewältigungsstrategien zu entwickeln, um mit Stress und emotionalen Belastungen umzugehen. Systemische Ansätze helfen Ihnen dabei, tief verwurzelte Verhaltensmuster zu erkennen und langfristig Ressourcen zu aktivieren, um mehr innere Ruhe und Zufriedenheit zu erlangen. Gemeinsam klären wir Ziele, stärken Ihre Selbstwirksamkeit und arbeiten mit praxiserprobten Methoden (z. B. systemische Gespräche, Emotions- und Ressourcenarbeit), damit Sie Belastungen nachhaltig bewältigen und Ihren Alltag wieder frei gestalten können.',
+      'Wenn Sie sich überfordert fühlen, immer wieder in dieselben Konflikte geraten oder sich nach einer Trennung neu sortieren müssen. Wir schauen auf die Zusammenhänge und suchen Schritte, die in Ihren Alltag passen.',
     image: '/psychotherapie.jpg',
-    link: '/systemische-therapie-luebeck'
+    link: '/systemische-therapie-luebeck',
   },
   {
-    title: 'Sexualtherapie',
+    title: 'Angst & innere Unruhe',
     description:
-      'Sexualtherapie unterstützt Sie dabei, sexuelle Schwierigkeiten, Leistungsdruck oder Kommunikationsprobleme sensibel und lösungsorientiert zu bearbeiten. Ich begleite Einzelpersonen und Paare, wertschätzend und diskret. Themen können u.a. Lustunterschiede, Leistungsdruck, Schmerzen, Scham sowie Nähe und Distanz sein. Sie erhalten verständliche Erklärungsmodelle, klare Übungen und Kommunikationswerkzeuge, die Sie allein oder als Paar umsetzen können, wertschätzend, sensibel und lösungsorientiert.',
-    image: '/sexuality.jpg',
-    link: '/sexualtherapie-luebeck'
+      'Grübeln, Herzklopfen, schlechter Schlaf oder Situationen, die Sie inzwischen meiden. Wir klären, was die Angst auslöst und was sie am Leben hält, und üben, wie Körper und Kopf wieder zur Ruhe kommen.',
+    image: '/angstbewältigung.jpg',
+    link: '/angst-innere-unruhe-luebeck',
   },
   {
     title: 'Paartherapie & Paarberatung',
     description:
-      'Paartherapie bietet Ihnen einen geschützten Raum, um Kommunikationsprobleme zu erkennen und gemeinsam nachhaltige Lösungen zu erarbeiten. Die Paarberatung hilft Ihnen, konkrete Beziehungsthemen kurz und mittelfristig zu klären: Kommunikation verbessern, Vertrauen stärken, Konflikte konstruktiv lösen. Wir identifizieren festgefahrene Muster, fördern wertschätzende Gespräche und entwickeln konkrete Vereinbarungen (Fair Fighting, Bedürfnisse, Grenzen). Ob kurz- oder mittelfristig: Sie erhalten alltagstaugliche Impulse, die Vertrauen stärken und Konflikte beruhigen.',
+      'Für Paare, die sich im Streit verhaken, kaum noch reden oder vor einer großen Entscheidung stehen. Ich moderiere, bremse, wenn es hitzig wird, und achte darauf, dass beide zu Wort kommen.',
     image: '/couple.jpg',
-    link: '/paartherapie-luebeck'
+    link: '/paartherapie-luebeck',
   },
   {
-    title: 'Persönlichkeitsentwicklung',
+    title: 'Sexualtherapie',
     description:
-      'Das Angebot zur Persönlichkeitsentwicklung fördert Ihre individuelle Entfaltung und unterstützt Sie dabei, Ihr Selbstbewusstsein nachhaltig zu stärken. Entdecken Sie Ihre Potenziale und lernen Sie, diese gezielt für Ihre persönliche und berufliche Weiterentwicklung einzusetzen. Wir arbeiten ressourcenorientiert an Klarheit über Werte, Stärken und Grenzen, an hilfreichen Gewohnheiten und einem zugewandten Selbstbild. So gewinnen Sie Orientierung, Selbstvertrauen und die Fähigkeit, Ihre Ziele fokussiert zu verfolgen.',
-    image: '/persoenlichkeitsentwicklung.jpg',
-    link: '/persoenlichkeitsentwicklung-luebeck'
-  },
-  {
-    title: 'Angstbewältigung',
-    description:
-      'In den Sitzungen zur Angstbewältigung unterstütze ich Sie dabei, Ängste systematisch zu verstehen und Schritt für Schritt zu reduzieren. Themenbeispiele sind Prüfungsangst, Lampenfieber oder sozialen Unsicherheiten und andere. Erfahren Sie, wie Sie innere Blockaden überwinden, wieder mehr Selbstvertrauen entwickeln und langfristig mehr Lebensfreude gewinnen können. Mit Psychoedukation, Atem- und Entspannungsverfahren sowie schrittweiser Exposition bauen wir Angstreaktionen ab; kognitive Techniken helfen, blockierende Gedanken zu verändern. Sie erhalten einen klaren, gut dosierten Plan – realistisch, sicher und wirksam.',
-    image: '/angstbewältigung.jpg',
-    link: '/angst-innere-unruhe-luebeck'
+      'Unterschiedliche Lust, Leistungsdruck, Schmerzen oder Scham: Über Sexualität spricht kaum jemand leicht. Hier geht das in Ruhe, allein oder als Paar und in Ihrem Tempo.',
+    image: '/sexuality.jpg',
+    link: '/sexualtherapie-luebeck',
   },
   {
     title: 'Familientherapie & Familienberatung',
     description:
-      'Die Familientherapie unterstützt Familien dabei, bestehende Konflikte offen anzusprechen und gemeinsam konstruktive Lösungsansätze zu entwickeln. Fördern Sie eine harmonische Kommunikation und ein respektvolles Miteinander in Ihrem familiären Umfeld. Wir betrachten Rollen, Grenzen und Allianzen, entlasten festgefahrene Dynamiken und vereinbaren tragfähige Kommunikationsregeln. Eltern erhalten Orientierung im Alltag, Kinder und Jugendliche werden altersgerecht einbezogen, für mehr Verständnis und Kooperation.',
+      'Wenn zu Hause jede Kleinigkeit zum Streit wird oder eine Trennung, ein Umzug oder eine neue Partnerschaft alles durcheinanderbringt. Alle kommen zu Wort, auch Kinder und Jugendliche.',
     image: '/familientherapie.jpg',
-    link: '/familientherapie-luebeck'
+    link: '/familientherapie-luebeck',
   },
   {
     title: 'Mutterschaft',
     description:
-      'Die Zeit der Mutterschaft bringt viele Veränderungen und Herausforderungen mit sich. Meine Begleitung hilft Ihnen, sich in der neuen Rolle zurechtzufinden, Ihr Selbstvertrauen zu stärken und einen liebevollen Umgang mit sich selbst und Ihrem Kind zu pflegen. Gemeinsam finden wir Wege, die Freuden und Anforderungen der Mutterschaft ressourcenreich und erfüllt zu erleben. Wir sprechen über Identität, Erwartungen, Erschöpfung und Selbstfürsorge, stärken Ihre Ressourcen und entlasten Perfektionsdruck. So gewinnen Sie Sicherheit, finden hilfreiche Routinen und bewahren die Verbindung zu sich und Ihren Liebsten.',
+      'Zwischen Glück, Erschöpfung und dem Gefühl, sich selbst kaum wiederzuerkennen. Hier dürfen Sie sagen, wie es wirklich ist. Wir suchen nach Entlastung, die in einen Alltag mit Kind passt.',
     image: '/park.jpg',
-    link: '/mutterschaft-luebeck'
+    link: '/mutterschaft-luebeck',
   },
   {
     title: 'Elternschaft',
     description:
-      'Eltern zu sein bedeutet, Verantwortung zu übernehmen und täglich neue Entscheidungen zu treffen. Ich unterstützen Sie dabei, Erziehungsziele klar zu definieren, einen wertschätzenden Umgang mit Ihrem Kind zu fördern und Konflikte konstruktiv zu lösen. Stärken Sie Ihre elterlichen Kompetenzen und schaffen Sie eine stabile, liebevolle Familienatmosphäre. Wir besprechen Entwicklungsphasen, Emotionen, Grenzen und Regeln, erarbeiten klare, respektvolle Kommunikation und konstruktive Konfliktlösung, alltagstauglich und zugewandt.',
+      'Wutanfälle, Bildschirmzeit, Hausaufgaben, Pubertät. Wir nehmen uns Ihre typischen Streitsituationen vor und überlegen, was Sie anders machen können, mit Sätzen zum Ausprobieren für zu Hause.',
     image: '/kids.jpg',
-    link: '/elternschaft-luebeck'
+    link: '/elternschaft-luebeck',
   },
   {
     title: 'Hypnose',
     description:
-      'Hypnose ist eine bewährte Methode, um Zugang zum Unterbewusstsein zu erhalten und innere Blockaden zu lösen. In einem entspannten Zustand können neue Perspektiven entwickelt, Ängste abgebaut und persönliche Ziele effektiver erreicht werden. Entdecken Sie, wie Hypnose Sie auf dem Weg zu mehr Wohlbefinden und innerer Balance unterstützen kann. In angeleiteten Trancezuständen arbeiten wir wirksam und zugleich entspannt, etwa zur Stressreduktion, Stärkung von Zuversicht, Schlafverbesserung oder Veränderung von Gewohnheiten. Hypnose wird behutsam mit systemischer Therapie kombiniert und bleibt stets transparent und sicher.',
+      'Hypnose nutze ich als Ergänzung zur Therapie, zum Beispiel bei Stress, innerer Unruhe oder Blockaden. Mit Bühnenshow hat das nichts zu tun: Sie bleiben wach und entscheiden selbst, wie weit Sie gehen.',
     image: '/clouds-4811772_1280.jpg',
-    link: '/hypnose-luebeck'
-  }
+    link: '/hypnose-luebeck',
+  },
 ];
+
+const coaching: ServiceEntry[] = [
+  {
+    title: 'Persönlichkeitsentwicklung',
+    description:
+      'Selbstbewusster auftreten, Nein sagen ohne schlechtes Gewissen, freundlicher mit sich umgehen. Wir klären, was Ihnen wichtig ist, und machen daraus Schritte für Ihren Alltag.',
+    image: '/persoenlichkeitsentwicklung.jpg',
+    link: '/persoenlichkeitsentwicklung-luebeck',
+  },
+  {
+    title: 'Coaching für Beruf & Führung',
+    description:
+      'Die erste Führungsrolle, ein Konflikt im Team oder die Frage „bleiben oder gehen?“. Im Coaching sortieren Sie Ihre Gedanken mit jemandem, der nicht Teil Ihrer Firma ist.',
+    image: '/forest.jpg',
+    link: '/business-coaching-luebeck',
+  },
+  {
+    title: 'Stress & Burnout-Prävention',
+    description:
+      'Wenn der Feierabend nicht mehr reicht, um aufzutanken. Wir finden heraus, was Sie Kraft kostet und wo Sie Grenzen ziehen können, bevor aus Stress Erschöpfung wird.',
+    image: '/entspannt.jpg',
+    link: '/stress-burnout-coaching-luebeck',
+  },
+  {
+    title: 'Online-Coaching',
+    description:
+      'Coaching per Video, egal ob Sie in Lübeck, Hamburg oder München wohnen. Dieselbe Arbeit und dieselbe Vertraulichkeit, nur ohne Anfahrt.',
+    image: '/forestBeach.jpg',
+    link: '/online-coaching',
+  },
+];
+
+const gridSx = { listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', alignItems: 'stretch' };
+
+const CardGrid = ({ entries, priorityFirst = false }: { entries: ServiceEntry[]; priorityFirst?: boolean }) => (
+  <Grid container spacing={4} component="ul" sx={gridSx}>
+    {entries.map((service, index) => (
+      <Grid key={service.link} size={{ xs: 12, sm: 6 }} component="li" sx={{ display: 'flex' }}>
+        <ServiceCard {...service} priority={priorityFirst && index === 0} />
+      </Grid>
+    ))}
+  </Grid>
+);
 
 const Service = () => {
   return (
     <>
+      <Seo
+        title="Leistungen: Therapie & Coaching in Lübeck | Paulina Tolk"
+        description="Systemische Therapie, Paar- und Familientherapie, Hilfe bei Angst, Hypnose sowie Persönlichkeitsentwicklung & Coaching in Lübeck. Alle Angebote im Überblick."
+        path="/leistungen"
+        image="/psychotherapie.jpg"
+        crumbs={[{ name: 'Leistungen', path: '/leistungen' }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'Leistungen: Therapie, Persönlichkeitsentwicklung und Coaching',
+            itemListElement: [...therapy, ...coaching].map((s, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: s.title,
+              url: absoluteUrl(s.link),
+            })),
+          },
+        ]}
+      />
       <Helmet>
-        <title>Meine Leistungen – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
-        <meta
-          name="description"
-          content="Psychotherapie, Paartherapie, Angstbewältigung, Familientherapie und Persönlichkeitsentwicklung in Lübeck. Systemische Therapie in Schleswig-Holstein – individuell und evidenzbasiert."
-        />
-        <meta name="robots" content="index,follow" />
-        <meta name="keywords" content="Psychotherapie Lübeck, Systemische Therapie Lübeck, Paartherapie Lübeck, Paar beratung Lübeck, Paarberatung Lübeck, Familientherapie Lübeck, Familien beratung Lübeck, Familienberatung Lübeck, Sexualtherapie Lübeck, Sexual therapie Lübeck, Psychotherapeutin Schleswig-Holstein" />
-        <meta property="og:title" content="Leistungen – Psychotherapie & Systemische Therapie in Lübeck" />
-        <meta property="og:description" content="Individuelle Psychotherapie und systemische Beratung für Lübeck & Schleswig-Holstein." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/leistungen" />
-        <meta property="og:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Leistungen – Psychotherapie in Lübeck" />
-        <meta name="twitter:description" content="Systemische Therapie, Paartherapie, Angstbewältigung und mehr in Lübeck." />
-        <meta name="twitter:image" content="https://www.therapie-tolk.de/psychotherapie.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/leistungen" />
         <link
           rel="preload"
           as="image"
@@ -99,62 +148,53 @@ const Service = () => {
           imageSizes="(min-width: 900px) 360px, 100vw"
           fetchPriority="high"
         />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            name: 'Leistungen – Psychotherapie & Systemische Therapie',
-            itemListElement: services.map((s, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name: s.title,
-              url: `https://www.therapie-tolk.de/leistungen#${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`
-            })),
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-              { '@type': 'ListItem', position: 2, name: 'Leistungen', item: 'https://www.therapie-tolk.de/leistungen' }
-            ]
-          })}
-        </script>
       </Helmet>
       <PageWrapper maxWidth="xl">
         <Box sx={{ backgroundColor: (t) => t.palette.background.default, width: 'auto', textAlign: 'left' }}>
-          <Typography
-            variant="h4"
-            component="h1"
-            gutterBottom
-            id="services-heading"
-            textAlign="center"
-          >
-            Meine angebotenen Leistungen
+          <Typography variant="h4" component="h1" gutterBottom id="services-heading" textAlign="center">
+            Meine Leistungen
           </Typography>
-          <Typography variant="subtitle1" component="p" color="textSecondary" mb={4} textAlign={'center'}>
-            Individuelle psychologische Beratung für Ihr Wohlbefinden – von Therapie über Konfliktlösung bis Persönlichkeitsentwicklung.
+          <Typography variant="subtitle1" component="p" mb={6} textAlign="center" sx={{ maxWidth: 820, mx: 'auto' }}>
+            Therapie, wenn Sie etwas belastet. Persönlichkeitsentwicklung und Coaching, wenn Sie etwas verändern oder
+            erreichen wollen. Was davon zu Ihnen passt, klären wir im Erstgespräch.
           </Typography>
 
-          <Grid
-            container
-            spacing={4}
-            component="ul"
-            sx={{ listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', height: '100%', alignItems: 'stretch', marginTop: 10 }}
-          >
-            {services.map((service, index) => (
-              <Grid key={index} size={{ xs: 12, sm: 6, md: 6 }} component="li" sx={{ display: 'flex' }}>
-                <ServiceCard title={service.title} description={service.description} image={service.image} priority={index === 0} link={service.link} />
-              </Grid>
-            ))}
-            <Grid size={{ xs: 12 }}>
-              <Typography component="p" textAlign={'center'}>
-                Unabhängig von Ihrem individuellen Anliegen dürfen Sie sich vertrauensvoll an mich wenden. Ihr Thema ist bei mir willkommen und wird mit Wertschätzung und Professionalität und Offenheit behandelt.
-              </Typography>
-            </Grid>
-          </Grid>
+          <Box component="section" aria-labelledby="therapie-heading" sx={{ mb: 10 }}>
+            <Typography variant="h5" component="h2" id="therapie-heading" textAlign="center" sx={{ mb: 1 }}>
+              Therapie & Beratung
+            </Typography>
+            <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
+              Für Einzelpersonen, Paare und Familien. In der Praxis in der Lübecker Altstadt oder nach Absprache
+              online.
+            </Typography>
+            <CardGrid entries={therapy} priorityFirst />
+          </Box>
+
+          <Box component="section" aria-labelledby="coaching-heading" sx={{ mb: 8 }}>
+            <Typography variant="h5" component="h2" id="coaching-heading" textAlign="center" sx={{ mb: 1 }}>
+              {COACHING_HUB.name}
+            </Typography>
+            <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
+              Für Menschen, die in keiner Krise stecken und trotzdem etwas klären, entscheiden oder besser machen
+              wollen. In der Praxis oder per Video.
+            </Typography>
+            <CardGrid entries={coaching} />
+            <Box sx={{ textAlign: 'center', mt: 5 }}>
+              <Button component={RouterLink} to={COACHING_HUB.path} variant="outlined" color="primary">
+                Mehr zu {COACHING_HUB.name}
+              </Button>
+            </Box>
+          </Box>
+
+          <Typography component="p" textAlign="center" sx={{ maxWidth: 820, mx: 'auto' }}>
+            Ihr Thema steht nicht auf der Liste? Schreiben Sie mir trotzdem. Jedes Anliegen ist hier willkommen, und
+            wenn ich nicht die Richtige dafür bin, sage ich es Ihnen.
+          </Typography>
+          <Box sx={{ textAlign: 'center', mt: 3 }}>
+            <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
+              Termin vereinbaren
+            </Button>
+          </Box>
         </Box>
       </PageWrapper>
     </>

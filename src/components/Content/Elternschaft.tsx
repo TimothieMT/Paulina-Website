@@ -1,173 +1,118 @@
-import { Helmet } from 'react-helmet-async';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
-import PageWrapper from '../layout/PageWrapper';
-import { Link as RouterLink } from 'react-router-dom';
+import Seo, { FaqItem } from '../seo/Seo';
+import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
+import { PRICES } from '../../site';
 
-const ElternschaftPage = () => {
-    return (
-        <>
-            <Helmet>
-                <title>Begleitung in der Elternschaft in Lübeck | Klar, wertschätzend, alltagstauglich | Therapie Tolk</title>
-                <meta
-                    name="description"
-                    content="Elternschaft in Lübeck: Erziehungsziele klären, Konflikte konstruktiv lösen, wertschätzende Kommunikation mit Kindern stärken. Erstgespräch anfragen."
-                />
-                <meta name="robots" content="index,follow" />
-                <meta name="keywords" content="Elternberatung Lübeck, Elternschaft Unterstützung Lübeck, Erziehungsberatung Lübeck" />
-                <meta property="og:title" content="Begleitung in der Elternschaft in Lübeck" />
-                <meta property="og:description" content="Erziehungsziele klären, Grenzen setzen, Konflikte lösen. Wertschätzende Elternberatung in Lübeck." />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.therapie-tolk.de/elternschaft-luebeck" />
-                <meta property="og:image" content="https://www.therapie-tolk.de/kids.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Elternschaft in Lübeck" />
-                <meta name="twitter:description" content="Klarer Rahmen, wertschätzende Kommunikation, realistische Lösungen für Eltern." />
-                <meta name="twitter:image" content="https://www.therapie-tolk.de/kids.jpg" />
-                <link rel="canonical" href="https://www.therapie-tolk.de/elternschaft-luebeck" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-                            { '@type': 'ListItem', position: 2, name: 'Elternschaft', item: 'https://www.therapie-tolk.de/elternschaft-luebeck' }
-                        ]
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: 'Elternberatung Lübeck',
-                        description: 'Elternschaft in Lübeck: Erziehungsziele klären, Konflikte konstruktiv lösen, wertschätzende Kommunikation mit Kindern stärken.',
-                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
-                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
-                        url: 'https://www.therapie-tolk.de/elternschaft-luebeck'
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'FAQPage',
-                        mainEntity: [
-                            { '@type': 'Question', name: 'Sollten beide Eltern teilnehmen?', acceptedAnswer: { '@type': 'Answer', text: 'Idealerweise ja, aber auch Einzeltermine sind möglich, wenn das praktikabler ist.' } },
-                            { '@type': 'Question', name: 'Sind Kinder bei Terminen dabei?', acceptedAnswer: { '@type': 'Answer', text: 'Je nach Alter und Thema. Wir entscheiden gemeinsam, was sinnvoll ist.' } },
-                            { '@type': 'Question', name: 'Bekommen wir Handouts oder Formulierungen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja, Sie erhalten konkrete Vorschläge, die Sie im Alltag testen können.' } },
-                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online ist nach Absprache möglich, wenn das organisatorisch leichter ist.' } }
-                        ]
-                    })}
-                </script>
-            </Helmet>
-            <PageWrapper maxWidth="lg">
-                <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>
-                    <Typography variant="h4" component="h1">
-                        Elternschaft in Lübeck - klar, wertschätzend, alltagstauglich
-                    </Typography>
-                    <Typography variant="subtitle1" component="p" color="text.secondary">
-                        Erziehungsziele klären, Grenzen setzen, Konflikte deeskalieren und die Beziehung zu Ihrem Kind stärken.
-                    </Typography>
+const PATH = '/elternschaft-luebeck';
+const CRUMBS = [
+  { name: 'Leistungen', path: '/leistungen' },
+  { name: 'Elternschaft', path: PATH },
+];
 
+const FAQ: FaqItem[] = [
+  {
+    q: 'Sollten beide Eltern teilnehmen?',
+    a: 'Am besten ja, weil Absprachen dann von beiden getragen werden. Einzeltermine sind aber genauso möglich, wenn es anders nicht geht.',
+  },
+  {
+    q: 'Sind Kinder bei den Terminen dabei?',
+    a: 'Das hängt vom Alter und vom Thema ab. Wir entscheiden gemeinsam, was sinnvoll ist.',
+  },
+  {
+    q: 'Bekommen wir Handouts oder Formulierungen?',
+    a: 'Ja. Sie erhalten konkrete Vorschläge, die Sie im Alltag testen können.',
+  },
+  {
+    q: 'Geht das auch online?',
+    a: 'Ja, nach Absprache. Gerade wenn die Kinderbetreuung schwierig ist, kann ein Videotermin die einfachere Lösung sein.',
+  },
+];
 
-                    <Divider />
+const ElternschaftPage = () => (
+  <>
+    <Seo
+      title="Elternberatung in Lübeck | Elternschaft | Paulina Tolk"
+      description="Elternberatung in Lübeck: Wutanfälle, Grenzen, Bildschirmzeit, Pubertät. Konkrete Formulierungen und Absprachen für Ihren Familienalltag. Auch online."
+      path={PATH}
+      image="/kids.jpg"
+      crumbs={CRUMBS}
+      service={{
+        name: 'Elternberatung in Lübeck',
+        description:
+          'Beratung für Eltern in Lübeck und online: Grenzen setzen, Konflikte mit Kindern entschärfen, Absprachen zwischen den Eltern finden.',
+      }}
+      faq={FAQ}
+    />
+    <LandingPage
+      title="Elternschaft: Beratung für Eltern in Lübeck"
+      lead="Sie lieben Ihr Kind und sind trotzdem regelmäßig mit Ihrer Geduld am Ende. Das geht fast allen Eltern so. Hier schauen wir, wie Ihr Alltag wieder leichter wird."
+      crumbs={CRUMBS}
+    >
+      <Section title="Typische Anliegen">
+        <Bullets
+          items={[
+            'Sie möchten konsequent sein, ohne dass jede Kleinigkeit eskaliert.',
+            'Sie wollen Grenzen klar ansprechen und dabei freundlich bleiben.',
+            'Ihr Kind reagiert mit Wut, Frust oder Rückzug, und Sie wissen nicht mehr weiter.',
+            'Der Alltag ist ein Dauerthema: Zuständigkeiten, Routinen, Bildschirmzeiten.',
+            'Sie und der andere Elternteil ziehen nicht an einem Strang.',
+          ]}
+        />
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Typische Anliegen
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Konsequenzen setzen, ohne ständig zu eskalieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Grenzen und Regeln klar, aber wertschätzend kommunizieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Umgang mit Wut, Frust oder Rückzug von Kindern.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Alltag organisieren: Zuständigkeiten, Routinen, Bildschirmzeiten.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Absprachen zwischen Eltern vereinheitlichen.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Vorgehen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Klar, praktisch und respektvoll. Wir entwickeln konkrete Formulierungen, Rituale und Vereinbarungen, die im Alltag funktionieren.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Ziel ist, dass Sie Sicherheit im Handeln gewinnen und Ihr Kind sich gehört und geführt fühlt.
-                        </Typography>
-                    </Box>
+      <Section title="Wie wir vorgehen">
+        <P>
+          Ich halte Ihnen keinen Erziehungsvortrag. Wir nehmen uns Ihre Situationen vor, zum Beispiel den Morgen vor
+          der Schule oder den Abend, an dem das Tablet ausgehen soll. Was passiert da genau, Schritt für Schritt? Wo
+          kippt es?
+        </P>
+        <P>
+          Daraus entwickeln wir Dinge zum Ausprobieren: Sätze, die Sie sagen können, kleine Rituale, Absprachen
+          zwischen Ihnen als Eltern. Sie testen das zu Hause, und beim nächsten Termin schauen wir, was geklappt hat.
+          Was nicht funktioniert, ändern wir.
+        </P>
+        <P>
+          Am Ende sollen Sie sicherer handeln können, und Ihr Kind soll merken, dass es gehört wird und dass jemand
+          die Richtung vorgibt.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ablauf
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 1.5 }}>Erstgespräch: Anliegen, Altersstufen und Ziele klären.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Analyse: typische Konfliktsituationen und Auslöser verstehen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Werkzeuge: konkrete Formulierungen, Routinen und deeskalierende Schritte.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Umsetzung: ausprobieren, anpassen, üben.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Festigen: Regeln verankern, Konsistenz halten, Fortschritte sichern.</Typography>
-                    </Box>
+      <Section title="Häufige Themen">
+        <Bullets
+          items={[
+            'Kinder mit starken Gefühlen begleiten',
+            'Übergänge erleichtern: Kita, Schule, Pubertät',
+            'Schlaf, Bildschirmzeit und Hausaufgaben',
+            'Mental Load zwischen den Eltern fairer aufteilen',
+            'Zusammenarbeit statt Machtkampf',
+          ]}
+        />
+        <P>
+          Betrifft der Konflikt die ganze Familie, ist die{' '}
+          <TextLink to="/familientherapie-luebeck">Familientherapie</TextLink> der bessere Rahmen. Für Mütter, die vor
+          allem selbst Entlastung brauchen, gibt es die Seite zur{' '}
+          <TextLink to="/mutterschaft-luebeck">Mutterschaft</TextLink>.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Häufige Schwerpunkte
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Gefühlsstarke Kinder begleiten.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Übergänge erleichtern (Kita, Schule, Pubertät).</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Schlaf, Bildschirmzeit, Hausaufgaben strukturieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Mental Load zwischen Eltern aufteilen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Kooperation fördern statt Machtkampf.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Kosten & Rahmen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Elternberatung ist eine Privat-/Selbstzahlerleistung. Häufig starten wir im zweiwöchigen Rhythmus und passen die Frequenz an Ihren Bedarf an.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Preise finden Sie in der <Button component={RouterLink} to="/pricing" size="small">Kostenübersicht</Button>.
-                        </Typography>
-                    </Box>
+      <Section title="Kosten und Rahmen">
+        <P>
+          Häufig beginnen wir im Abstand von zwei Wochen und passen das an Ihren Bedarf an. Kommen Sie allein, gilt
+          der Preis für die Einzelsitzung ({PRICES.singleMinutes} Minuten, {PRICES.single}). Kommen Sie zu zweit, gilt
+          der Preis für das Mehrpersonensetting ({PRICES.multiMinutes} Minuten, {PRICES.multi}). Elternberatung ist
+          eine Selbstzahlerleistung, Einzelheiten stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            FAQ
-                        </Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Sollten beide Eltern teilnehmen?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Idealerweise ja, aber auch Einzeltermine sind möglich, wenn das praktikabler ist.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Sind Kinder bei Terminen dabei?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Je nach Alter und Thema. Wir entscheiden gemeinsam, was sinnvoll ist.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Bekommen wir Handouts oder Formulierungen?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Ja, Sie erhalten konkrete Vorschläge, die Sie im Alltag testen können.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Geht das auch online?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Online ist nach Absprache möglich, wenn das organisatorisch leichter ist.</Typography>
-                    </Box>
+      <Faq items={FAQ} />
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Standort Lübeck
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Die Sitzungen findet in Lübeck statt. Details zu Anfahrt und Parken erhalten Sie mit der Terminbestätigung. Online-Termine sind nach Absprache möglich.
-                        </Typography>
-                    </Box>
+      <PracticeNote />
 
-                    <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 1.5, mt: 4 }}>
-                        <Typography variant="h6" component="h2">Erstgespräch anfragen</Typography>
-                        <Typography component="p" color="text.secondary">Schildern Sie kurz Ihr Anliegen und das Alter Ihres Kindes. Wir klären die nächsten Schritte.</Typography>
-                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center" mt={6}>
-                            <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-                                    <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
-                                        Erstgespräch anfragen
-                                    </Button>
-                                    <Button component={RouterLink} to="/preise" variant="outlined" color="primary">
-                                        Kostenübersicht ansehen
-                                    </Button>
-                                </Stack>
-                            </Box>
-                        </Stack>
-                    </Box>
-                </Box>
-            </PageWrapper>
-        </>
-    );
-};
+      <Cta
+        title="Erstgespräch anfragen"
+        text="Schildern Sie kurz Ihr Anliegen und das Alter Ihres Kindes. Dann klären wir die nächsten Schritte."
+      />
+    </LandingPage>
+  </>
+);
 
 export default ElternschaftPage;

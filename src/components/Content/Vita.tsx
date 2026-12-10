@@ -3,28 +3,53 @@ import { Box, Divider, Typography } from '@mui/material';
 import PageWrapper from '../layout/PageWrapper';
 import ResponsiveImage from '../common/ResponsiveImage';
 import Grid from '@mui/material/Grid2';
+import Seo from '../seo/Seo';
+import { Bullets, Cta, TextLink } from '../blocks/Blocks';
+import { COACHING_HUB, PERSON_ID, PRACTICE_ID, SITE_URL, absoluteUrl } from '../../site';
+
+const PATH = '/uebermich';
+
+const subheadingSx = { mt: 3, mb: 1, color: '#85ab7f !important' };
 
 const Vita = () => {
   return (
     <>
+      <Seo
+        title="Über mich | Paulina Tolk, Systemische Therapeutin in Lübeck"
+        description="Paulina Tolk, Psychologin (M.Sc.) und Systemische Therapeutin in Lübeck: Werdegang, Qualifikationen und was mir in der Arbeit mit Menschen wichtig ist."
+        path={PATH}
+        image="/uebermich.jpg"
+        ogType="profile"
+        crumbs={[{ name: 'Über mich', path: PATH }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            '@id': PERSON_ID,
+            name: 'Paulina Tolk',
+            jobTitle: 'Systemische Therapeutin und Beraterin',
+            url: absoluteUrl(PATH),
+            image: `${SITE_URL}/uebermich.jpg`,
+            worksFor: { '@id': PRACTICE_ID },
+            alumniOf: { '@type': 'CollegeOrUniversity', name: 'Freie Universität Berlin' },
+            knowsAbout: [
+              'Systemische Therapie',
+              'Paartherapie',
+              'Familientherapie',
+              'Sexualtherapie',
+              'Klinische Hypnose',
+              'Ego-State-Therapie',
+              'Persönlichkeitsentwicklung',
+              'Coaching',
+            ],
+            hasCredential: [
+              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'M.Sc. Psych.' },
+              { '@type': 'EducationalOccupationalCredential', credentialCategory: 'HP Psych.' },
+            ],
+          },
+        ]}
+      />
       <Helmet>
-        <title>Über mich – Mein Werdegang & Qualifikationen | Systemische Therapeutin und Beraterin in Lübeck</title>
-        <meta
-          name="description"
-          content="Über mich: Psychotherapeutin in Lübeck – Qualifikationen, Werdegang und Ansatz der systemischen Therapie. Persönlicher Einblick in meine Arbeit."
-        />
-        <meta name="robots" content="index,follow" />
-        <meta name="keywords" content="Psychotherapeutin Lübeck, Systemische Therapeutin Lübeck, Psychotherapie Schleswig-Holstein" />
-        <meta property="og:title" content="Über mich – Psychotherapeutin in Lübeck" />
-        <meta property="og:description" content="Qualifikationen und Werdegang – Systemische Therapie in Lübeck." />
-        <meta property="og:type" content="profile" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/uebermich" />
-        <meta property="og:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Über mich – Psychotherapeutin in Lübeck" />
-        <meta name="twitter:description" content="Systemische Therapie – Qualifikationen und persönlicher Ansatz." />
-        <meta name="twitter:image" content="https://www.therapie-tolk.de/uebermich.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/uebermich" />
         <link
           rel="preload"
           as="image"
@@ -33,51 +58,24 @@ const Vita = () => {
           imageSizes="(max-width: 600px) 38vw, (max-width: 1200px) 32vw, 22vw"
           fetchPriority="high"
         />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Paulina Tolk',
-            jobTitle: 'Systemische Therapeutin und Beraterin',
-            url: 'https://www.therapie-tolk.de/uebermich',
-            image: 'https://www.therapie-tolk.de/optimized/uebermich-800.avif',
-            hasCredential: [
-              {
-                '@type': 'EducationalOccupationalCredential',
-                credentialCategory: 'M.Sc. Psych.'
-              },
-              {
-                '@type': 'EducationalOccupationalCredential',
-                credentialCategory: 'HP Psych.'
-              }
-            ]
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-              { '@type': 'ListItem', position: 2, name: 'Über mich', item: 'https://www.therapie-tolk.de/uebermich' }
-            ]
-          })}
-        </script>
       </Helmet>
       <PageWrapper maxWidth="xl">
-        <Box component="article" sx={{
-          textAlign: 'left',
-          backgroundColor: (t) => t.palette.background.default,
-          width: '90%',
-          p: { xs: 2, sm: 4 },
-        }}>
+        <Box
+          component="article"
+          sx={{
+            textAlign: 'left',
+            backgroundColor: (t) => t.palette.background.default,
+            width: '90%',
+            p: { xs: 2, sm: 4 },
+          }}
+        >
           <Grid container spacing={4} alignItems="stretch">
             <Grid size={{ xs: 12, md: 5 }}>
               <Box sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, width: '100%', height: '100%' }}>
                 <ResponsiveImage
                   name="uebermich"
                   dir="/optimized"
-                  alt="Eine Frau mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
+                  alt="Paulina Tolk mit langen blonden Haaren und Brille sitzt an einem Holztisch, stützt nachdenklich ihr Kinn mit der Hand und schaut direkt in die Kamera. Im Hintergrund sind eine beige Wand und Pflanzen erkennbar."
                   sizes="(max-width: 600px) 40vw, (max-width: 1200px) 32vw, 26vw"
                   fallbackSrc="/uebermich.jpg"
                   priority
@@ -90,106 +88,134 @@ const Vita = () => {
               </Box>
             </Grid>
             <Grid size={{ xs: 12, md: 7 }}>
-              <header>
-                <Typography variant="h4" component="h1" gutterBottom>
-                  Über mich
-                </Typography>
-              </header>
+              <Typography variant="h4" component="h1" gutterBottom>
+                Über mich
+              </Typography>
 
-              <section>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Bereits in jungen Jahren verspürte ich den tiefen Wunsch, Psychologin zu werden. Menschen in schwierigen Lebenssituationen zu begleiten und ihnen dabei zu helfen, neue Perspektiven und Wege zu finden, erschien mir stets als eine sinnstiftende und nachhaltige Aufgabe.
-                </Typography>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Durch den Verlust meiner Sehkraft durfte ich selbst erfahren, wie sehr man an den Herausforderungen des Lebens wachsen kann und welche Kehrseite diese mit sich bringen und dass gerade durch Krisen oftmals die größten Erkenntnisse und Entwicklungsschritte stattfinden können. Diese persönliche Erfahrung hat meinen Berufswunsch nicht nur gefestigt, sondern ihn zu einer inneren Berufung werden lassen.
-                </Typography>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Heute, viele Jahre später, arbeite ich als Psychologin mit einer Expertise, die Veränderungsprozesse begleitet, Menschen in ihrem persönlichen Wachstum stärkt, Impulse setzt und ihnen hilft, neuen Handlungsspielraum zu gewinnen. Neben einer fachlich breit gefächerten Expertise mit wissenschaftlicher Evidenz lege ich besonderen Wert auf Authentizität, Wohlwollen, Empathie und echtes Verständnis, Eigenschaften, die für mich die Basis einer vertrauensvollen und heilsamen Zusammenarbeit bilden.
-                </Typography>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  In meiner Arbeit verbinde ich Methoden der Verhaltenstherapie mit systemischen, hypnotherapeutischen und ego-state-orientierten Ansätzen. Je nach Anliegen nutze ich ressourcen- und lösungsorientierte Interventionen, imaginative Verfahren, achtsamkeitsbasierte Elemente sowie Psychoedukation und Skills-Training. Ziel ist es, gemeinsam konkrete und alltagsnahe Schritte zu entwickeln, die nachhaltig wirken und Ihre Selbstwirksamkeit stärken.
-                </Typography>
-                <Typography component="p" sx={{ mt: 2 }}>
-                  Mir ist eine Begegnung auf Augenhöhe wichtig: wertschätzend, transparent und strukturiert. Meine eigene Lebensgeschichte lehrt mich, Barrieren ernst zu nehmen und Möglichkeiten zu schaffen. So gestalte ich die Zusammenarbeit barrierearm, flexibel und individuell – mit klaren Zielvereinbarungen und regelmäßigen Auswertungen des therapeutischen Fortschritts.
-                </Typography>
-              </section>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Bereits in jungen Jahren verspürte ich den tiefen Wunsch, Psychologin zu werden. Menschen in
+                schwierigen Lebenssituationen zu begleiten und ihnen zu helfen, neue Wege zu finden, erschien mir
+                immer als sinnvolle Aufgabe.
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Durch den Verlust meiner Sehkraft habe ich selbst erfahren, wie sehr man an den Herausforderungen des
+                Lebens wachsen kann, und auch, welche Kehrseiten sie haben. Gerade in Krisen stecken oft die größten
+                Erkenntnisse und Entwicklungsschritte. Diese Erfahrung hat meinen Berufswunsch gefestigt und ihn zu
+                einer inneren Berufung werden lassen.
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Heute, viele Jahre später, arbeite ich als Psychologin und begleite Menschen durch Veränderungen. Mein
+                Fachwissen ist breit und wissenschaftlich fundiert. Genauso wichtig ist mir, wie ich Ihnen begegne:
+                ehrlich, wohlwollend und mit dem ernsthaften Wunsch, Sie zu verstehen. Ohne dieses Vertrauen hilft die
+                beste Methode wenig.
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                In meiner Arbeit verbinde ich systemische Therapie mit Methoden aus der Verhaltenstherapie, der
+                Hypnotherapie und der Ego-State-Therapie, also der Arbeit mit inneren Anteilen. Was davon zum Einsatz
+                kommt, hängt von Ihrem Anliegen ab. Mal hilft ein Gespräch, mal eine Achtsamkeitsübung, mal ein
+                inneres Bild und manchmal schlicht die Erklärung, was in Körper und Kopf gerade vor sich geht. Am Ende
+                sollen Schritte stehen, die Sie in Ihrem Alltag gehen können und die Ihnen das Gefühl zurückgeben,
+                selbst etwas bewirken zu können.
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Ich begegne Ihnen auf Augenhöhe. Meine eigene Lebensgeschichte hat mich gelehrt, Barrieren ernst zu
+                nehmen und nach Möglichkeiten zu suchen. Deshalb ist meine Praxis barrierearm, und deshalb richte ich
+                die Zusammenarbeit nach Ihnen aus. Wir vereinbaren klare Ziele und prüfen regelmäßig gemeinsam, ob wir
+                ihnen näherkommen.
+              </Typography>
+              <Typography component="p" sx={{ mt: 2 }}>
+                Neben <TextLink to="/leistungen">Therapie und Beratung</TextLink> biete ich{' '}
+                <TextLink to={COACHING_HUB.path}>{COACHING_HUB.name}</TextLink> an, für Menschen, die ohne akute
+                Belastung an sich und ihren Zielen arbeiten möchten.
+              </Typography>
             </Grid>
           </Grid>
 
-          <Divider sx={{ mt: 8, mb: 2 }} />
+          <Divider sx={{ mt: 8, mb: 4 }} />
 
+          <Box component="section">
+            <Typography variant="h4" component="h2" gutterBottom>
+              Studium und Weiterbildungen
+            </Typography>
+            <Typography component="p" sx={{ mt: 1 }}>
+              Psychologie habe ich im Bachelor und im Master an der Freien Universität Berlin studiert.
+            </Typography>
+            <Typography component="p" sx={{ mt: 1 }}>
+              Danach habe ich mich als klinische Psychologin in mehreren therapeutischen Verfahren weitergebildet:
+            </Typography>
 
-          <Grid size={{ xs: 12, md: 7 }}>
-            <header>
-              <Typography variant="h4" component="h1" gutterBottom>
-                Weiterbildungen & Zusatzausbildungen
-              </Typography>
-            </header>
-            <section>
-              <Typography component="p" sx={{ mt: 1 }}>
-                Ich habe sowohl im Bachelor- als auch im Masterstudium Psychologie an der Elite Universität FU Berlin studiert.
-              </Typography>
-              <Typography component="p" sx={{ mt: 1 }}>
-                Um meine fachliche Kompetenz als klinische Psychologin zu erweitern und meinen persönlichen Ansatz zu vertiefen, habe ich mich in verschiedenen therapeutischen Methoden weitergebildet:
-              </Typography>
-              <Typography component="h4" marginTop={2} color='#85ab7f' >
-                Systemische Therapie
-              </Typography>
-              <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
-                mit Fokus auf Einzelpersonen sowie auf die Dynamik in Familien- und Paarbeziehungen, auch im Mehrpersonensetting.
-              </Typography>
+            <Typography component="h3" sx={{ mt: 2, color: '#85ab7f' }}>
+              Systemische Therapie
+            </Typography>
+            <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
+              Die Arbeit mit Einzelpersonen sowie mit Paaren und Familien, auch mit mehreren Personen im Raum. Im
+              Mittelpunkt stehen die Beziehungen und das, was zwischen den Beteiligten passiert.
+            </Typography>
 
-              <Typography component="h4" marginTop={2} color='#85ab7f' >
-                Hypnose
-              </Typography>
-              <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
-                Einsatz von Trance, Suggestion und Interaktion, um therapeutische Prozesse zu unterstützen.
-              </Typography>
+            <Typography component="h3" sx={{ mt: 2, color: '#85ab7f' }}>
+              Hypnose
+            </Typography>
+            <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
+              Der Einsatz von Trance und Suggestion, um therapeutische Prozesse zu unterstützen. Mehr dazu auf der
+              Seite <TextLink to="/hypnose-luebeck">Hypnose</TextLink>.
+            </Typography>
 
-              <Typography component="h4" marginTop={2} color='#85ab7f' >
-                Teilearbeit
-              </Typography>
-              <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
-                die Arbeit mit unterschiedlichen Persönlichkeitsanteilen und inneren Zuständen.
-              </Typography>
-            </section>
-          </Grid>
+            <Typography component="h3" sx={{ mt: 2, color: '#85ab7f' }}>
+              Teilearbeit
+            </Typography>
+            <Typography component="p" sx={{ m: 0, mt: 0.5 }}>
+              Die Arbeit mit unterschiedlichen Persönlichkeitsanteilen und inneren Zuständen, zum Beispiel dem Teil,
+              der etwas verändern will, und dem Teil, der lieber alles beim Alten lässt.
+            </Typography>
+          </Box>
 
-          <Grid size={{ xs: 12, md: 7 }} sx={{ mt: 6 }}>
-            <header>
-              <Typography variant="h4" component="h1" gutterBottom>Qualifikationen im Überblick</Typography>
-            </header>
-            <Typography variant="subtitle1" component="h3" sx={{ mt: 2, mb: 1, color: '#85ab7f !important' }}>
+          <Box component="section" sx={{ mt: 6 }}>
+            <Typography variant="h4" component="h2" gutterBottom>
+              Qualifikationen im Überblick
+            </Typography>
+            <Typography variant="subtitle1" component="h3" sx={{ ...subheadingSx, mt: 2 }}>
               Akademische Ausbildung
             </Typography>
-            <Box component="div" sx={{ pl: 0, m: 0 }}>
-              <Typography component="p" sx={{ mt: 0.5 }}>Master of Science in Klinischer- und Gesundheitspsychologie, Freie Universität Berlin</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Bachelor of Science in Psychologie, Freie Universität Berlin</Typography>
-            </Box>
+            <Bullets
+              items={[
+                'Master of Science in Klinischer Psychologie und Gesundheitspsychologie, Freie Universität Berlin',
+                'Bachelor of Science in Psychologie, Freie Universität Berlin',
+              ]}
+            />
 
-            <Typography variant="subtitle1" component="h3" sx={{ mt: 3, mb: 1, color: '#85ab7f !important' }}>
+            <Typography variant="subtitle1" component="h3" sx={subheadingSx}>
               Therapeutische Weiterbildungen
             </Typography>
-            <Box component="div" sx={{ pl: 0, m: 0 }}>
-              <Typography component="p" sx={{ mt: 0.5 }}>Systemische Therapie</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Familientherapie, Paartherapie und Sexualtherpie</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Klinische Hypnose / Hypnotherapie (M.E.G.)</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Ego-State-Therapie</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Systemische Beratung in der Sozialen Arbeit</Typography>
-            </Box>
+            <Bullets
+              items={[
+                'Systemische Therapie',
+                'Familientherapie, Paartherapie und Sexualtherapie',
+                'Klinische Hypnose / Hypnotherapie (M.E.G.)',
+                'Ego-State-Therapie',
+                'Systemische Beratung in der Sozialen Arbeit',
+              ]}
+            />
 
-            <Typography variant="subtitle1" component="h3" sx={{ mt: 3, mb: 1, color: '#85ab7f !important' }}>
-              Schwerpunkte & Arbeitsweise
+            <Typography variant="subtitle1" component="h3" sx={subheadingSx}>
+              Schwerpunkte und Arbeitsweise
             </Typography>
-            <Box component="div" sx={{ pl: 0, m: 0 }}>
-              <Typography component="p" sx={{ mt: 0.5 }}>Einzel-, Paar- und Familienberatung</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Arbeit mit Persönlichkeitsanteilen (Teilearbeit, Ego-State)</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Ressourcen- und lösungsorientierte Interventionen</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Emotionsfokussierte und achtsamkeitsbasierte Elemente</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Trance- und Imaginationstechniken</Typography>
-              <Typography component="p" sx={{ mt: 0.5 }}>Psychoedukation und Skills-Training</Typography>
-            </Box>
-          </Grid>
+            <Bullets
+              items={[
+                'Einzel-, Paar- und Familienberatung',
+                'Arbeit mit Persönlichkeitsanteilen (Teilearbeit, Ego-State)',
+                'Ressourcen- und lösungsorientierte Interventionen',
+                'Emotionsfokussierte und achtsamkeitsbasierte Elemente',
+                'Trance- und Imaginationstechniken',
+                'Psychoedukation und Skills-Training',
+                'Persönlichkeitsentwicklung und Coaching',
+              ]}
+            />
+          </Box>
+
+          <Cta
+            title="Lernen wir uns kennen"
+            text="Ob wir zueinander passen, merken Sie am besten im Gespräch. Schreiben Sie mir oder rufen Sie an."
+          />
         </Box>
       </PageWrapper>
     </>

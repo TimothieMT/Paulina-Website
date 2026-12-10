@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useEffect, useLayoutEffect } from 'react';
 import Impressum from './components/Content/Impressum';
@@ -19,6 +19,12 @@ import PersoenlichkeitsentwicklungPage from './components/Content/Persoenlichkei
 import FamilientherapiePage from './components/Content/Familientherapie';
 import MutterschaftPage from './components/Content/Mutterschaft';
 import ElternschaftPage from './components/Content/Elternschaft';
+import CoachingPage from './components/Content/Coaching';
+import BusinessCoachingPage from './components/Content/BusinessCoaching';
+import StressBurnoutPage from './components/Content/StressBurnout';
+import OnlineCoachingPage from './components/Content/OnlineCoaching';
+import NotFound from './components/Content/NotFound';
+import { PERSON_ID, PRACTICE, PRACTICE_ID, SITE_NAME, SITE_URL } from './site';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -46,38 +52,66 @@ const ScrollToTop = () => {
   return null;
 };
 
+// Die Praxis als ein einziger Eintrag für alle Seiten. Einzelne Seiten verweisen per @id darauf.
+// Montag und Donnerstag 11–12 Uhr ist die telefonische Sprechzeit, keine Öffnungszeit der Praxis;
+// Termine finden nach Vereinbarung statt.
+const practiceSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
+  '@id': PRACTICE_ID,
+  name: PRACTICE.name,
+  description:
+    'Privatpraxis für systemische Therapie, Paar- und Familientherapie sowie Persönlichkeitsentwicklung und Coaching in Lübeck und online.',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/titelbild.jpg`,
+  logo: `${SITE_URL}/Logo.png`,
+  telephone: PRACTICE.phoneSchema,
+  email: PRACTICE.email,
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: PRACTICE.street,
+    addressLocality: PRACTICE.city,
+    postalCode: PRACTICE.postalCode,
+    addressRegion: 'Schleswig-Holstein',
+    addressCountry: 'DE',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: PRACTICE.latitude,
+    longitude: PRACTICE.longitude,
+  },
+  hasMap: PRACTICE.mapUrl,
+  areaServed: ['Lübeck', 'Schleswig-Holstein', 'Deutschland (online)'],
+  founder: {
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: 'Paulina Tolk',
+    jobTitle: 'Systemische Therapeutin und Beraterin',
+    url: `${SITE_URL}/uebermich`,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Terminvereinbarung',
+    telephone: PRACTICE.phoneSchema,
+    email: PRACTICE.email,
+    availableLanguage: 'de',
+    hoursAvailable: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '11:00', closes: '12:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Thursday', opens: '11:00', closes: '12:00' },
+    ],
+  },
+};
+
 function App() {
   return (
     <Router>
       <ScrollToTop />
       <Helmet>
         <meta name="theme-color" content="#85ab7f" />
-        <meta property="og:site_name" content="Therapie Paulina Tolk" />
+        <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:locale" content="de_DE" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Paulina Tolk – Systemische Therapie",
-            url: "https://www.therapie-tolk.de",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Beckergrube 2",
-              addressLocality: "Lübeck",
-              postalCode: "23552",
-              addressCountry: "DE"
-            },
-            telephone: "+49 157 55504410",
-            email: "therapie.tolk@gmail.com",
-            contactPoint: {
-              "@type": "ContactPoint",
-              contactType: "customer service",
-              telephone: "+49 157 55504410",
-              areaServed: "Schleswig-Holstein"
-            }
-          })}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(practiceSchema)}</script>
       </Helmet>
       <Navbar />
       <Routes>
@@ -85,7 +119,6 @@ function App() {
         <Route path="/preise" element={<Pricing />} />
         <Route path="/uebermich" element={<Vita />} />
         <Route path="/impressum" element={<Impressum />} />
-        <Route path="/startseite" element={<Content />} />
         <Route path="/kontakt" element={<Contact />} />
         <Route path="/policy" element={<Policy />} />
         <Route path="/leistungen" element={<Service />} />
@@ -94,10 +127,18 @@ function App() {
         <Route path="/hypnose-luebeck" element={<HypnosePage />} />
         <Route path="/angst-innere-unruhe-luebeck" element={<AngstUnruhePage />} />
         <Route path="/sexualtherapie-luebeck" element={<SexualtherapiePage />} />
-        <Route path="/persoenlichkeitsentwicklung-luebeck" element={<PersoenlichkeitsentwicklungPage />} />
         <Route path="/familientherapie-luebeck" element={<FamilientherapiePage />} />
         <Route path="/mutterschaft-luebeck" element={<MutterschaftPage />} />
         <Route path="/elternschaft-luebeck" element={<ElternschaftPage />} />
+        <Route path="/coaching-luebeck" element={<CoachingPage />} />
+        <Route path="/persoenlichkeitsentwicklung-luebeck" element={<PersoenlichkeitsentwicklungPage />} />
+        <Route path="/business-coaching-luebeck" element={<BusinessCoachingPage />} />
+        <Route path="/stress-burnout-coaching-luebeck" element={<StressBurnoutPage />} />
+        <Route path="/online-coaching" element={<OnlineCoachingPage />} />
+        {/* Alte Adressen: /startseite war ein Duplikat der Startseite, /pricing ein toter Link. */}
+        <Route path="/startseite" element={<Navigate to="/" replace />} />
+        <Route path="/pricing" element={<Navigate to="/preise" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </Router>

@@ -11,12 +11,16 @@ import MenuItem from '@mui/material/MenuItem';
 import { Link } from 'react-router-dom';
 import Grid from '@mui/material/Grid2';
 
+import { COACHING_HUB } from '../../site';
+
+// Die Startseite ist auf dem Desktop über das Logo erreichbar und steht deshalb nur im mobilen Menü.
 const NAV_PAGES = [
-  { name: 'Startseite', path: '/' },
   { name: 'Über mich', path: '/uebermich' },
   { name: 'Leistungen', path: '/leistungen' },
-  { name: 'Kostenübersicht', path: '/preise' },
+  COACHING_HUB,
+  { name: 'Kosten', path: '/preise' },
 ];
+const MOBILE_PAGES = [{ name: 'Startseite', path: '/' }, ...NAV_PAGES, { name: 'Termin vereinbaren', path: '/kontakt' }];
 
 function Navbar() {
   const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
@@ -48,7 +52,7 @@ function Navbar() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          flexWrap: { xs: 'wrap', md: 'nowrap' },
+          flexWrap: { xs: 'wrap', lg: 'nowrap' },
           rowGap: 1,
           columnGap: 2,
           width: '100%',
@@ -62,10 +66,10 @@ function Navbar() {
           alignItems="center"
           width="100%"
           justifyContent="space-between"
-          sx={{ display: { xs: 'none', md: 'flex' } }}
+          sx={{ display: { xs: 'none', lg: 'flex' }, flexWrap: 'nowrap' }}
         >
           {/* Logo */}
-          <Grid size={{ md: 4 }}>
+          <Grid size="auto">
             <Link to="/" aria-label="Zur Startseite">
               <Box
                 component="img"
@@ -75,13 +79,13 @@ function Navbar() {
                 decoding="async"
                 width={3431}
                 height={1153}
-                sx={{ width: { md: 260, lg: 340 }, height: 'auto', display: 'block' }}
+                sx={{ width: { lg: 240, xl: 340 }, height: 'auto', display: 'block' }}
               />
             </Link>
           </Grid>
 
           {/* Nav items */}
-          <Grid size={{ md: 8 }}>
+          <Grid size="grow">
             <Box
               component="nav"
               aria-label="Hauptnavigation"
@@ -101,10 +105,10 @@ function Navbar() {
                     },
                     textTransform: 'none',
                     whiteSpace: 'nowrap',
-                    px: 1.5,
+                    px: { lg: 1.25, xl: 1.5 },
                     py: 1,
                     borderRadius: 2,
-                    fontSize: { md: 13, lg: 15 },
+                    fontSize: { lg: 13, xl: 15 },
                     fontFamily: 'regular, sans-serif',
                     letterSpacing: 0.3
                   }}
@@ -120,7 +124,7 @@ function Navbar() {
                 sx={{
                   ml: 1,
                   whiteSpace: 'nowrap',
-                  fontSize: { md: 13, lg: 15 },
+                  fontSize: { lg: 13, xl: 15 },
                   fontFamily: 'regular, sans-serif',
                   letterSpacing: 0.3,
                   marginRight: 2,
@@ -135,7 +139,7 @@ function Navbar() {
         {/* Mobile layout */}
         <Box
           sx={{
-            display: { xs: 'flex', md: 'none' },
+            display: { xs: 'flex', lg: 'none' },
             width: '100%',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -187,7 +191,7 @@ function Navbar() {
             transformOrigin={{ vertical: 'top', horizontal: 'center' }}
             MenuListProps={{ 'aria-label': 'Hauptnavigation' }}
           >
-            {[...NAV_PAGES, { name: 'Termin vereinbaren', path: '/kontakt' }].map((page, idx, arr) => (
+            {MOBILE_PAGES.map((page, idx, arr) => (
               <MenuItem
                 key={page.name}
                 onClick={handleCloseNavMenu}

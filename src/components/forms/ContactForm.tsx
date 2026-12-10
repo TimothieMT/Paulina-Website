@@ -1,13 +1,23 @@
 import React, { useState } from 'react';
-import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink, FormControlLabel, Radio, RadioGroup, FormControl, FormHelperText } from '@mui/material';
+import { Alert, Box, Button, Collapse, Stack, TextField, Typography, Link as MuiLink, FormControlLabel, Radio, RadioGroup, FormControl, FormHelperText, MenuItem } from '@mui/material';
 
 export interface ContactFormData {
   success: boolean;
   name: string;
   email: string;
   onlineAppointment?: boolean;
+  /** Optionales Anliegen, siehe TOPICS. Das Backend kennt dieselben Schlüssel. */
+  topic?: string;
   message: string;
 }
+
+const TOPICS = [
+  { value: 'therapie', label: 'Therapie oder Beratung (Einzeltermin)' },
+  { value: 'paar-familie', label: 'Paar- oder Familientermin' },
+  { value: 'coaching', label: 'Persönlichkeitsentwicklung & Coaching' },
+  { value: 'unternehmen', label: 'Anfrage für ein Unternehmen' },
+  { value: 'unsicher', label: 'Ich bin noch unsicher' },
+];
 
 interface Props {
   action?: string;
@@ -27,6 +37,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [appointmentType, setAppointmentType] = useState<string | null>(null);
+  const [topic, setTopic] = useState('');
   const [nameError, setNameError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
   const [messageError, setMessageError] = useState<string | null>(null);
@@ -74,6 +85,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     }
 
     const data: ContactFormData = { name, email, message, onlineAppointment: appointmentType === 'online', success: false };
+    if (topic) data.topic = topic;
 
     try {
       const response = await fetch(action, {
@@ -98,6 +110,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
 
       form.reset();
       setAppointmentType(null);
+      setTopic('');
       setNameError(null);
       setEmailError(null);
       setMessageError(null);
@@ -130,7 +143,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           {error}
         </Alert>
       </Collapse>
-      <Typography id="contact-form-heading" variant="h6" component="h3" sx={{ mb: 1 }}>
+      <Typography id="contact-form-heading" variant="h6" component="h2" sx={{ mb: 1 }}>
         Kontaktformular
       </Typography>
       <Box component="form" onSubmit={handleSubmit} noValidate>
@@ -157,6 +170,25 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           sx={{ ...textFieldSx, mt: 2 }}
           disabled={loading}
         />
+        <TextField
+          select
+          label="Worum geht es? (optional)"
+          name="topic"
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          fullWidth
+          sx={{ ...textFieldSx, mt: 2 }}
+          disabled={loading}
+        >
+          <MenuItem value="">
+            <em>Keine Angabe</em>
+          </MenuItem>
+          {TOPICS.map((t) => (
+            <MenuItem key={t.value} value={t.value}>
+              {t.label}
+            </MenuItem>
+          ))}
+        </TextField>
         <TextField
           label="Ihre Nachricht"
           name="message"

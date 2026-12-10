@@ -8,6 +8,8 @@ import PageWrapper from '../layout/PageWrapper';
 import ResponsiveImage from '../common/ResponsiveImage';
 import AddressBlock from '../common/AddressBlock';
 import ContactForm from '../forms/ContactForm';
+import Seo from '../seo/Seo';
+import { PRACTICE_ID, absoluteUrl } from '../../site';
 
 const CleanGrid = styled(Grid2)({
   width: '100%',
@@ -26,28 +28,23 @@ const Item = styled(Paper)(({ theme }) => ({
 function MainContactFullWidth() {
   return (
     <>
+      <Seo
+        title="Kontakt & Termin | Therapie & Coaching Lübeck | Paulina Tolk"
+        description="Termin für Therapie oder Coaching in Lübeck vereinbaren: per Formular, E-Mail oder Telefon. Praxis in der Beckergrube 2, Altstadt. Auch Online-Termine."
+        path="/kontakt"
+        image="/titelzwei.jpg"
+        crumbs={[{ name: 'Kontakt', path: '/kontakt' }]}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Kontakt und Terminvereinbarung',
+            url: absoluteUrl('/kontakt'),
+            mainEntity: { '@id': PRACTICE_ID },
+          },
+        ]}
+      />
       <Helmet>
-        <title>Kontakt – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk | Systemische
-          Therapeutin in Schleswig-Holstein</title>
-        <meta
-          name="description"
-          content="Kontakt zur Psychotherapie in Lübeck: Systemische Therapie und Beratung für Einzelpersonen, Paare und Familien. Termine kurzfristig verfügbar. Region: Lübeck und Schleswig-Holstein."
-        />
-        <meta
-          name="keywords"
-          content="Psychotherapie Lübeck, Psychotherapie Schleswig-Holstein, Systemische Therapie Lübeck, Therapie Lübeck, Psychotherapeutin Lübeck, Paartherapie Lübeck, Beratung Lübeck, Paulina Tolk"
-        />
-        <meta name="robots" content="index,follow" />
-        <meta property="og:title" content="Kontakt – Psychotherapie in Lübeck | Systemische Therapie Schleswig-Holstein" />
-        <meta property="og:description" content="Systemische Therapie und Beratung in Lübeck. Kontakt für Termine und Fragen – auch kurzfristig. Region: Lübeck & Schleswig-Holstein." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.therapie-tolk.de/kontakt" />
-        <meta property="og:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Kontakt – Psychotherapie in Lübeck" />
-        <meta name="twitter:description" content="Systemische Therapie & Beratung in Lübeck und Schleswig-Holstein. Vereinbaren Sie unkompliziert einen Termin." />
-        <meta name="twitter:image" content="https://www.therapie-tolk.de/titelzwei.jpg" />
-        <link rel="canonical" href="https://www.therapie-tolk.de/kontakt" />
         <link
           rel="preload"
           as="image"
@@ -56,51 +53,6 @@ function MainContactFullWidth() {
           imageSizes="(max-width: 600px) 46vw, (max-width: 1100px) 52vw, 38vw"
           fetchPriority="high"
         />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": ["LocalBusiness", "ProfessionalService"],
-            name: "Psychotherapie & Systemische Therapie – Paulina Tolk",
-            url: "https://www.therapie-tolk.de/kontakt",
-            image: "https://www.therapie-tolk.de/titelzwei.jpg",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Beckergrube 2",
-              addressLocality: "Lübeck",
-              postalCode: "23552",
-              addressCountry: "DE"
-            },
-            telephone: "+49 157 55504410",
-            email: "therapie.tolk@gmail.com",
-            areaServed: ["Lübeck", "Schleswig-Holstein"],
-            openingHoursSpecification: [
-              { "@type": "OpeningHoursSpecification", dayOfWeek: "Monday", opens: "11:00", closes: "12:00" },
-              { "@type": "OpeningHoursSpecification", dayOfWeek: "Thursday", opens: "11:00", closes: "12:00" }
-            ],
-            hasMap: "https://www.google.de/maps/place/Beckergrube+2,+23552+L%C3%BCbeck/",
-            makesOffer: [
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Psychotherapie Lübeck", areaServed: "Lübeck" } },
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Systemische Therapie Lübeck", areaServed: "Lübeck" } },
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Paartherapie Lübeck", areaServed: "Lübeck" } }
-            ],
-            contactPoint: {
-              "@type": "ContactPoint",
-              contactType: "customer service",
-              telephone: "+49 157 55504410",
-              areaServed: "Schleswig-Holstein"
-            }
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Startseite", item: "https://www.therapie-tolk.de/" },
-              { "@type": "ListItem", position: 2, name: "Kontakt", item: "https://www.therapie-tolk.de/kontakt" }
-            ]
-          })}
-        </script>
       </Helmet>
       <PageWrapper maxWidth="xl">
         <Box component="article" sx={{
@@ -127,14 +79,14 @@ function MainContactFullWidth() {
             <CleanGrid >
               <Box sx={{ mb: 4 }}>
                 <Typography variant="h5" component="h1" gutterBottom>
-                  Kontakt
+                  Kontakt und Terminvereinbarung
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
                   <Item sx={{ backgroundColor: (t) => t.palette.background.default, boxShadow: 'none', p: 0, mb: 2 }}>
                     <ResponsiveImage
                       name="titelzwei"
                       dir="/optimized"
-                      alt="Eine Frau mit langen blonden Haaren und Brille sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
+                      alt="Paulina Tolk sitzt in einem Sessel, schreibt in ein Notizbuch und wirkt aufmerksam und freundlich. Im Hintergrund ist eine beige Wand mit einer grünen Pflanze zu sehen."
                       sizes="(max-width: 600px) 100vw, (max-width: 1100px) 80vw, 60vw"
                       aspectRatio="14/10"
                       intrinsicWidth={1600}
@@ -147,10 +99,10 @@ function MainContactFullWidth() {
                   </Item>
                 </Box>
                 <Typography component="p">
-                  Jetzt ist der richtige Moment für positive Veränderungen! Nehmen Sie unverbindlich Kontakt mit mir auf ich freue mich, von Ihnen zu hören.
+                  Schreiben Sie mir oder rufen Sie an, ob es um Therapie, Beratung oder Coaching geht. Der erste Kontakt ist unverbindlich, und Sie müssen Ihr Anliegen nicht ausformulieren. Ein paar Stichworte reichen für den Anfang.
                 </Typography>
                 <Typography component="p">
-                  Für dringende Anliegen halte ich kurzfristige Termine bereit, da mir schnelle Unterstützung besonders wichtig ist. Bitte weisen Sie bei Ihrer Anfrage auf die Dringlichkeit hin, damit ich entsprechend reagieren kann.
+                  Für dringende Anliegen halte ich kurzfristige Termine frei. Schreiben Sie in Ihrer Anfrage bitte dazu, dass es eilt, dann melde ich mich so schnell wie möglich.
                 </Typography>
                 <Box component="div" sx={{ my: 2 }}>
                   <Typography component="p">
@@ -169,7 +121,7 @@ function MainContactFullWidth() {
                     </Box>
                   </Box>
                   <Typography component="p">
-                    Außerhalb dieser Zeiten können Sie mir jederzeit eine Nachricht auf der Mailbox oder per E-Mail zukommen lassen.
+                    Außerhalb dieser Zeiten sprechen Sie mir gern auf die Mailbox oder schreiben Sie mir eine E-Mail. Ich melde mich zurück.
                   </Typography>
                 </Box>
                 <Typography component="p">
@@ -183,8 +135,8 @@ function MainContactFullWidth() {
 
               <Box>
                 <Box component="section" aria-labelledby="standort-heading">
-                  <Typography variant="h6" component="h3" gutterBottom id="standort-heading">
-                    Standort
+                  <Typography variant="h6" component="h2" gutterBottom id="standort-heading">
+                    So finden Sie die Praxis
                   </Typography>
                   <Typography component="p">
                     Meine Praxis finden Sie an der Ecke Beckergrube / Breite Straße – direkt in der Nähe der Lübecker Fußgängerzone und des Stadttheaters. Sie erreichen mich im dritten Stock mit Ausblick auf die Marienkirche. Die Räumlichkeiten sind barrierearm: Sie überwinden lediglich fünf Stufen im Eingangsbereich, dann steht Ihnen ein Aufzug (rechts hinter der Glastür) zur Verfügung.
@@ -204,7 +156,7 @@ function MainContactFullWidth() {
               aria-labelledby="notfall-heading"
               sx={{ mb: 4, mt: 6, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', flexWrap: 'wrap', width: '100%' }}
             >
-              <Typography variant="h6" component="h3" gutterBottom id="notfall-heading">
+              <Typography variant="h6" component="h2" gutterBottom id="notfall-heading">
                 Wichtiger Hinweis bei akuten Krisen
               </Typography>
               <Typography component="p" sx={{ mb: 2 }}>

@@ -23,9 +23,11 @@ const IMAGES = [
   { name: 'place', exts: ['png', 'jpg', 'jpeg'] },
   { name: 'Logo', exts: ['png', 'jpg', 'jpeg'] },
   { name: 'sexuality', exts: ['jpg', 'jpeg', 'png'] },
+  { name: 'forest', exts: ['jpg', 'jpeg', 'png'] },
+  { name: 'entspannt', exts: ['jpg', 'jpeg', 'png'] },
 ];
 
-const SIZES = [320, 600, 800, 1200, 1600];
+const SIZES = [320, 400, 600, 800, 1200, 1600];
 
 async function ensureDir(dir) {
   await fs.promises.mkdir(dir, { recursive: true });

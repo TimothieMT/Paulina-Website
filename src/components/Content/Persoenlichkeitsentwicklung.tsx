@@ -1,172 +1,124 @@
-import { Helmet } from 'react-helmet-async';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
-import PageWrapper from '../layout/PageWrapper';
-import { Link as RouterLink } from 'react-router-dom';
+import Seo, { FaqItem } from '../seo/Seo';
+import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
+import { COACHING_HUB, PRICES } from '../../site';
 
-const PersoenlichkeitsentwicklungPage = () => {
-    return (
-        <>
-            <Helmet>
-                <title>Persönlichkeitsentwicklung in Lübeck | Klarheit & Selbstvertrauen | Therapie Tolk</title>
-                <meta
-                    name="description"
-                    content="Persönlichkeitsentwicklung in Lübeck: Klarheit über Werte, Grenzen und Ziele gewinnen. Selbstvertrauen stärken und Gewohnheiten aufbauen. Erstgespräch anfragen."
-                />
-                <meta name="robots" content="index,follow" />
-                <meta name="keywords" content="Persönlichkeitsentwicklung Lübeck, Selbstbewusstsein stärken Lübeck, Coaching Lübeck" />
-                <meta property="og:title" content="Persönlichkeitsentwicklung in Lübeck | Therapie Tolk" />
-                <meta property="og:description" content="Ressourcenorientierte Begleitung für mehr Klarheit, Selbstvertrauen und fokussierte Ziele." />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.therapie-tolk.de/persoenlichkeitsentwicklung-luebeck" />
-                <meta property="og:image" content="https://www.therapie-tolk.de/persoenlichkeitsentwicklung.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Persönlichkeitsentwicklung in Lübeck" />
-                <meta name="twitter:description" content="Mehr Selbstvertrauen, klare Grenzen, stimmige Ziele. Ressourcenorientierte Begleitung in Lübeck." />
-                <meta name="twitter:image" content="https://www.therapie-tolk.de/persoenlichkeitsentwicklung.jpg" />
-                <link rel="canonical" href="https://www.therapie-tolk.de/persoenlichkeitsentwicklung-luebeck" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-                            { '@type': 'ListItem', position: 2, name: 'Persönlichkeitsentwicklung', item: 'https://www.therapie-tolk.de/persoenlichkeitsentwicklung-luebeck' }
-                        ]
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: 'Persönlichkeitsentwicklung Lübeck',
-                        description: 'Persönlichkeitsentwicklung in Lübeck: Klarheit über Werte, Grenzen und Ziele gewinnen. Selbstvertrauen stärken und Gewohnheiten aufbauen.',
-                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
-                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
-                        url: 'https://www.therapie-tolk.de/persoenlichkeitsentwicklung-luebeck'
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'FAQPage',
-                        mainEntity: [
-                            { '@type': 'Question', name: 'Ist das Coaching oder Therapie?', acceptedAnswer: { '@type': 'Answer', text: 'Wir arbeiten therapeutisch-systemisch mit Fokus auf Entwicklung, wir klären im Erstgespräch, was passt.' } },
-                            { '@type': 'Question', name: 'Brauche ich ein klares Ziel?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Wir entwickeln Ziele gemeinsam, wenn sie noch unscharf sind.' } },
-                            { '@type': 'Question', name: 'Wie viel Zeit muss ich einplanen?', acceptedAnswer: { '@type': 'Answer', text: 'Das hängt von Ihrem Tempo ab. Zwischen den Terminen erhalten Sie kleine, machbare Schritte.' } },
-                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Sitzungen sind nach Absprache möglich.' } }
-                        ]
-                    })}
-                </script>
-            </Helmet>
-            <PageWrapper maxWidth="lg">
-                <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>
-                    <Typography variant="h4" component="h1">
-                        Persönlichkeitsentwicklung in Lübeck – Klarheit, Selbstvertrauen, Fokus
-                    </Typography>
-                    <Typography variant="subtitle1" component="p" color="text.secondary">
-                        Werte klären, Stärken nutzen, Grenzen setzen und Gewohnheiten etablieren, die zu Ihnen passen.
-                    </Typography>
+const PATH = '/persoenlichkeitsentwicklung-luebeck';
+const CRUMBS = [COACHING_HUB, { name: 'Persönlichkeitsentwicklung', path: PATH }];
 
-                    <Divider />
+const FAQ: FaqItem[] = [
+  {
+    q: 'Ist das Coaching oder Therapie?',
+    a: 'Persönlichkeitsentwicklung ist Coaching: Es geht um Ihre Entwicklung und nicht um die Behandlung einer Erkrankung. Ich arbeite dabei mit systemischen Methoden. Im Erstgespräch klären wir, was für Sie passt.',
+  },
+  {
+    q: 'Brauche ich ein klares Ziel?',
+    a: 'Nein. Ein Gefühl wie „So soll es nicht bleiben“ genügt für den Anfang. Das Ziel schärfen wir gemeinsam.',
+  },
+  {
+    q: 'Wie viel Zeit muss ich einplanen?',
+    a: 'Das bestimmen Sie mit Ihrem Tempo. Zwischen den Terminen nehmen Sie kleine Aufgaben mit, die sich im Alltag erledigen lassen.',
+  },
+  {
+    q: 'Geht das auch online?',
+    a: 'Ja, per Video. Mehr dazu steht auf der Seite zum Online-Coaching.',
+  },
+];
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Wann Persönlichkeitsentwicklung hilft
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie möchten selbstbewusster auftreten und klarer kommunizieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie wünschen sich Orientierung bei Entscheidungen und Prioritäten.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie wollen Grenzen setzen, ohne sich schuldig zu fühlen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie möchten Routinen etablieren, die zu Ihren Zielen passen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie suchen mehr innere Ruhe und einen freundlicheren Umgang mit sich selbst.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ansatz
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Ressourcenorientiert und pragmatisch: Wir schauen auf Werte, Stärken, Muster und Grenzen und übersetzen Erkenntnisse in konkrete Schritte.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Ziel ist nicht Perfektion, sondern stimmige Entscheidungen und ein belastbares Selbstvertrauen.
-                        </Typography>
-                    </Box>
+const PersoenlichkeitsentwicklungPage = () => (
+  <>
+    <Seo
+      title="Persönlichkeitsentwicklung in Lübeck | Coaching | Paulina Tolk"
+      description="Persönlichkeitsentwicklung in Lübeck: selbstbewusster auftreten, Grenzen setzen, klarer entscheiden. Coaching mit psychologischem Hintergrund, auch online."
+      path={PATH}
+      image="/persoenlichkeitsentwicklung.jpg"
+      crumbs={CRUMBS}
+      service={{
+        name: 'Persönlichkeitsentwicklung in Lübeck',
+        description:
+          'Coaching zur Persönlichkeitsentwicklung in Lübeck und online: Selbstvertrauen, Grenzen, Entscheidungen und ein freundlicherer Umgang mit sich selbst.',
+        areaServed: ['Lübeck', 'Schleswig-Holstein', 'Deutschland'],
+      }}
+      faq={FAQ}
+    />
+    <LandingPage
+      title="Persönlichkeitsentwicklung in Lübeck"
+      lead="Für Menschen, denen eigentlich nichts fehlt und die trotzdem merken: Da geht noch etwas. Mehr Selbstvertrauen zum Beispiel, klarere Entscheidungen oder ein freundlicherer Umgang mit sich selbst."
+      crumbs={CRUMBS}
+    >
+      <Section title="Wann Persönlichkeitsentwicklung passt">
+        <Bullets
+          items={[
+            'Sie möchten selbstbewusster auftreten und deutlicher sagen, was Sie meinen.',
+            'Sie stehen vor einer Entscheidung und drehen sich im Kreis.',
+            'Sie sagen zu oft Ja und ärgern sich hinterher darüber.',
+            'Sie nehmen sich immer wieder dasselbe vor, und nach zwei Wochen ist alles beim Alten.',
+            'Sie sind sehr streng mit sich und würden gern nachsichtiger werden.',
+          ]}
+        />
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ablauf
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 1.5 }}>Erstgespräch: Anliegen, Zielrichtung und Rahmen klären.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Standortbestimmung: Werte, Stärken, aktuelle Muster sichtbar machen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Ziele und Gewohnheiten ableiten: was konkret verändert werden soll.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Umsetzung: kleine Schritte testen, Feedback einholen, anpassen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Festigen: funktionierende Routinen verstärken, Rückfälle abfedern.</Typography>
-                    </Box>
+      <Section title="Wie ich arbeite">
+        <P>
+          Wir fangen bei dem an, was da ist. Was ist Ihnen wichtig? Was können Sie gut, auch wenn Sie es selbst kaum
+          noch bemerken? Und in welchen Situationen handeln Sie gegen das, was Sie eigentlich wollen?
+        </P>
+        <P>
+          Aus den Antworten machen wir kleine Vorhaben für Ihren Alltag. Kein Fünfjahresplan, eher ein Versuch für die
+          kommende Woche: im Meeting einmal widersprechen, eine Bitte ablehnen, einen Abend freihalten. Danach schauen
+          wir, wie es war.
+        </P>
+        <P>
+          Perfekt werden müssen Sie dabei nicht. Es geht darum, dass Ihre Entscheidungen zu Ihnen passen und Ihr
+          Selbstvertrauen auch dann hält, wenn etwas schiefgeht.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Typische Ziele
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sicherer auftreten und klarer kommunizieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Grenzen setzen und Nein sagen können.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Selbstmitgefühl und Selbstfürsorge stärken.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Prioritäten und Entscheidungen fokussieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Gewohnheiten etablieren, die Energie geben statt nehmen.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Kosten & Rahmen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Die Begleitung erfolgt auf Privat-/Selbstzahlerbasis. Häufig starten wir alle ein bis zwei Wochen und passen die Frequenz an Ihre Ziele an.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Preise finden Sie in der <Button component={RouterLink} to="/pricing" size="small">Kostenübersicht</Button>.
-                        </Typography>
-                    </Box>
+      <Section title="Ablauf">
+        <P>
+          Im Erstgespräch klären wir, worum es Ihnen geht und in welche Richtung Sie wollen. In den folgenden
+          Sitzungen machen wir eine Bestandsaufnahme Ihrer Werte, Stärken und Gewohnheiten und leiten daraus ab, was
+          sich konkret ändern soll. Sie probieren es aus, wir werten aus und passen an. Rückschläge gehören dazu, wir
+          planen sie gleich mit ein.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            FAQ
-                        </Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Ist das Coaching oder Therapie?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Wir arbeiten therapeutisch-systemisch mit Fokus auf Entwicklung, wir klären im Erstgespräch, was passt.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Brauche ich ein klares Ziel?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Nein. Wir entwickeln Ziele gemeinsam, wenn sie noch unscharf sind.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Wie viel Zeit muss ich einplanen?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Das hängt von Ihrem Tempo ab. Zwischen den Terminen erhalten Sie kleine, machbare Schritte.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Geht das auch online?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Online-Sitzungen sind nach Absprache möglich.</Typography>
-                    </Box>
+      <Section title="Woran wir häufig arbeiten">
+        <Bullets
+          items={[
+            'Sicherer auftreten und klarer kommunizieren',
+            'Grenzen setzen und Nein sagen',
+            'Selbstmitgefühl und Selbstfürsorge',
+            'Prioritäten setzen und Entscheidungen treffen',
+            'Gewohnheiten aufbauen, die Kraft geben und keine kosten',
+          ]}
+        />
+        <P>
+          Wenn es vor allem um Ihren Beruf geht, lesen Sie bei{' '}
+          <TextLink to="/business-coaching-luebeck">Coaching für Beruf und Führung</TextLink> weiter. Steht der Stress
+          im Vordergrund, passt <TextLink to="/stress-burnout-coaching-luebeck">Stress und Burnout-Prävention</TextLink>{' '}
+          besser. Einen Überblick über alle Angebote finden Sie unter{' '}
+          <TextLink to={COACHING_HUB.path}>{COACHING_HUB.name}</TextLink>.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Standort Lübeck
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Termine finden in Lübeck statt; Informationen zu Anfahrt und Parken erhalten Sie mit der Bestätigung. Online-Termine sind je nach Anliegen möglich.
-                        </Typography>
-                    </Box>
+      <Section title="Kosten und Rahmen">
+        <P>
+          Häufig starten wir mit einem Termin alle ein bis zwei Wochen und passen den Abstand an Ihre Ziele an. Eine
+          Sitzung dauert {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Sie zahlen selbst, Einzelheiten
+          stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+        </P>
+      </Section>
 
-                    <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 1.5, mt: 4 }}>
-                        <Typography variant="h6" component="h2">Erstgespräch anfragen</Typography>
-                        <Typography component="p" color="text.secondary">Schreiben Sie kurz, was Sie verändern oder klären möchten. Ein paar Stichworte genügen.</Typography>
-                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center" mt={6}>
-                            <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-                                    <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
-                                        Erstgespräch anfragen
-                                    </Button>
-                                    <Button component={RouterLink} to="/preise" variant="outlined" color="primary">
-                                        Kostenübersicht ansehen
-                                    </Button>
-                                </Stack>
-                            </Box>
-                        </Stack>
-                    </Box>
-                </Box>
-            </PageWrapper>
-        </>
-    );
-};
+      <Faq items={FAQ} />
+
+      <PracticeNote />
+
+      <Cta
+        title="Erstgespräch anfragen"
+        text="Schreiben Sie mir kurz, was Sie verändern oder klären möchten. Ein paar Stichworte genügen."
+      />
+    </LandingPage>
+  </>
+);
 
 export default PersoenlichkeitsentwicklungPage;

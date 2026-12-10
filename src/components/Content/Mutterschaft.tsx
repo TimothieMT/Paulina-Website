@@ -1,173 +1,120 @@
-import { Helmet } from 'react-helmet-async';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
-import PageWrapper from '../layout/PageWrapper';
-import { Link as RouterLink } from 'react-router-dom';
+import Seo, { FaqItem } from '../seo/Seo';
+import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
+import { PRICES } from '../../site';
 
-const MutterschaftPage = () => {
-    return (
-        <>
-            <Helmet>
-                <title>Begleitung in der Mutterschaft in Lübeck | Stabil & selbstfürsorglich | Therapie Tolk</title>
-                <meta
-                    name="description"
-                    content="Begleitung in der Mutterschaft in Lübeck: Identität klären, Erwartungen sortieren, Selbstfürsorge stärken. Realistische Schritte für einen entlasteten Alltag."
-                />
-                <meta name="robots" content="index,follow" />
-                <meta name="keywords" content="Mutterschaft Unterstützung Lübeck, mentale Belastung Mutter Lübeck, Selbstfürsorge Mutter" />
-                <meta property="og:title" content="Begleitung in der Mutterschaft in Lübeck" />
-                <meta property="og:description" content="Ressourcenorientierte Begleitung für Mütter: Erwartungen sortieren, Erschöpfung entlasten, Selbstfürsorge stärken." />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.therapie-tolk.de/mutterschaft-luebeck" />
-                <meta property="og:image" content="https://www.therapie-tolk.de/park.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Begleitung in der Mutterschaft" />
-                <meta name="twitter:description" content="Mutterschaft mit mehr Selbstfürsorge und Klarheit gestalten. Termine in Lübeck." />
-                <meta name="twitter:image" content="https://www.therapie-tolk.de/park.jpg" />
-                <link rel="canonical" href="https://www.therapie-tolk.de/mutterschaft-luebeck" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-                            { '@type': 'ListItem', position: 2, name: 'Mutterschaft', item: 'https://www.therapie-tolk.de/mutterschaft-luebeck' }
-                        ]
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: 'Begleitung in der Mutterschaft Lübeck',
-                        description: 'Begleitung in der Mutterschaft in Lübeck: Identität klären, Erwartungen sortieren, Selbstfürsorge stärken.',
-                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
-                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
-                        url: 'https://www.therapie-tolk.de/mutterschaft-luebeck'
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'FAQPage',
-                        mainEntity: [
-                            { '@type': 'Question', name: 'Kann ich mein Baby mitbringen?', acceptedAnswer: { '@type': 'Answer', text: 'Wenn es für Sie hilfreich ist, ja. Wir besprechen, wie Termine für Sie am besten machbar sind.' } },
-                            { '@type': 'Question', name: 'Was, wenn ich mich erschöpft fühle?', acceptedAnswer: { '@type': 'Answer', text: 'Dann priorisieren wir Entlastung und Selbstfürsorge. Kleine Schritte sind völlig ausreichend.' } },
-                            { '@type': 'Question', name: 'Geht das auch online?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Termine sind nach Absprache möglich, wenn es für Sie praktischer ist.' } },
-                            { '@type': 'Question', name: 'Brauche ich ein konkretes Ziel?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Wir starten mit dem, was gerade drückt, und entwickeln Ziele Schritt für Schritt.' } }
-                        ]
-                    })}
-                </script>
-            </Helmet>
-            <PageWrapper maxWidth="lg">
-                <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>
-                    <Typography variant="h4" component="h1">
-                        Mutterschaft in Lübeck – sicher, selbstfürsorglich, realistisch
-                    </Typography>
-                    <Typography variant="subtitle1" component="p" color="text.secondary">
-                        Erwartungen sortieren, Erschöpfung entlasten, Selbstvertrauen in der neuen Rolle stärken, ohne Perfektionsdruck.
-                    </Typography>
+const PATH = '/mutterschaft-luebeck';
+const CRUMBS = [
+  { name: 'Leistungen', path: '/leistungen' },
+  { name: 'Mutterschaft', path: PATH },
+];
 
+const FAQ: FaqItem[] = [
+  {
+    q: 'Kann ich mein Baby mitbringen?',
+    a: 'Ja, wenn Ihnen das hilft. Wir besprechen vorher, wie die Termine für Sie am besten machbar sind.',
+  },
+  {
+    q: 'Was, wenn ich einfach nur erschöpft bin?',
+    a: 'Dann geht es zuerst um Entlastung und darum, wie Sie wieder zu Kräften kommen. Kleine Schritte reichen völlig aus.',
+  },
+  {
+    q: 'Geht das auch online?',
+    a: 'Ja, nach Absprache. Für viele Mütter ist ein Videotermin leichter einzurichten als der Weg in die Praxis.',
+  },
+  {
+    q: 'Brauche ich ein konkretes Ziel?',
+    a: 'Nein. Wir beginnen mit dem, was gerade am meisten drückt. Ziele ergeben sich unterwegs.',
+  },
+];
 
-                    <Divider />
+const MutterschaftPage = () => (
+  <>
+    <Seo
+      title="Begleitung für Mütter in Lübeck | Mutterschaft | Paulina Tolk"
+      description="Erschöpft, zerrissen, voller Schuldgefühle? Psychologische Begleitung für Mütter in Lübeck und online. Ihr Baby dürfen Sie gern mitbringen."
+      path={PATH}
+      image="/park.jpg"
+      crumbs={CRUMBS}
+      service={{
+        name: 'Begleitung in der Mutterschaft in Lübeck',
+        description:
+          'Psychologische Begleitung für Mütter in Lübeck und online: bei Erschöpfung, Schuldgefühlen, Perfektionsdruck und Fragen zur neuen Rolle.',
+      }}
+      faq={FAQ}
+    />
+    <LandingPage
+      title="Mutterschaft: Begleitung für Mütter in Lübeck"
+      lead="Mutter zu werden verändert vieles, auch das, was Sie über sich selbst zu wissen glaubten. Hier dürfen Sie sagen, wie es Ihnen wirklich geht."
+      crumbs={CRUMBS}
+    >
+      <Section title="Was Mütter beschäftigt">
+        <P>
+          Von außen heißt es oft, das sei die schönste Zeit des Lebens. Von innen fühlt es sich nicht immer so an.
+          Beides darf wahr sein. Themen, mit denen Sie hier richtig sind:
+        </P>
+        <Bullets
+          items={[
+            'Sie suchen Ihren Platz zwischen den eigenen Bedürfnissen und dem, was alle von Ihnen erwarten.',
+            'Erschöpfung, Schlafmangel und Gereiztheit bestimmen Ihre Tage.',
+            'Schuldgefühle und der Anspruch, alles richtig zu machen, lassen Sie nicht los.',
+            'Partnerschaft und Elternrolle sind aus dem Gleichgewicht geraten.',
+            'Sie bräuchten Unterstützung, und es fällt Ihnen schwer, darum zu bitten.',
+          ]}
+        />
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Wobei Begleitung helfen kann
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Identität zwischen eigenen Bedürfnissen und Erwartungen finden.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Umgang mit Erschöpfung, Schlafmangel oder Reizbarkeit.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Schuldgefühle oder Perfektionsdruck reduzieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Partnerschaft und Elternrolle in Balance bringen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Unterstützungsnetz aufbauen und um Hilfe bitten.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Wie ich arbeite
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Entlastend, wertschätzend und realistisch. Wir priorisieren Stabilisierung, Selbstfürsorge und klare Absprachen im Alltag.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Sie erhalten kleine, machbare Schritte, die wirklich umsetzbar sind – passend zu Ihrer Lebenssituation.
-                        </Typography>
-                    </Box>
+      <Section title="Wie ich Sie begleite">
+        <P>
+          Zuerst geht es um Entlastung. Bevor wir über Rollen und Erwartungen sprechen, schauen wir, wo Sie Schlaf,
+          Pausen und Hilfe herbekommen. Erst wenn etwas Luft da ist, lohnt sich der Blick auf die größeren Fragen.
+        </P>
+        <P>
+          Dann sortieren wir: Welche Erwartungen sind wirklich Ihre eigenen? Welche Aufgaben lassen sich anders
+          verteilen? Was brauchen Sie, um sich selbst nicht ganz aus dem Blick zu verlieren?
+        </P>
+        <P>
+          Sie gehen mit kleinen Schritten nach Hause, die in einen Alltag mit Kind passen. Perfekt muss dabei nichts
+          werden.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ablauf
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 1.5 }}>Erstgespräch: Anliegen und Belastungen sortieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Stabilisierung: Schlaf, Entlastung, Unterstützung priorisieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Rollen klären: Erwartungen, Grenzen, Aufgaben verteilen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Selbstfürsorge & Kommunikation: alltagstaugliche Routinen etablieren.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Festigen: funktionierende Schritte beibehalten, Überlastung vorbeugen.</Typography>
-                    </Box>
+      <Section title="Häufige Themen">
+        <Bullets
+          items={[
+            'Mentale Belastung und Müdigkeit',
+            'Selbstzweifel und ein hoher Anspruch an sich selbst',
+            <>
+              Partnerschaft und Intimität nach der Geburt (siehe auch{' '}
+              <TextLink to="/paartherapie-luebeck">Paartherapie</TextLink>)
+            </>,
+            'Die Balance zwischen Beruf, Familie und Zeit für sich',
+            'Gespräche mit Partner, Familie und Umfeld',
+          ]}
+        />
+        <P>
+          Wenn die Niedergeschlagenheit über Wochen anhält oder Sie kaum noch Freude empfinden, sprechen Sie bitte
+          zusätzlich mit Ihrer Hebamme, Ihrer Frauenärztin oder Ihrem Hausarzt. Je früher, desto besser.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Typische Themen
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Mentale Belastung und Müdigkeit.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Selbstzweifel und hoher Anspruch an sich.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Partnerschaft und Intimität nach der Geburt.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Balance zwischen Job, Familie und Zeit für sich.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Kommunikation mit Umfeld und Familie.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Kosten & Rahmen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Die Begleitung ist Privat-/Selbstzahlerleistung. Wir stimmen Frequenz und Terminlängen auf Ihren Alltag ab.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Preise finden Sie in der <Button component={RouterLink} to="/pricing" size="small">Kostenübersicht</Button>.
-                        </Typography>
-                    </Box>
+      <Section title="Kosten und Rahmen">
+        <P>
+          Wie oft und wie lange wir uns sehen, richten wir nach Ihrem Alltag. Eine Einzelsitzung dauert{' '}
+          {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Die Begleitung ist eine Selbstzahlerleistung,
+          Einzelheiten stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            FAQ
-                        </Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Kann ich mein Baby mitbringen?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Wenn es für Sie hilfreich ist, ja. Wir besprechen, wie Termine für Sie am besten machbar sind.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Was, wenn ich mich erschöpft fühle?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Dann priorisieren wir Entlastung und Selbstfürsorge. Kleine Schritte sind völlig ausreichend.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Geht das auch online?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Online-Termine sind nach Absprache möglich, wenn es für Sie praktischer ist.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Brauche ich ein konkretes Ziel?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Nein. Wir starten mit dem, was gerade drückt, und entwickeln Ziele Schritt für Schritt.</Typography>
-                    </Box>
+      <Faq items={FAQ} />
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Standort Lübeck
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Termine finden in Lübeck statt. Hinweise zu Anfahrt und Parken erhalten Sie mit der Bestätigung. Online ist nach Absprache möglich.
-                        </Typography>
-                    </Box>
+      <PracticeNote />
 
-                    <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 1.5, mt: 4 }}>
-                        <Typography variant="h6" component="h2">Erstgespräch anfragen</Typography>
-                        <Typography component="p" color="text.secondary">Ein kurzer Hinweis zu Ihrer Situation reicht. Wir gestalten die nächsten Schritte gemeinsam.</Typography>
-                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center" mt={6}>
-                            <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-                                    <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
-                                        Erstgespräch anfragen
-                                    </Button>
-                                    <Button component={RouterLink} to="/preise" variant="outlined" color="primary">
-                                        Kostenübersicht ansehen
-                                    </Button>
-                                </Stack>
-                            </Box>
-                        </Stack>
-                    </Box>
-                </Box>
-            </PageWrapper>
-        </>
-    );
-};
+      <Cta
+        title="Erstgespräch anfragen"
+        text="Ein kurzer Hinweis zu Ihrer Situation reicht. Alles Weitere besprechen wir gemeinsam."
+      />
+    </LandingPage>
+  </>
+);
 
 export default MutterschaftPage;

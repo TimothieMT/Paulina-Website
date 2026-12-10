@@ -184,3 +184,16 @@ sudo journalctl -u paulina-backend -n 200 --no-pager
 sudo bash /opt/paulina-website/scripts/deploy.sh
 ```
 3) Health prüfen und optional Test-Mail senden.
+
+## Weiterleitungen alter Adressen
+Die App leitet `/startseite` und `/pricing` im Browser um. Zusätzlich gibt es seit dem 10.12.2026 echte 301-Weiterleitungen im Nginx, im `server`-Block für `www.therapie-tolk.de` in `/etc/nginx/sites-available/therapie-tolk`:
+```
+location = /startseite { return 301 https://www.therapie-tolk.de/; }
+location = /pricing    { return 301 https://www.therapie-tolk.de/preise; }
+```
+Die Fassung davor liegt als `/etc/nginx/sites-available/therapie-tolk.bak-2026-12-10` auf dem Server. Nach Änderungen immer `sudo nginx -t && sudo systemctl reload nginx`.
+
+Hinweis: Die Konfiguration auf dem Server weicht von der Beispielkonfiguration oben ab. Unbekannte Adressen beantwortet Nginx dort selbst mit 404 (`try_files $uri $uri.html $uri/ =404`), die 404-Seite der App erscheint also nur bei Navigation innerhalb der Seite.
+
+## Kontaktformular: Feld „Anliegen"
+Das Formular sendet seit Dezember 2026 zusätzlich das optionale Feld `topic`. Damit es in der E-Mail erscheint, muss nach dem Deploy der Backend-Dienst neu gestartet werden (`sudo systemctl restart paulina-backend`). Ohne Neustart funktioniert das Formular weiter, das Anliegen fehlt dann nur in der Mail.

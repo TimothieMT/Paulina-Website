@@ -1,173 +1,133 @@
-import { Helmet } from 'react-helmet-async';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
-import PageWrapper from '../layout/PageWrapper';
-import { Link as RouterLink } from 'react-router-dom';
+import Seo, { FaqItem } from '../seo/Seo';
+import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
+import { PRICES } from '../../site';
 
-const PaartherapiePage = () => {
-    return (
-        <>
-            <Helmet>
-                <title>Paartherapie Lübeck | Paarberatung privat | Therapie Tolk</title>
-                <meta
-                    name="description"
-                    content="Paartherapie in Lübeck bei Konflikten, Distanz oder Krisen. Strukturierter Prozess, klare Ziele, respektvolle Moderation. Erstgespräch anfragen."
-                />
-                <meta name="robots" content="index,follow" />
-                <meta name="keywords" content="Paartherapie Lübeck, Paarberatung Lübeck, Paarberatung privat" />
-                <meta property="og:title" content="Paartherapie in Lübeck | Therapie Tolk" />
-                <meta property="og:description" content="Paartherapie bei Konflikten, Distanz oder Krisen. Strukturierter Prozess und klare Vereinbarungen." />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.therapie-tolk.de/paartherapie-luebeck" />
-                <meta property="og:image" content="https://www.therapie-tolk.de/couple.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Paartherapie in Lübeck" />
-                <meta name="twitter:description" content="Respektvolle Moderation, klare Ziele, alltagstaugliche Schritte. Erstgespräch anfragen." />
-                <meta name="twitter:image" content="https://www.therapie-tolk.de/couple.jpg" />
-                <link rel="canonical" href="https://www.therapie-tolk.de/paartherapie-luebeck" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-                            { '@type': 'ListItem', position: 2, name: 'Paartherapie', item: 'https://www.therapie-tolk.de/paartherapie-luebeck' }
-                        ]
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: 'Paartherapie Lübeck',
-                        description: 'Paartherapie in Lübeck bei Konflikten, Distanz oder Krisen. Strukturierter Prozess, klare Ziele, respektvolle Moderation.',
-                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
-                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
-                        url: 'https://www.therapie-tolk.de/paartherapie-luebeck'
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'FAQPage',
-                        mainEntity: [
-                            { '@type': 'Question', name: 'Müssen wir beide motiviert sein?', acceptedAnswer: { '@type': 'Answer', text: 'Idealerweise sind beide offen. Wenn eine Person unsicher ist, klären wir das im Erstgespräch.' } },
-                            { '@type': 'Question', name: 'Was, wenn wir im Termin streiten?', acceptedAnswer: { '@type': 'Answer', text: 'Das passiert. Meine Aufgabe ist es zu moderieren, zu entschleunigen und in einen konstruktiven Austausch zu bringen.' } },
-                            { '@type': 'Question', name: 'Können auch Einzeltermine sinnvoll sein?', acceptedAnswer: { '@type': 'Answer', text: 'Manchmal ja – etwa zum Sortieren oder bei asymmetrischen Themen. Wir besprechen das transparent.' } },
-                            { '@type': 'Question', name: 'Ist Paartherapie nur bei Krisen sinnvoll?', acceptedAnswer: { '@type': 'Answer', text: 'Nein. Viele Paare kommen präventiv oder zur Weiterentwicklung.' } }
-                        ]
-                    })}
-                </script>
-            </Helmet>
-            <PageWrapper maxWidth="lg">
-                <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>
-                    <Typography variant="h4" component="h1">
-                        Paartherapie in Lübeck – wenn Sie wieder zueinander finden wollen
-                    </Typography>
-                    <Typography variant="subtitle1" component="p" color="text.secondary">
-                        Konflikte beruhigen, wieder verständlich werden und Vereinbarungen treffen, die im Alltag funktionieren.
-                    </Typography>
+const PATH = '/paartherapie-luebeck';
+const CRUMBS = [
+  { name: 'Leistungen', path: '/leistungen' },
+  { name: 'Paartherapie', path: PATH },
+];
 
-                    <Divider />
+const FAQ: FaqItem[] = [
+  {
+    q: 'Müssen wir beide motiviert sein?',
+    a: 'Am besten sind beide offen dafür. Wenn eine oder einer von Ihnen zweifelt, ist das ein Thema für das Erstgespräch und kein Ausschlussgrund.',
+  },
+  {
+    q: 'Was, wenn wir im Termin streiten?',
+    a: 'Das kommt vor und ist in Ordnung. Ich bekomme dann mit, wie es zwischen Ihnen läuft. Meine Aufgabe ist es, das Gespräch zu verlangsamen und in eine Richtung zu lenken, die Sie weiterbringt.',
+  },
+  {
+    q: 'Können auch Einzeltermine sinnvoll sein?',
+    a: 'Manchmal ja, zum Beispiel, um etwas für sich zu sortieren. Das sprechen wir vorher offen zu dritt ab, damit kein Ungleichgewicht entsteht.',
+  },
+  {
+    q: 'Ist Paartherapie nur bei Krisen sinnvoll?',
+    a: 'Nein. Sie können auch kommen, bevor es brennt, oder weil Sie Ihre Beziehung weiterentwickeln möchten.',
+  },
+];
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Paartherapie kann helfen, wenn …
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Streit sich im Kreis dreht und immer gleiche Themen auslöst.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Sie sich emotional entfernt haben oder kaum noch miteinander sprechen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Vertrauen verletzt wurde (z. B. Lügen, Affäre, Grenzverletzungen).</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Der Alltag als Eltern die Beziehung „auffrisst“.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Wichtige Entscheidungen anstehen (zusammenbleiben, trennen, neu starten).</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Was Sie erwartet
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Strukturierte, faire, allparteiliche Moderation. Es geht nicht darum, wer recht hat, sondern darum zu verstehen, was zwischen Ihnen passiert und wie Sie handlungsfähig werden.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Sie erhalten konkrete Vereinbarungen und Übungen, die in Ihren Alltag passen, ohne dass Gespräche eskalieren müssen.
-                        </Typography>
-                    </Box>
+const PaartherapiePage = () => (
+  <>
+    <Seo
+      title="Paartherapie & Paarberatung in Lübeck | Paulina Tolk"
+      description="Paartherapie in Lübeck bei Dauerstreit, Distanz, Vertrauensbruch oder Trennungsgedanken. Allparteiliche Begleitung in der Altstadt oder online."
+      path={PATH}
+      image="/couple.jpg"
+      crumbs={CRUMBS}
+      service={{
+        name: 'Paartherapie und Paarberatung in Lübeck',
+        description:
+          'Paartherapie und Paarberatung in Lübeck: bei wiederkehrendem Streit, emotionaler Distanz, verletztem Vertrauen und Trennungsfragen.',
+      }}
+      faq={FAQ}
+    />
+    <LandingPage
+      title="Paartherapie und Paarberatung in Lübeck"
+      lead="Für Paare, die sich im Streit verhakt haben, die kaum noch miteinander reden oder nicht wissen, ob sie zusammenbleiben wollen."
+      crumbs={CRUMBS}
+    >
+      <Section title="Wann Paartherapie sinnvoll ist">
+        <Bullets
+          items={[
+            'Der Streit dreht sich im Kreis, und es geht immer um dieselben Themen.',
+            'Sie leben nebeneinander her und sprechen fast nur noch über Organisatorisches.',
+            'Vertrauen wurde verletzt, etwa durch eine Affäre, durch Lügen oder überschrittene Grenzen.',
+            'Seit die Kinder da sind, bleibt vom Paar kaum noch etwas übrig.',
+            'Eine große Entscheidung steht an: zusammenbleiben, sich trennen oder neu anfangen.',
+          ]}
+        />
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ablauf
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 1.5 }}>Erstgespräch & Zielklärung: was ist Ihr Thema, was wünschen Sie sich?</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Dynamiken sichtbar machen: typische Muster erkennen (Rückzug vs. Druck, Vorwürfe vs. Schweigen).</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Kommunikation, die ankommt: Bedürfnisse ausdrücken, Grenzen respektieren, Gespräche entschleunigen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Vereinbarungen für den Alltag: Umgang mit Konflikten, Zeit füreinander, Nähe/Distanz, Rollenverteilung.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Stabilisieren & dranbleiben: was wirkt, was braucht Anpassung?</Typography>
-                    </Box>
+      <Section title="Meine Rolle: auf keiner Seite">
+        <P>
+          Ich bin allparteilich. Ich entscheide also nicht, wer recht hat, und ergreife für niemanden Partei. Mich
+          interessiert, was zwischen Ihnen beiden abläuft. Wer zieht sich zurück, wenn es schwierig wird, und wer macht
+          dann Druck? Was hört die eine, wenn der andere schweigt?
+        </P>
+        <P>
+          Wenn es in der Sitzung laut wird, bremse ich. Sie sollen hier die Gespräche führen können, die zu Hause nicht
+          mehr gelingen.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Typische Themen
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Streitkultur und Gesprächsführung.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Nähe, Sexualität, Intimität.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Eifersucht, Vertrauen, Verletzungen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Mental Load, Rollen, Familie und Schwiegerfamilie.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Kinder/Elternsein und trotzdem Paar bleiben.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Trennungsbegleitung: respektvoll klären, falls es dazu kommt.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Dauer & Kosten
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Viele Paare starten mit Terminen alle zwei Wochen. Wie viele Sitzungen sinnvoll sind, hängt vom Ziel und von der Festigkeit Ihrer Muster ab.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Paartherapie ist eine Privat-/Selbstzahlerleistung. Details finden Sie in der <Button component={RouterLink} to="/pricing" size="small">Kostenübersicht</Button>.
-                        </Typography>
-                    </Box>
+      <Section title="Wie die Sitzungen ablaufen">
+        <P>
+          Im Erstgespräch schildern Sie beide, worum es aus Ihrer Sicht geht und was Sie sich wünschen. Das darf
+          unterschiedlich sein, und meistens ist es das auch.
+        </P>
+        <P>
+          Danach schauen wir uns Ihre typischen Streitsituationen genauer an und üben, anders miteinander zu sprechen:
+          langsamer, mit weniger Vorwürfen und so, dass beim anderen ankommt, was Sie eigentlich brauchen.
+        </P>
+        <P>
+          Daraus entstehen Vereinbarungen für den Alltag, etwa zum Umgang mit Konflikten, zur Zeit zu zweit oder zur
+          Aufteilung der Aufgaben. In den folgenden Terminen prüfen wir, was davon trägt und was Sie anpassen müssen.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            FAQ
-                        </Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Müssen wir beide motiviert sein?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Idealerweise sind beide offen. Wenn eine Person unsicher ist, klären wir das im Erstgespräch.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Was, wenn wir im Termin streiten?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Das passiert. Meine Aufgabe ist es zu moderieren, zu entschleunigen und in einen konstruktiven Austausch zu bringen.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Können auch Einzeltermine sinnvoll sein?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Manchmal ja – etwa zum Sortieren oder bei asymmetrischen Themen. Wir besprechen das transparent.</Typography>
-                        <Typography component="p" fontWeight={600} sx={{ mt: 1.5 }}>Ist Paartherapie nur bei Krisen sinnvoll?</Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mt: 0.5 }}>Nein. Viele Paare kommen präventiv oder zur Weiterentwicklung.</Typography>
-                    </Box>
+      <Section title="Themen in der Paartherapie">
+        <Bullets
+          items={[
+            'Streitkultur und die Art, wie Sie miteinander reden',
+            <>
+              Nähe, Sexualität und Intimität (mehr dazu unter{' '}
+              <TextLink to="/sexualtherapie-luebeck">Sexualtherapie</TextLink>)
+            </>,
+            'Eifersucht, Vertrauen und alte Verletzungen',
+            'Mental Load, Rollenverteilung, Herkunfts- und Schwiegerfamilie',
+            <>
+              Eltern sein und trotzdem Paar bleiben (siehe auch{' '}
+              <TextLink to="/elternschaft-luebeck">Elternschaft</TextLink>)
+            </>,
+          ]}
+        />
+        <P>
+          Auch eine Trennung kann am Ende stehen. Dann begleite ich Sie dabei, sie respektvoll zu klären.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Standort Lübeck
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Die Paartermine finden in Lübeck statt; genaue Hinweise zu Anfahrt und Parken erhalten Sie mit der Terminbestätigung. Online-Termine sind nach Absprache möglich.
-                        </Typography>
-                    </Box>
+      <Section title="Dauer und Kosten">
+        <P>
+          Häufig beginnen Paare mit einem Termin alle zwei Wochen. Wie viele Sitzungen sinnvoll sind, hängt von Ihrem
+          Ziel ab und davon, wie fest sich Ihre Muster eingespielt haben.
+        </P>
+        <P>
+          Eine Paarsitzung dauert {PRICES.multiMinutes} Minuten und kostet {PRICES.multi}. Paartherapie ist eine
+          Selbstzahlerleistung. Einzelheiten stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+        </P>
+      </Section>
 
-                    <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-                        <Typography variant="h6" component="h2">Erstgespräch anfragen</Typography>
-                        <Typography component="p" color="text.secondary">Schreiben Sie kurz Ihr Anliegen und wann Sie am besten erreichbar sind. Sie müssen sich vorher nicht einig sein.</Typography>
-                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center" mt={6}>
-                            <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-                                    <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
-                                        Erstgespräch anfragen
-                                    </Button>
-                                    <Button component={RouterLink} to="/preise" variant="outlined" color="primary">
-                                        Kostenübersicht ansehen
-                                    </Button>
-                                </Stack>
-                            </Box>
-                        </Stack>
-                    </Box>
-                </Box>
-            </PageWrapper>
-        </>
-    );
-};
+      <Faq items={FAQ} />
+
+      <PracticeNote />
+
+      <Cta
+        title="Erstgespräch anfragen"
+        text="Schreiben Sie mir kurz, worum es geht und wann Sie erreichbar sind. Sie müssen sich vorher nicht einig sein, auch nicht darüber, was eigentlich das Problem ist."
+      />
+    </LandingPage>
+  </>
+);
 
 export default PaartherapiePage;

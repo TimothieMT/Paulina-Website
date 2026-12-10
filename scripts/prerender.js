@@ -4,10 +4,13 @@ import net from 'net';
 import { spawn } from 'child_process';
 import puppeteer from 'puppeteer';
 
+// /startseite bleibt in der Liste, damit alte Links nicht ins Leere laufen:
+// Die App leitet dort auf "/" um, die Datei enthält also die Startseite samt Canonical auf "/".
 const routes = ['/', '/preise', '/uebermich', '/impressum', '/startseite',
   '/kontakt', '/policy', '/leistungen', '/systemische-therapie-luebeck',
   '/paartherapie-luebeck', '/hypnose-luebeck', '/angst-innere-unruhe-luebeck', '/sexualtherapie-luebeck',
-  '/persoenlichkeitsentwicklung-luebeck', '/familientherapie-luebeck', '/mutterschaft-luebeck', '/elternschaft-luebeck'];
+  '/persoenlichkeitsentwicklung-luebeck', '/familientherapie-luebeck', '/mutterschaft-luebeck', '/elternschaft-luebeck',
+  '/coaching-luebeck', '/business-coaching-luebeck', '/stress-burnout-coaching-luebeck', '/online-coaching'];
 
 (async () => {
   const distDir = path.resolve('dist');

@@ -1,187 +1,142 @@
-import { Helmet } from 'react-helmet-async';
-import { Box, Button, Divider, Stack, Typography } from '@mui/material';
-import PageWrapper from '../layout/PageWrapper';
-import { Link as RouterLink } from 'react-router-dom';
+import Seo, { FaqItem } from '../seo/Seo';
+import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
+import { PRICES } from '../../site';
 
-const AngstUnruhePage = () => {
-    return (
-        <>
-            <Helmet>
-                <title>Hilfe bei Angst & innerer Unruhe in Lübeck | Privat | Therapie Tolk</title>
-                <meta
-                    name="description"
-                    content="Unterstützung bei Angst, innerer Unruhe, Stress und Überforderung in Lübeck. Strukturierter Ablauf, praktische Schritte, transparenter Rahmen. Erstgespräch anfragen."
-                />
-                <meta name="robots" content="index,follow" />
-                <meta name="keywords" content="Angsttherapie Lübeck, Hilfe bei Angst Lübeck, innere Unruhe Lübeck" />
-                <meta property="og:title" content="Hilfe bei Angst & innerer Unruhe in Lübeck" />
-                <meta property="og:description" content="Strukturierter Ablauf, praktische Schritte und transparenter Rahmen für weniger Angst und mehr Ruhe." />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.therapie-tolk.de/angst-innere-unruhe-luebeck" />
-                <meta property="og:image" content="https://www.therapie-tolk.de/angstbewältigung.jpg" />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Angst & innere Unruhe in Lübeck" />
-                <meta name="twitter:description" content="Unterstützung bei Angst, Stress und Überforderung. Erstgespräch anfragen." />
-                <meta name="twitter:image" content="https://www.therapie-tolk.de/angstbewältigung.jpg" />
-                <link rel="canonical" href="https://www.therapie-tolk.de/angst-innere-unruhe-luebeck" />
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'BreadcrumbList',
-                        itemListElement: [
-                            { '@type': 'ListItem', position: 1, name: 'Startseite', item: 'https://www.therapie-tolk.de/' },
-                            { '@type': 'ListItem', position: 2, name: 'Angst und innere Unruhe', item: 'https://www.therapie-tolk.de/angst-innere-unruhe-luebeck' }
-                        ]
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Service',
-                        name: 'Angst und innere Unruhe Therapie Lübeck',
-                        description: 'Unterstützung bei Angst, innerer Unruhe, Stress und Überforderung in Lübeck. Strukturierter Ablauf und praktische Schritte.',
-                        provider: { '@type': 'Person', name: 'Paulina Tolk', url: 'https://www.therapie-tolk.de/uebermich' },
-                        areaServed: ['Lübeck', 'Schleswig-Holstein'],
-                        url: 'https://www.therapie-tolk.de/angst-innere-unruhe-luebeck'
-                    })}
-                </script>
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'FAQPage',
-                        mainEntity: [
-                            { '@type': 'Question', name: 'Was, wenn ich Angst habe, über die Angst zu sprechen?', acceptedAnswer: { '@type': 'Answer', text: 'Sehr verständlich. Wir gehen Schritt für Schritt. Sie bestimmen Tempo und Tiefe.' } },
-                            { '@type': 'Question', name: 'Muss ich Medikamente nehmen?', acceptedAnswer: { '@type': 'Answer', text: 'Das entscheiden Sie mit ärztlicher Begleitung. Hier geht es um psychotherapeutische Unterstützung und praktische Strategien.' } },
-                            { '@type': 'Question', name: 'Wie schnell wird es besser?', acceptedAnswer: { '@type': 'Answer', text: 'Manche spüren früh Entlastung, wenn Dinge sortiert sind und Tools greifen. Für stabile Veränderungen braucht es meist mehrere Schritte.' } },
-                            { '@type': 'Question', name: 'Kann das auch online funktionieren?', acceptedAnswer: { '@type': 'Answer', text: 'Online-Sitzungen sind nach Absprache möglich, wenn das zum Thema passt und Sie sich damit wohlfühlen.' } }
-                        ]
-                    })}
-                </script>
-            </Helmet>
-            <PageWrapper maxWidth="lg">
-                <Box component="article" sx={{ display: 'flex', flexDirection: 'column', gap: 4, backgroundColor: (t) => t.palette.background.default, p: { xs: 2, sm: 4 } }}>
-                    <Typography variant="h4" component="h1">
-                        Angst & innere Unruhe, wenn Ihr System nicht mehr abschaltet
-                    </Typography>
-                    <Typography variant="subtitle1" component="p" color="text.secondary">
-                        Angst kann laut oder leise sein. Wir sortieren, was sie auslöst, was sie aufrechterhält und wie Sie Schritt für Schritt wieder Ruhe finden.
-                    </Typography>
+const PATH = '/angst-innere-unruhe-luebeck';
+const CRUMBS = [
+  { name: 'Leistungen', path: '/leistungen' },
+  { name: 'Angst & innere Unruhe', path: PATH },
+];
 
+const FAQ: FaqItem[] = [
+  {
+    q: 'Was, wenn ich Angst habe, über die Angst zu sprechen?',
+    a: 'Das ist verständlich und kein Hindernis. Wir fangen dort an, wo es für Sie aushaltbar ist, und Sie bestimmen, wie weit wir gehen.',
+  },
+  {
+    q: 'Muss ich Medikamente nehmen?',
+    a: 'Das entscheide nicht ich. Ob Medikamente sinnvoll sind, klären Sie mit Ihrer Ärztin oder Ihrem Arzt. Bei mir geht es um Gespräche und um Strategien für den Alltag.',
+  },
+  {
+    q: 'Wie schnell wird es besser?',
+    a: 'Das ist unterschiedlich. Manche spüren früh Erleichterung, sobald sie verstehen, was in ihnen vorgeht, und die ersten Übungen greifen. Bis es stabil bleibt, braucht es meist mehrere Sitzungen.',
+  },
+  {
+    q: 'Kann das auch online funktionieren?',
+    a: 'Ja, nach Absprache. Voraussetzung ist, dass es zu Ihrem Thema passt und Sie sich vor dem Bildschirm wohlfühlen.',
+  },
+];
 
-                    <Divider />
+const AngstUnruhePage = () => (
+  <>
+    <Seo
+      title="Hilfe bei Angst & innerer Unruhe in Lübeck | Paulina Tolk"
+      description="Wenn Grübeln, Panik oder ständige Anspannung den Alltag bestimmen: therapeutische Begleitung bei Angst und innerer Unruhe in Lübeck und online."
+      path={PATH}
+      image="/angstbewältigung.jpg"
+      crumbs={CRUMBS}
+      service={{
+        name: 'Therapie bei Angst und innerer Unruhe in Lübeck',
+        description:
+          'Therapeutische Begleitung bei Angst, Grübeln, Panikgefühlen und innerer Unruhe in Lübeck und online.',
+      }}
+      faq={FAQ}
+    />
+    <LandingPage
+      title="Angst und innere Unruhe: Hilfe in Lübeck"
+      lead="Angst kann laut sein, wie Herzrasen mitten in der Supermarktschlange. Oder leise, als Grübeln, das nachts nicht aufhört. In beiden Fällen lässt sich etwas tun."
+      crumbs={CRUMBS}
+    >
+      <Section title="Woran Sie merken, dass es zu viel wird">
+        <P>
+          Ein gewisses Maß an Angst gehört zum Leben. Unterstützung ist sinnvoll, wenn die Angst Ihren Alltag bestimmt,
+          zum Beispiel so:
+        </P>
+        <Bullets
+          items={[
+            'Ihre Gedanken kreisen ständig um das, was schiefgehen könnte.',
+            'Sie schlafen schlecht und kommen auch tagsüber nicht zur Ruhe.',
+            'Ihr Körper schlägt Alarm, mit Herzrasen, Enge oder Schwindel, obwohl keine Gefahr da ist.',
+            'Sie meiden Orte, Situationen oder Gespräche, die früher kein Problem waren.',
+            'Sie sind schneller gereizt und erschöpft, als Sie es von sich kennen.',
+          ]}
+        />
+        <P>
+          Körperliche Beschwerden lassen Sie bitte zuerst ärztlich abklären. Wenn organisch alles in Ordnung ist, sind
+          Sie bei mir richtig.
+        </P>
+      </Section>
 
+      <Section title="Warum Angst so hartnäckig ist">
+        <P>
+          Angst ist zunächst ein Schutzprogramm. Der Körper macht sich bereit für Flucht oder Kampf, auch wenn bloß
+          eine Präsentation ansteht. Das fühlt sich bedrohlich an, ist für sich genommen aber ungefährlich.
+        </P>
+        <P>
+          Schwierig wird es, wenn wir anfangen, der Angst aus dem Weg zu gehen. Wer nicht mehr Bus fährt, hat heute
+          seine Ruhe und nächste Woche noch mehr Angst vor dem Bus. Diesen Kreislauf schauen wir uns gemeinsam an.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Typische Anzeichen, bei denen Unterstützung sinnvoll ist
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Ständiges Grübeln, Sorgen, Worst-Case-Denken.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Innere Unruhe, Schlafprobleme, Anspannung.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Panikgefühle oder starke körperliche Stressreaktionen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Vermeidung bestimmter Orte, Situationen oder Gespräche.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Überforderung, Reizbarkeit, Erschöpfung.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            So kann ich Sie unterstützen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Praktisch, stabilisierend und schrittweise: verstehen, entlasten, verändern, umsetzen. Sie erhalten Tools, die Sie im Alltag anwenden können.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Wir kombinieren Psychoedukation, Atem- und Körperübungen, Umgang mit Grübeln, Grenzen setzen und das Auflösen von Vermeidungsverhalten.
-                        </Typography>
-                    </Box>
+      <Section title="Wie wir daran arbeiten">
+        <P>
+          Zuerst sortieren wir: Wann tritt die Angst auf, was geht ihr voraus, was tun Sie dann? Schon dieser Überblick
+          nimmt oft etwas Druck heraus.
+        </P>
+        <P>
+          Danach bekommen Sie Werkzeug an die Hand. Das sind Atem- und Körperübungen, die Ihr Nervensystem beruhigen,
+          und Wege, aus dem Grübeln auszusteigen. Dazu kommt ein Plan, wie Sie sich dem, was Sie meiden, in kleinen
+          Schritten wieder nähern. Das Tempo bestimmen Sie.
+        </P>
+        <P>
+          Manchmal zeigt sich unterwegs, dass hinter der Angst schlicht zu viel Druck steckt. Dann geht es auch darum,
+          Grenzen zu setzen. Ergänzend kann <TextLink to="/hypnose-luebeck">Hypnose</TextLink> helfen, zur Ruhe zu
+          kommen.
+        </P>
+      </Section>
 
+      <Section title="Was sich verändern kann">
+        <Bullets
+          items={[
+            'Weniger Grübeln und mehr ruhige Momente',
+            'Besser einschlafen und abschalten',
+            'Wieder tun, was Sie lange vermieden haben',
+            'Mehr Vertrauen in sich und den eigenen Körper',
+            'Ein Alltag, in dem die Angst nicht mehr das Sagen hat',
+          ]}
+        />
+        <P>
+          Versprechen kann ich Ihnen das nicht, denn jede Angst hat ihre eigene Geschichte. Es sind aber Ziele, an
+          denen wir gemeinsam arbeiten können.
+        </P>
+      </Section>
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Ablauf
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 1.5 }}>Erstgespräch & Stabilisierung: Situation sortieren und erste Entlastung schaffen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Angst-Mechanismen verstehen: wie Körper, Gedanken und Verhalten zusammenwirken.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Konkrete Tools: Atem/Körper, Umgang mit Grübeln, Nervensystem beruhigen, Auslöser erkennen.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Muster verändern: Schrittweise raus aus Vermeidung, rein in Sicherheit und Selbstwirksamkeit.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Festigen: Strategien stabilisieren, damit Sie sich wieder sicherer fühlen.</Typography>
-                    </Box>
+      <Section title="Kosten und Rahmen">
+        <P>
+          Meist starten wir mit Terminen alle ein bis zwei Wochen und stimmen den Rhythmus dann auf Ihre Belastung ab.
+          Eine Sitzung dauert {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Die Begleitung ist eine
+          Selbstzahlerleistung, Einzelheiten stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+        </P>
+      </Section>
 
+      <Faq items={FAQ} />
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Häufige Ziele
-                        </Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Weniger Grübeln, mehr Ruhe.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Besser schlafen und abschalten.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Dinge wieder tun, die Sie vermeiden.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Mehr Selbstvertrauen und innere Stabilität.</Typography>
-                        <Typography component="p" sx={{ mt: 2 }}>Ein Alltag, der nicht von Angst bestimmt wird.</Typography>
-                    </Box>
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Kosten & Rahmen
-                        </Typography>
-                        <Typography component="p" color="text.secondary" sx={{ mb: 1.5 }}>
-                            Die Begleitung ist eine Privat-/Selbstzahlerleistung. Den Überblick finden Sie in der <Button component={RouterLink} to="/pricing" size="small">Kostenübersicht</Button>.
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Wir stimmen Dauer und Frequenz auf Ihre Belastung und Ziele ab. Häufig starten wir mit Terminen alle ein bis zwei Wochen.
-                        </Typography>
-                    </Box>
+      <Section title="In einer akuten Krise">
+        <P>
+          Meine Praxis ist keine Notfallstelle. Wenn Sie sich in akuter Not befinden, wählen Sie bitte den Notruf 112
+          oder rufen Sie die TelefonSeelsorge an (0800 111 0 111, kostenlos und rund um die Uhr). Weitere Anlaufstellen
+          finden Sie auf der <TextLink to="/kontakt">Kontaktseite</TextLink>.
+        </P>
+      </Section>
 
+      <PracticeNote />
 
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            FAQ
-                        </Typography>
-                        <Box component="dl" sx={{ display: 'grid', gap: 1.5, m: 0 }}>
-                            <Box component="div">
-                                <Typography component="dt" fontWeight={600}>Was, wenn ich Angst habe, über die Angst zu sprechen?</Typography>
-                                <Typography component="dd" color="text.secondary" sx={{ m: 0 }}>Sehr verständlich. Wir gehen Schritt für Schritt. Sie bestimmen Tempo und Tiefe.</Typography>
-                            </Box>
-                            <Box component="div">
-                                <Typography component="dt" fontWeight={600}>Muss ich Medikamente nehmen?</Typography>
-                                <Typography component="dd" color="text.secondary" sx={{ m: 0 }}>Das entscheiden Sie mit ärztlicher Begleitung. Hier geht es um psychotherapeutische Unterstützung und praktische Strategien.</Typography>
-                            </Box>
-                            <Box component="div">
-                                <Typography component="dt" fontWeight={600}>Wie schnell wird es besser?</Typography>
-                                <Typography component="dd" color="text.secondary" sx={{ m: 0 }}>Manche spüren früh Entlastung, wenn Dinge sortiert sind und Tools greifen. Für stabile Veränderungen braucht es meist mehrere Schritte.</Typography>
-                            </Box>
-                            <Box component="div">
-                                <Typography component="dt" fontWeight={600}>Kann das auch online funktionieren?</Typography>
-                                <Typography component="dd" color="text.secondary" sx={{ m: 0 }}>Online-Sitzungen sind nach Absprache möglich, wenn das zum Thema passt und Sie sich damit wohlfühlen.</Typography>
-                            </Box>
-                        </Box>
-                    </Box>
-
-                    <Box>
-                        <Typography variant="h6" component="h2" gutterBottom>
-                            Standort Lübeck
-                        </Typography>
-                        <Typography component="p" color="text.secondary">
-                            Die Sitzungen finden in Lübeck statt; Informationen zu Anfahrt und Parken erhalten Sie mit der Terminbestätigung. Online-Angebote sind je nach Thema möglich.
-                        </Typography>
-                    </Box>
-
-                    <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 1.5, mt: 4 }}>
-                        <Typography variant="h6" component="h2">Erstgespräch anfragen</Typography>
-                        <Typography component="p" color="text.secondary">Sie müssen nichts perfekt formulieren. Ein kurzer Hinweis, wie es Ihnen geht, reicht.</Typography>
-                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center" mt={6}>
-                            <Box sx={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 2 }}>
-                                <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
-                                    <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
-                                        Erstgespräch anfragen
-                                    </Button>
-                                    <Button component={RouterLink} to="/preise" variant="outlined" color="primary">
-                                        Kostenübersicht ansehen
-                                    </Button>
-                                </Stack>
-                            </Box>
-                        </Stack>
-                    </Box>
-                </Box>
-            </PageWrapper>
-        </>
-    );
-};
+      <Cta
+        title="Erstgespräch anfragen"
+        text="Sie müssen nichts perfekt formulieren. Ein kurzer Satz dazu, wie es Ihnen gerade geht, reicht."
+      />
+    </LandingPage>
+  </>
+);
 
 export default AngstUnruhePage;

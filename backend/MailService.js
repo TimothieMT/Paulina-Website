@@ -39,7 +39,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.post('/api/contact', async (req, res) => {
-  const { name, email, message, onlineAppointment } = req.body;
+  const { name, email, message, onlineAppointment, topic } = req.body;
 
   const toBoolean = (v) => {
     if (typeof v === 'boolean') return v;
@@ -58,6 +58,19 @@ app.post('/api/contact', async (req, res) => {
   }
 
   const clean = (v) => (typeof v === 'string' ? v.trim() : '');
+  // Für die HTML-Mail: Eingaben nie ungefiltert als Markup übernehmen.
+  const escapeHtml = (v) =>
+    String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Optionales Anliegen aus dem Kontaktformular; nur bekannte Schlüssel werden übernommen.
+  const TOPIC_LABELS = {
+    therapie: 'Therapie oder Beratung (Einzeltermin)',
+    'paar-familie': 'Paar- oder Familientermin',
+    coaching: 'Persönlichkeitsentwicklung & Coaching',
+    unternehmen: 'Anfrage für ein Unternehmen',
+    unsicher: 'Noch unsicher',
+  };
+  const topicKey = clean(topic);
+  const topicLabel = Object.prototype.hasOwnProperty.call(TOPIC_LABELS, topicKey) ? TOPIC_LABELS[topicKey] : 'Keine Angabe';
   const cName = clean(name);
   const cEmail = clean(email);
   const cMessage = clean(message);
@@ -76,12 +89,13 @@ app.post('/api/contact', async (req, res) => {
     replyTo: cEmail,
     to: process.env.GMAIL_USER,
     subject: `Neue Kontaktanfrage von ${cName}`,
-    text: `Name: ${cName}\nEmail: ${cEmail}\n\nNachricht:\n${cMessage}\nTerminart: ${wantsOnline ? 'Online' : 'Praxis'}`,
+    text: `Name: ${cName}\nEmail: ${cEmail}\nAnliegen: ${topicLabel}\n\nNachricht:\n${cMessage}\nTerminart: ${wantsOnline ? 'Online' : 'Praxis'}`,
     html: `
       <div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.45;">
-        <p><strong>Name:</strong> ${cName}</p>
-        <p><strong>Email:</strong> ${cEmail}</p>
-        <p><strong>Nachricht:</strong><br/>${(cMessage || '').replace(/\n/g, '<br/>')}</p>
+        <p><strong>Name:</strong> ${escapeHtml(cName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(cEmail)}</p>
+        <p><strong>Anliegen:</strong> ${escapeHtml(topicLabel)}</p>
+        <p><strong>Nachricht:</strong><br/>${escapeHtml(cMessage || '').replace(/\n/g, '<br/>')}</p>
         <p><strong>Terminart:</strong> ${wantsOnline ? 'Online' : 'Praxis'}</p>
       </div>
     `,

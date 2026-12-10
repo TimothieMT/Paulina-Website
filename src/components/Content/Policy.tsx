@@ -14,10 +14,10 @@ const Policy = () => {
   return (
     <>
       <Helmet>
-        <title>Datenschutzerklärung –Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
+        <title>Datenschutzerklärung | Therapie Paulina Tolk, Lübeck</title>
         <meta
           name="description"
-          content="Lesen Sie die Datenschutzerklärung der Psychotherapie Praxis in Lübeck von M.Sc. Psych., HP Psych. Paulina Tolk. Alle Informationen zum Datenschutz und zur Datenverarbeitung finden Sie hier."
+          content="Datenschutzerklärung der Praxis von M.Sc. Psych., HP Psych. Paulina Tolk in Lübeck: Informationen zur Verarbeitung Ihrer Daten auf dieser Website."
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/policy" />
       </Helmet>
@@ -216,6 +216,12 @@ const Policy = () => {
                     für den Fall
                     von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
                     <br /><br />
+                    Über das Kontaktformular erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht und die
+                    gewünschte Terminart (online oder in der Praxis). Zusätzlich können Sie freiwillig auswählen, worum
+                    es Ihnen geht, zum Beispiel Therapie oder Beratung, ein Paar- oder Familientermin,
+                    Persönlichkeitsentwicklung und Coaching oder eine Anfrage für ein Unternehmen. Diese Angabe dient
+                    allein dazu, Ihre Anfrage einzuordnen. Das Formular lässt sich auch ohne sie absenden.
+                    <br /><br />
                     Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre
                     Anfrage mit der
                     Erfüllung eines Vertrags zusammenhängt oder zur Durchführung vorvertraglicher Maßnahmen erforderlich
@@ -356,7 +362,7 @@ const Policy = () => {
                 name: 'Welche Daten verarbeiten Sie bei einer Kontaktaufnahme?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Wir verarbeiten die von Ihnen im Formular angegebenen Daten (Name, E-Mail, Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage.'
+                  text: 'Wir verarbeiten die von Ihnen im Formular angegebenen Daten (Name, E-Mail, Nachricht, gewünschte Terminart und, falls angegeben, Ihr Anliegen) ausschließlich zur Bearbeitung Ihrer Anfrage.'
                 }
               },
               {

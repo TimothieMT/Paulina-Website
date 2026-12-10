@@ -8,10 +8,10 @@ const Impressum = () => {
   return (
     <>
       <Helmet>
-        <title>Impressum – Systemische Therapeutin und Beraterin in Lübeck | Paulina Tolk</title>
+        <title>Impressum | Paulina Tolk, Systemische Therapeutin in Lübeck</title>
         <meta
           name="description"
-          content="Impressum – Informationen zur Privatpraxis für Psychotherapie und Coaching von M.Sc. Psych., HP Psych. Paulina Tolk in Lübeck. Alle rechtlichen Angaben im Überblick."
+          content="Impressum der Privatpraxis für Psychotherapie und Coaching von M.Sc. Psych., HP Psych. Paulina Tolk in Lübeck. Alle rechtlichen Angaben im Überblick."
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/impressum" />
       </Helmet>
@@ -185,23 +185,6 @@ const Impressum = () => {
             </Typography>
           </Box>
         </Box>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'LocalBusiness',
-            name: 'Systemische Therapie – Paulina Tolk',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: 'Beckergrube 2',
-              addressLocality: 'Lübeck',
-              postalCode: '23552',
-              addressCountry: 'DE',
-            },
-            telephone: '+49 157 55504410',
-            email: 'therapie.tolk@gmail.com',
-            url: 'https://www.therapie-tolk.de/impressum',
-          })}
-        </script>
       </PageWrapper>
     </>
   );

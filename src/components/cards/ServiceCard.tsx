@@ -20,7 +20,6 @@ export default function ServiceCard({ title, description, image, priority = fals
     .replace(/ß/g, 'ss')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  const shortDescription = description.length > 240 ? `${description.slice(0, 240).trim()}…` : description;
   return (
     <Card
       component="article"
@@ -42,7 +41,7 @@ export default function ServiceCard({ title, description, image, priority = fals
       <ResponsiveImage
         name={base}
         dir="/optimized"
-        alt={title}
+        alt=""
         widths={[320, 400, 600, 800, 1200]}
         sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) 42vw, 360px"
         priority={priority}
@@ -55,11 +54,12 @@ export default function ServiceCard({ title, description, image, priority = fals
       <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5, p: 3 }}>
         <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />
         <meta itemProp="serviceType" content={title} />
-        <meta itemProp="category" content="Psychotherapie, Systemische Therapie" />
         <Typography
           gutterBottom
           variant="body3"
+          component="h3"
           sx={{
+            m: 0,
             wordBreak: 'break-word',
             whiteSpace: 'normal',
             lineHeight: 1.35,
@@ -75,7 +75,7 @@ export default function ServiceCard({ title, description, image, priority = fals
           sx={{ color: 'text.secondary', flexGrow: 1, lineHeight: 1.7 }}
           itemProp="description"
         >
-          {shortDescription}
+          {description}
         </Typography>
         {link && (
           <Button
@@ -85,6 +85,7 @@ export default function ServiceCard({ title, description, image, priority = fals
             color="primary"
             fullWidth
             sx={{ mt: 'auto' }}
+            aria-label={`Mehr erfahren: ${title}`}
           >
             Mehr erfahren
           </Button>
