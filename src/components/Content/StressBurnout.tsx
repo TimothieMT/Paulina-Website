@@ -1,6 +1,6 @@
 import Seo, { FaqItem } from '../seo/Seo';
 import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
-import { COACHING_HUB, PRICES } from '../../site';
+import { COACHING_HUB, PRICES, WORKSHOPS } from '../../site';
 
 const PATH = '/stress-burnout-coaching-luebeck';
 const CRUMBS = [COACHING_HUB, { name: 'Stress & Burnout-Prävention', path: PATH }];
@@ -96,7 +96,8 @@ const StressBurnoutPage = () => (
         <P>
           Eine Sitzung dauert {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Sie können in die Praxis in
           der Lübecker Altstadt kommen oder per Video teilnehmen. Für Unternehmen, die etwas für ihre Mitarbeitenden
-          tun möchten, erstelle ich ein Angebot. Einzelheiten stehen in der{' '}
+          tun möchten, erstelle ich ein Angebot, auch für{' '}
+          <TextLink to={WORKSHOPS.path}>Workshops zur Burnout-Prävention</TextLink>. Einzelheiten stehen in der{' '}
           <TextLink to="/preise">Kostenübersicht</TextLink>.
         </P>
       </Section>

@@ -10,7 +10,8 @@ const routes = ['/', '/preise', '/uebermich', '/impressum', '/startseite',
   '/kontakt', '/policy', '/leistungen', '/systemische-therapie-luebeck',
   '/paartherapie-luebeck', '/hypnose-luebeck', '/angst-innere-unruhe-luebeck', '/sexualtherapie-luebeck',
   '/persoenlichkeitsentwicklung-luebeck', '/familientherapie-luebeck', '/mutterschaft-luebeck', '/elternschaft-luebeck',
-  '/coaching-luebeck', '/business-coaching-luebeck', '/stress-burnout-coaching-luebeck', '/online-coaching', '/online-therapie'];
+  '/coaching-luebeck', '/business-coaching-luebeck', '/stress-burnout-coaching-luebeck', '/online-coaching', '/online-therapie',
+  '/workshops-fuer-unternehmen'];
 
 (async () => {
   const distDir = path.resolve('dist');

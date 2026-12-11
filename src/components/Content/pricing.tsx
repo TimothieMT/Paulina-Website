@@ -5,7 +5,7 @@ import Shell from '../layout/Shell';
 import { tokens } from '../../theme';
 import Seo from '../seo/Seo';
 import { Cta, TextLink } from '../blocks/Blocks';
-import { COACHING_HUB, PRACTICE_ID, PRICES, absoluteUrl } from '../../site';
+import { COACHING_HUB, PRACTICE_ID, PRICES, WORKSHOPS, absoluteUrl } from '../../site';
 
 const services = [
   {
@@ -137,6 +137,10 @@ const Pricing = () => {
               <TextLink to={COACHING_HUB.path}>{COACHING_HUB.name}</TextLink>. Wenn Sie unsicher sind, welches Setting
               für Sie infrage kommt, fragen Sie einfach nach. Termine per Video kosten dasselbe wie Termine in der
               Praxis.
+            </Typography>
+            <Typography component="p" sx={{ mt: 2.5, mb: 0, maxWidth: 680 }}>
+              Für <TextLink to={WORKSHOPS.path}>{WORKSHOPS.name}</TextLink> gibt es keinen festen Preis. Er hängt von
+              Thema, Dauer, Gruppengröße und Anfahrt ab. Nach einem Vorgespräch erhalten Sie ein Angebot.
             </Typography>
             <Box sx={{ mt: { xs: 5, md: 8 } }}>
               <Cta

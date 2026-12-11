@@ -4,11 +4,11 @@ import { Link as RouterLink } from 'react-router-dom';
 import PageWrapper from '../layout/PageWrapper';
 import PageHeader, { headerGap } from '../layout/PageHeader';
 import Shell from '../layout/Shell';
-import { sectionGridSx } from '../blocks/Blocks';
+import { TextLink, sectionGridSx } from '../blocks/Blocks';
 import { tokens } from '../../theme';
 import ServiceCard from '../cards/ServiceCard';
 import Seo from '../seo/Seo';
-import { COACHING_HUB, absoluteUrl } from '../../site';
+import { COACHING_HUB, WORKSHOPS, absoluteUrl } from '../../site';
 
 interface ServiceEntry {
   title: string;
@@ -180,7 +180,7 @@ const Service = () => {
             '@context': 'https://schema.org',
             '@type': 'ItemList',
             name: 'Leistungen: Therapie, Persönlichkeitsentwicklung und Coaching',
-            itemListElement: [...therapy, ...coaching].map((s, i) => ({
+            itemListElement: [...therapy, ...coaching, { title: WORKSHOPS.name, link: WORKSHOPS.path }].map((s, i) => ({
               '@type': 'ListItem',
               position: i + 1,
               name: s.title,
@@ -227,6 +227,31 @@ const Service = () => {
               text="Für Menschen, die in keiner Krise stecken und trotzdem etwas klären, entscheiden oder besser machen wollen. In der Praxis oder per Video, deutschlandweit."
             />
             <CardGrid entries={coaching} columns={4} />
+            {/* Workshops richten sich an Unternehmen und stehen deshalb für sich, nicht als fünfte Karte. */}
+            <Box
+              id="workshops-fuer-unternehmen"
+              sx={{
+                ...sectionGridSx,
+                mt: { xs: 6, md: 8 },
+                pt: 3,
+                borderTop: `3px solid ${tokens.green}`,
+                scrollMarginTop: 120,
+              }}
+            >
+              <Typography variant="h3" component="h3" sx={{ m: 0 }}>
+                {WORKSHOPS.name}
+              </Typography>
+              <Box sx={{ maxWidth: 680 }}>
+                <Typography variant="body2" component="p" sx={{ m: 0 }}>
+                  Für Teams und Führungskräfte, zum Beispiel zu Burnout-Prävention, Stressbewältigung oder
+                  Kommunikation und Konflikten im Team. Das Thema bringen Sie mit, den Workshop arbeite ich dafür aus:
+                  bei Ihnen vor Ort oder online.
+                </Typography>
+                <Typography component="p" sx={{ mt: 2, mb: 0, fontFamily: 'medium, sans-serif', fontSize: '0.95rem' }}>
+                  <TextLink to={WORKSHOPS.path}>Mehr zu den Workshops</TextLink>
+                </Typography>
+              </Box>
+            </Box>
             <Box sx={{ mt: { xs: 5, md: 7 } }}>
               <Button component={RouterLink} to={COACHING_HUB.path} variant="outlined" color="primary">
                 Mehr zu {COACHING_HUB.name}

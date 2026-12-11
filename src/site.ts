@@ -54,11 +54,15 @@ export const COACHING_HUB: NavLink = {
   path: '/coaching-luebeck',
 };
 
+// Angebot für Unternehmen: Workshops für Teams, im Coaching-Bereich eingehängt.
+export const WORKSHOPS: NavLink = { name: 'Workshops für Unternehmen', path: '/workshops-fuer-unternehmen' };
+
 export const COACHING_PAGES: NavLink[] = [
   { name: 'Persönlichkeitsentwicklung', path: '/persoenlichkeitsentwicklung-luebeck' },
   { name: 'Coaching für Beruf & Führung', path: '/business-coaching-luebeck' },
   { name: 'Stress & Burnout-Prävention', path: '/stress-burnout-coaching-luebeck' },
   { name: 'Online-Coaching', path: '/online-coaching' },
+  WORKSHOPS,
 ];
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;

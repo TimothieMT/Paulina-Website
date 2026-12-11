@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import Seo, { FaqItem } from '../seo/Seo';
 import { Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
-import { COACHING_HUB, PRICES } from '../../site';
+import { COACHING_HUB, PRICES, WORKSHOPS } from '../../site';
 import { tokens } from '../../theme';
 
 const PATH = COACHING_HUB.path;
@@ -150,6 +150,10 @@ const CoachingPage = () => (
           Sie möchten einer Führungskraft oder einem Teammitglied ein Coaching ermöglichen? Schreiben Sie mir, dann
           besprechen wir den Rahmen und ich erstelle Ihnen ein Angebot. Was im Coaching gesagt wird, bleibt
           vertraulich zwischen mir und der Person, die ich begleite.
+        </P>
+        <P>
+          Für ganze Teams gibt es außerdem <TextLink to={WORKSHOPS.path}>{WORKSHOPS.name}</TextLink>, zum Beispiel zu
+          Burnout-Prävention oder zur Kommunikation im Team.
         </P>
       </Section>
 

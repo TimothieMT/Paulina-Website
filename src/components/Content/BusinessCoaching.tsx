@@ -1,6 +1,6 @@
 import Seo, { FaqItem } from '../seo/Seo';
 import { Bullets, Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
-import { COACHING_HUB, PRICES } from '../../site';
+import { COACHING_HUB, PRICES, WORKSHOPS } from '../../site';
 
 const PATH = '/business-coaching-luebeck';
 const CRUMBS = [COACHING_HUB, { name: 'Beruf & Führung', path: PATH }];
@@ -90,6 +90,10 @@ const BusinessCoachingPage = () => (
           Wenn Sie als Arbeitgeber ein Coaching für eine Führungskraft oder ein Teammitglied beauftragen möchten,
           klären wir vorab zu dritt, was das Ziel ist. Die Inhalte der Sitzungen bleiben vertraulich. Schreiben Sie
           mir über die <TextLink to="/kontakt">Kontaktseite</TextLink>, dann erstelle ich Ihnen ein Angebot.
+        </P>
+        <P>
+          Soll ein ganzes Team geschult werden, passt ein Workshop besser. Mehr dazu steht unter{' '}
+          <TextLink to={WORKSHOPS.path}>{WORKSHOPS.name}</TextLink>.
         </P>
       </Section>
 

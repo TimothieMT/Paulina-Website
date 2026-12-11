@@ -23,6 +23,7 @@ import CoachingPage from './components/Content/Coaching';
 import BusinessCoachingPage from './components/Content/BusinessCoaching';
 import StressBurnoutPage from './components/Content/StressBurnout';
 import OnlineCoachingPage from './components/Content/OnlineCoaching';
+import WorkshopsPage from './components/Content/Workshops';
 import OnlineTherapiePage from './components/Content/OnlineTherapie';
 import NotFound from './components/Content/NotFound';
 import { PERSON_ID, PRACTICE, PRACTICE_ID, SITE_NAME, SITE_URL } from './site';
@@ -141,6 +142,7 @@ function App() {
         <Route path="/business-coaching-luebeck" element={<BusinessCoachingPage />} />
         <Route path="/stress-burnout-coaching-luebeck" element={<StressBurnoutPage />} />
         <Route path="/online-coaching" element={<OnlineCoachingPage />} />
+        <Route path="/workshops-fuer-unternehmen" element={<WorkshopsPage />} />
         <Route path="/online-therapie" element={<OnlineTherapiePage />} />
         {/* Alte Adressen: /startseite war ein Duplikat der Startseite, /pricing ein toter Link. */}
         <Route path="/startseite" element={<Navigate to="/" replace />} />
