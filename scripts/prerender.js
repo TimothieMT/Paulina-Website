@@ -19,9 +19,21 @@ const routes = ['/', '/preise', '/uebermich', '/impressum', '/startseite',
   const base = `http://${host}:${port}`;
 
   // start vite preview serving the dist directory
-  const preview = spawn('npx', ['vite', 'preview', '--strictPort', '--port', String(port), '--host', host], {
+  // Vite direkt mit node starten: Über npx läuft der eigentliche Server in einem Enkelprozess,
+  // den das Beenden am Ende nicht erreicht. Er blieb dann stehen und belegte den Port.
+  const viteBin = path.resolve('node_modules', 'vite', 'bin', 'vite.js');
+  const preview = spawn(process.execPath, [viteBin, 'preview', '--strictPort', '--port', String(port), '--host', host], {
     stdio: 'inherit',
     env: process.env,
+  });
+
+  // Startet der Server nicht (etwa weil der Port belegt ist), abbrechen,
+  // statt Seiten von einem fremden Prozess auf demselben Port zu rendern.
+  let shuttingDown = false;
+  preview.once('exit', (code) => {
+    if (shuttingDown) return;
+    console.error(`Preview server exited early (code ${code}). Is port ${port} in use?`);
+    process.exit(1);
   });
 
   const waitForPort = (p, h, timeoutMs = 15000) => new Promise((resolve, reject) => {
@@ -72,5 +84,6 @@ const routes = ['/', '/preise', '/uebermich', '/impressum', '/startseite',
     setTimeout(done, timeoutMs + 500);
   });
 
+  shuttingDown = true;
   await killProcess(preview);
 })();
