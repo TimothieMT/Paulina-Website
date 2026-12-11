@@ -39,7 +39,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.post('/api/contact', async (req, res) => {
-  const { name, email, message, onlineAppointment, topic } = req.body;
+  const { name, email, message, onlineAppointment, topic, partner } = req.body;
 
   const toBoolean = (v) => {
     if (typeof v === 'boolean') return v;
@@ -67,10 +67,15 @@ app.post('/api/contact', async (req, res) => {
     'paar-familie': 'Paar- oder Familientermin',
     coaching: 'Persönlichkeitsentwicklung & Coaching',
     unternehmen: 'Anfrage für ein Unternehmen',
+    kooperation: 'Kooperationspartner',
     unsicher: 'Noch unsicher',
   };
   const topicKey = clean(topic);
   const topicLabel = Object.prototype.hasOwnProperty.call(TOPIC_LABELS, topicKey) ? TOPIC_LABELS[topicKey] : 'Keine Angabe';
+  // Name des Kooperationspartners: freier Text, nur beim Anliegen „Kooperationspartner“.
+  // Einzeilig und begrenzt, damit er die Mail nicht verformt.
+  const isPartnerTopic = topicKey === 'kooperation';
+  const cPartner = isPartnerTopic ? clean(partner).replace(/\s+/g, ' ').slice(0, 120) : '';
   const cName = clean(name);
   const cEmail = clean(email);
   const cMessage = clean(message);
@@ -78,6 +83,7 @@ app.post('/api/contact', async (req, res) => {
   const validationErrors = [];
   if (!cName) validationErrors.push('Name ist erforderlich.');
   if (!emailRe.test(cEmail)) validationErrors.push('E-Mail-Adresse ist ungültig.');
+  if (isPartnerTopic && !cPartner) validationErrors.push('Bitte geben Sie den Namen des Kooperationspartners an.');
   if (!cMessage || cMessage.length < 20) validationErrors.push('Nachricht muss mindestens 20 Zeichen enthalten.');
   if (!hasSelection) validationErrors.push('Bitte wählen Sie die Terminart (Online oder Praxis).');
   if (validationErrors.length) {
@@ -89,12 +95,13 @@ app.post('/api/contact', async (req, res) => {
     replyTo: cEmail,
     to: process.env.GMAIL_USER,
     subject: `Neue Kontaktanfrage von ${cName}`,
-    text: `Name: ${cName}\nEmail: ${cEmail}\nAnliegen: ${topicLabel}\n\nNachricht:\n${cMessage}\nTerminart: ${wantsOnline ? 'Online' : 'Praxis'}`,
+    text: `Name: ${cName}\nEmail: ${cEmail}\nAnliegen: ${topicLabel}\n${cPartner ? `Kooperationspartner: ${cPartner}\n` : ''}\nNachricht:\n${cMessage}\nTerminart: ${wantsOnline ? 'Online' : 'Praxis'}`,
     html: `
       <div style="font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.45;">
         <p><strong>Name:</strong> ${escapeHtml(cName)}</p>
         <p><strong>Email:</strong> ${escapeHtml(cEmail)}</p>
         <p><strong>Anliegen:</strong> ${escapeHtml(topicLabel)}</p>
+        ${cPartner ? `<p><strong>Kooperationspartner:</strong> ${escapeHtml(cPartner)}</p>` : ''}
         <p><strong>Nachricht:</strong><br/>${escapeHtml(cMessage || '').replace(/\n/g, '<br/>')}</p>
         <p><strong>Terminart:</strong> ${wantsOnline ? 'Online' : 'Praxis'}</p>
       </div>

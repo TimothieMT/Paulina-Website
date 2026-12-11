@@ -199,8 +199,10 @@ const Policy = () => {
                     Über das Kontaktformular erheben wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Nachricht und die
                     gewünschte Terminart (online oder in der Praxis). Zusätzlich können Sie freiwillig auswählen, worum
                     es Ihnen geht, zum Beispiel Therapie oder Beratung, ein Paar- oder Familientermin,
-                    Persönlichkeitsentwicklung und Coaching oder eine Anfrage für ein Unternehmen. Diese Angabe dient
-                    allein dazu, Ihre Anfrage einzuordnen. Das Formular lässt sich auch ohne sie absenden.
+                    Persönlichkeitsentwicklung und Coaching, eine Anfrage für ein Unternehmen oder eine Anfrage über
+                    einen Kooperationspartner. Wählen Sie „Kooperationspartner“, erheben wir zusätzlich den Namen des
+                    Kooperationspartners, den Sie eintragen. Diese Angaben dienen allein dazu, Ihre Anfrage
+                    einzuordnen. Das Formular lässt sich auch ohne Angabe eines Anliegens absenden.
                     <br /><br />
                     Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre
                     Anfrage mit der
@@ -342,7 +344,7 @@ const Policy = () => {
                 name: 'Welche Daten verarbeiten Sie bei einer Kontaktaufnahme?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Wir verarbeiten die von Ihnen im Formular angegebenen Daten (Name, E-Mail, Nachricht, gewünschte Terminart und, falls angegeben, Ihr Anliegen) ausschließlich zur Bearbeitung Ihrer Anfrage.'
+                  text: 'Wir verarbeiten die von Ihnen im Formular angegebenen Daten (Name, E-Mail, Nachricht, gewünschte Terminart und, falls angegeben, Ihr Anliegen sowie den Namen eines Kooperationspartners) ausschließlich zur Bearbeitung Ihrer Anfrage.'
                 }
               },
               {

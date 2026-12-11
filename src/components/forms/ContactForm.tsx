@@ -8,14 +8,21 @@ export interface ContactFormData {
   onlineAppointment?: boolean;
   /** Optionales Anliegen, siehe TOPICS. Das Backend kennt dieselben Schlüssel. */
   topic?: string;
+  /** Name des Kooperationspartners, nur beim Anliegen PARTNER_TOPIC. */
+  partner?: string;
   message: string;
 }
+
+/** Bei diesem Anliegen erscheint das Feld für den Namen des Kooperationspartners. */
+const PARTNER_TOPIC = 'kooperation';
+const PARTNER_MAX_LENGTH = 120;
 
 const TOPICS = [
   { value: 'therapie', label: 'Therapie oder Beratung (Einzeltermin)' },
   { value: 'paar-familie', label: 'Paar- oder Familientermin' },
   { value: 'coaching', label: 'Persönlichkeitsentwicklung & Coaching' },
   { value: 'unternehmen', label: 'Anfrage für ein Unternehmen' },
+  { value: PARTNER_TOPIC, label: 'Kooperationspartner' },
   { value: 'unsicher', label: 'Ich bin noch unsicher' },
 ];
 
@@ -40,6 +47,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
   const [topic, setTopic] = useState('');
   const [nameError, setNameError] = useState<string | null>(null);
   const [emailError, setEmailError] = useState<string | null>(null);
+  const [partnerError, setPartnerError] = useState<string | null>(null);
   const [messageError, setMessageError] = useState<string | null>(null);
   const [appointmentError, setAppointmentError] = useState<string | null>(null);
 
@@ -52,6 +60,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     setSuccess(false);
     setNameError(null);
     setEmailError(null);
+    setPartnerError(null);
     setMessageError(null);
     setAppointmentError(null);
 
@@ -60,6 +69,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     const name = String(formData.get('name') || '').trim();
     const email = String(formData.get('email') || '').trim();
     const message = String(formData.get('message') || '').trim();
+    const partner = topic === PARTNER_TOPIC ? String(formData.get('partner') || '').trim() : '';
 
     let hasError = false;
     if (!name) {
@@ -68,6 +78,10 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
     }
     if (!email || !validateEmail(email)) {
       setEmailError('Bitte eine gültige E-Mail-Adresse eingeben.');
+      hasError = true;
+    }
+    if (topic === PARTNER_TOPIC && !partner) {
+      setPartnerError('Bitte geben Sie den Namen des Kooperationspartners ein.');
       hasError = true;
     }
     if (!message || message.length < 20) {
@@ -86,6 +100,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
 
     const data: ContactFormData = { name, email, message, onlineAppointment: appointmentType === 'online', success: false };
     if (topic) data.topic = topic;
+    if (partner) data.partner = partner;
 
     try {
       const response = await fetch(action, {
@@ -113,6 +128,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
       setTopic('');
       setNameError(null);
       setEmailError(null);
+      setPartnerError(null);
       setMessageError(null);
       setAppointmentError(null);
 
@@ -175,7 +191,10 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           label="Worum geht es? (optional)"
           name="topic"
           value={topic}
-          onChange={(e) => setTopic(e.target.value)}
+          onChange={(e) => {
+            setTopic(e.target.value);
+            setPartnerError(null);
+          }}
           fullWidth
           sx={{ ...textFieldSx, mt: 2 }}
           disabled={loading}
@@ -189,6 +208,21 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
             </MenuItem>
           ))}
         </TextField>
+        {topic === PARTNER_TOPIC && (
+          <TextField
+            label="Name des Kooperationspartners"
+            name="partner"
+            required
+            fullWidth
+            autoComplete="organization"
+            aria-label="Name des Kooperationspartners"
+            error={!!partnerError}
+            helperText={partnerError || ''}
+            slotProps={{ htmlInput: { maxLength: PARTNER_MAX_LENGTH } }}
+            sx={{ ...textFieldSx, mt: 2 }}
+            disabled={loading}
+          />
+        )}
         <TextField
           label="Ihre Nachricht"
           name="message"
