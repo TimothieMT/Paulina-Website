@@ -44,6 +44,7 @@ const PersoenlichkeitsentwicklungPage = () => (
       title="Persönlichkeitsentwicklung in Lübeck"
       lead="Für Menschen, denen eigentlich nichts fehlt und die trotzdem merken: Da geht noch etwas. Mehr Selbstvertrauen zum Beispiel, klarere Entscheidungen oder ein freundlicherer Umgang mit sich selbst."
       crumbs={CRUMBS}
+      image="/persoenlichkeitsentwicklung.jpg"
     >
       <Section title="Wann Persönlichkeitsentwicklung passt">
         <Bullets

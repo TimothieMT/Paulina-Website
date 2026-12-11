@@ -46,6 +46,7 @@ const PaartherapiePage = () => (
       title="Paartherapie und Paarberatung in Lübeck"
       lead="Für Paare, die sich im Streit verhakt haben, die kaum noch miteinander reden oder nicht wissen, ob sie zusammenbleiben wollen."
       crumbs={CRUMBS}
+      image="/couple.jpg"
     >
       <Section title="Wann Paartherapie sinnvoll ist">
         <Bullets

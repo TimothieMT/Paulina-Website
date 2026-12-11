@@ -45,6 +45,7 @@ const HypnosePage = () => (
       title="Hypnose in Lübeck"
       lead="Mit Bühnenhypnose hat das nichts zu tun. Hypnose ist ein Zustand konzentrierter Entspannung, in dem Sie wach bleiben und alles mitbekommen. Ich setze sie als Ergänzung zur Therapie ein."
       crumbs={CRUMBS}
+      image="/clouds-4811772_1280.jpg"
     >
       <Section title="Was Hypnose ist und was nicht">
         <P>

@@ -46,6 +46,7 @@ const AngstUnruhePage = () => (
       title="Angst und innere Unruhe: Hilfe in Lübeck"
       lead="Angst kann laut sein, wie Herzrasen mitten in der Supermarktschlange. Oder leise, als Grübeln, das nachts nicht aufhört. In beiden Fällen lässt sich etwas tun."
       crumbs={CRUMBS}
+      image="/angstbewältigung.jpg"
     >
       <Section title="Woran Sie merken, dass es zu viel wird">
         <P>

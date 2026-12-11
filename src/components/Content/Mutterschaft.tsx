@@ -46,6 +46,7 @@ const MutterschaftPage = () => (
       title="Mutterschaft: Begleitung für Mütter in Lübeck"
       lead="Mutter zu werden verändert vieles, auch das, was Sie über sich selbst zu wissen glaubten. Hier dürfen Sie sagen, wie es Ihnen wirklich geht."
       crumbs={CRUMBS}
+      image="/park.jpg"
     >
       <Section title="Was Mütter beschäftigt">
         <P>

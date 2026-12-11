@@ -55,6 +55,7 @@ const OnlineTherapiePage = () => (
       title="Systemische Therapie und Beratung online"
       lead="Per Video, von überall in Deutschland. Für alle, die nicht in Lübeck wohnen oder für die der Weg in eine Praxis gerade zu viel ist."
       crumbs={CRUMBS}
+      image="/titelzwei.jpg"
     >
       <Section title="Für wen Online-Termine passen">
         <Bullets

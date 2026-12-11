@@ -2,6 +2,9 @@ import { Helmet } from 'react-helmet-async';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import { useInView } from 'react-intersection-observer';
 import PageWrapper from '../layout/PageWrapper';
+import PageHeader, { headerGap } from '../layout/PageHeader';
+import Shell from '../layout/Shell';
+import { textLinkSx } from '../blocks/Blocks';
 
 
 
@@ -21,47 +24,24 @@ const Policy = () => {
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/policy" />
       </Helmet>
-      <PageWrapper maxWidth="md">
-        <Box ref={ref} component="section" aria-labelledby="policy-heading" sx={{ width: '100%' }}>
-          {inView && (
-            <Box
-              component="section"
-              aria-labelledby="services-heading"
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                width: '90%',
-                p: { xs: 2, sm: 4 },
-              }}
-            >
-              <Box
-                sx={{
-                  backgroundColor: (t) => t.palette.background.default,
-                  width: '100%',
-                  maxWidth: { xs: '100%', sm: '70%' },
-                  p: { xs: 2, sm: 4 },
-                }}
-              >
-                <Typography variant="h4" component="h1" gutterBottom>
-                  <Box
-                    component="span"
-                    sx={{
-                      display: { xs: 'block', sm: 'inline' },
-                    }}
-                  >
-                    Datenschutz
-                  </Box>
-                  <Box
-                    component="span"
-                    sx={{
-                      display: { xs: 'block', sm: 'inline' },
-                    }}
-                  >
-                    erklärung
-                  </Box>
-                </Typography>
-
+      <PageWrapper>
+        <PageHeader
+          titleId="policy-heading"
+          title={
+            <>
+              <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>
+                Datenschutz
+              </Box>
+              <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>
+                erklärung
+              </Box>
+            </>
+          }
+        />
+        <Shell sx={{ pt: headerGap(false) }}>
+          <Box ref={ref} component="section" aria-labelledby="policy-heading" sx={{ width: '100%', maxWidth: 760, minHeight: '40vh' }}>
+            {inView && (
+              <Box sx={{ '& a': { ...textLinkSx, wordBreak: 'break-word' }, '& section + section': { mt: 1 } }}>
                 <section>
                   <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 4 }}>
                     1. Datenschutz auf einen Blick – Allgemeine Hinweise
@@ -330,7 +310,7 @@ const Policy = () => {
                   <Typography variant="h6" component="h2" gutterBottom sx={{ mt: 4 }}>
                     EU‑US Data Privacy Framework (DPF)
                   </Typography>
-                  <Typography component="p" sx={{ mb: 10 }}>
+                  <Typography component="p">
                     Für die Einbindung der hier verwendeten Schriftarten findet keine Datenübermittlung in die USA statt.
                     Eine Übermittlung personenbezogener Daten in Drittstaaten erfolgt nur, sofern dies gesetzlich
                     zulässig und erforderlich ist (z.&nbsp;B. bei separat eingesetzten Diensten, die in dieser
@@ -349,9 +329,9 @@ const Policy = () => {
                   </Typography>
                 </section>
               </Box>
-            </Box>
-          )}
-        </Box>
+            )}
+          </Box>
+        </Shell>
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',

@@ -25,6 +25,8 @@ export const PRICES = {
   singleMinutes: 50,
   multi: '196 €',
   multiMinutes: 90,
+  // Einstiegspreis pro Zeitstunde, wenn ein Arbeitgeber das Coaching beauftragt und bezahlt.
+  businessFrom: '180 €',
 };
 
 export interface NavLink {

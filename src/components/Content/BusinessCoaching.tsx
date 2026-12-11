@@ -44,6 +44,7 @@ const BusinessCoachingPage = () => (
       title="Coaching für Beruf und Führung in Lübeck"
       lead="Für Führungskräfte, Selbstständige und alle, die beruflich an einem Punkt stehen, an dem Nachdenken allein nicht mehr weiterhilft."
       crumbs={CRUMBS}
+      image="/forest.jpg"
     >
       <Section title="Typische Anlässe">
         <Bullets
@@ -103,9 +104,10 @@ const BusinessCoachingPage = () => (
 
       <Section title="Kosten und Rahmen">
         <P>
-          Eine Sitzung dauert {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Sie findet in der Praxis in
-          der Lübecker Altstadt oder per Video statt. Für Unternehmen erstelle ich ein individuelles Angebot.
-          Einzelheiten stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+          Wenn Sie selbst zahlen, dauert eine Sitzung {PRICES.singleMinutes} Minuten und kostet {PRICES.single}. Sie
+          findet in der Praxis in der Lübecker Altstadt oder per Video statt. Beauftragt Ihr Arbeitgeber das Coaching,
+          erstelle ich ein individuelles Angebot, der Preis beginnt bei {PRICES.businessFrom} pro Stunde. Einzelheiten
+          stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
         </P>
       </Section>
 

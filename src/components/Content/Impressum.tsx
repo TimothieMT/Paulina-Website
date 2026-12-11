@@ -1,6 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import { Box, Typography, Link as MuiLink } from '@mui/material';
 import PageWrapper from '../layout/PageWrapper';
+import PageHeader, { headerGap } from '../layout/PageHeader';
+import Shell from '../layout/Shell';
+import { textLinkSx } from '../blocks/Blocks';
 import AddressBlock from '../common/AddressBlock';
 
 
@@ -15,20 +18,21 @@ const Impressum = () => {
         />
         <link rel="canonical" href="https://www.therapie-tolk.de/impressum" />
       </Helmet>
-      <PageWrapper maxWidth="md">
-        <Box component="article" sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          textAlign: 'left',
-          backgroundColor: (t) => t.palette.background.default,
-          width: '90%',
-          p: { xs: 2, sm: 4 },
-        }}>
-          <Typography variant="h4" component="h1" gutterBottom>
-            Impressum
-          </Typography>
-
+      <PageWrapper>
+        <PageHeader title="Impressum" />
+        <Shell
+          component="article"
+          sx={{
+            // Lesebreite begrenzen, linksbündig unter dem Seitentitel.
+            '& > *': { maxWidth: 760 },
+            pt: headerGap(false),
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            textAlign: 'left',
+            '& a': textLinkSx,
+          }}
+        >
           <Typography component="p">
             Privatpraxis für Psychotherapie und Coaching, zugelassen zur Psychotherapie nach dem Heilpraktikergesetz
           </Typography>
@@ -108,7 +112,7 @@ const Impressum = () => {
               Umsatzsteuer
             </Typography>
             <Typography component="p">
-              Heilkundliche Tätigkeit ist von der Umsatzsteuer gemäß § 4 Nr. 14 UStG befreit.
+              Sämtliche Leistungen sind von der Umsatzsteuer befreit. Es wird keine Umsatzsteuer berechnet.
             </Typography>
           </Box>
 
@@ -139,8 +143,8 @@ const Impressum = () => {
             </Typography>
             <Typography component="p">
               Die Inhalte meiner Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität
-              der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 TMG für eigene
-              Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG bin ich als Diensteanbieter
+              der Inhalte kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene
+              Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bin als Diensteanbieter
               jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
               forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung
               von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst
@@ -165,18 +169,14 @@ const Impressum = () => {
 
           <Box sx={{ mt: 5 }}>
             <Typography variant="h6" component="h2" gutterBottom>
-              Online-Streitbeilegung
+              Verbraucherstreitbeilegung
             </Typography>
             <Typography component="p">
-              Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
-              <MuiLink href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" underline="none">
-                https://ec.europa.eu/consumers/odr
-              </MuiLink>
-              . Ich bin nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+              Ich bin nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
             </Typography>
           </Box>
 
-          <Box sx={{ mt: 5, mb: 10 }}>
+          <Box sx={{ mt: 5 }}>
             <Typography variant="h6" component="h2" gutterBottom>
               Geltungsbereich des Impressums
             </Typography>
@@ -184,7 +184,7 @@ const Impressum = () => {
               Dieses Impressum gilt auch für meine Online-Präsenzen, insbesondere auf Social-Media-Plattformen wie Instagram oder Facebook.
             </Typography>
           </Box>
-        </Box>
+        </Shell>
       </PageWrapper>
     </>
   );

@@ -43,36 +43,85 @@
     font-display: swap;
 }
 
-html,
-body {
-    height: 100%;
+/* Überschriftenschrift, lokal eingebunden (SIL OFL, siehe public/fonts). Die Datei enthält nur die
+   Stärke 400 und die Achse für die optische Größe; so ist sie halb so groß wie das Original. */
+@font-face {
+    font-family: 'Newsreader';
+    src: url('/fonts/Newsreader-Variable.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
     background: #f8f7f4;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
     margin: 0;
+    background: #f8f7f4;
+    color: #5c6370;
+    font-family: regular, "Helvetica Neue", Arial, sans-serif;
+    /* Auffangnetz für die versetzten Bildflächen. Auf html bleibt overflow unberührt,
+       damit das Dokument selbst scrollt und die Navigation zuverlässig haften bleibt. */
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
+#root {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
 
-@media (min-width: 601px) {
+#root > main {
+    flex: 1 0 auto;
+}
 
-    html,
-    body {
-        width: 100vw;
-        margin: 0 auto;
+/* Deutlich sichtbarer Tastaturfokus auf allen bedienbaren Elementen. */
+:focus-visible {
+    outline: 2px solid #2c2c2c;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+::selection {
+    background: rgba(133, 171, 127, 0.4);
+}
+
+/* Ein einziger Auftritt beim Laden der Seite: Der Seitenkopf hebt sich leicht an. */
+@keyframes tt-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
-@media (max-width: 600px) {
+.tt-rise {
+    animation: tt-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
 
-    html,
-    body {
-        width: auto;
-        margin: 0;
+.tt-rise-late {
+    animation: tt-rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tt-rise,
+    .tt-rise-late {
+        animation: none;
     }
 
     * {
-        padding-left: 0;
-        padding-right: 0;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

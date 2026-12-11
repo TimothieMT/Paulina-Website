@@ -1,8 +1,8 @@
 import { Box, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid2';
 import Seo, { FaqItem } from '../seo/Seo';
 import { Cta, Faq, LandingPage, P, PracticeNote, Section, TextLink } from '../blocks/Blocks';
 import { COACHING_HUB, PRICES } from '../../site';
+import { tokens } from '../../theme';
 
 const PATH = COACHING_HUB.path;
 const CRUMBS = [COACHING_HUB];
@@ -45,7 +45,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Kann mein Arbeitgeber das Coaching bezahlen?',
-    a: 'Ja. Die Rechnung kann auf Ihr Unternehmen ausgestellt werden. Sprechen Sie mich bei der Anfrage einfach darauf an.',
+    a: `Ja. Wenn Ihr Arbeitgeber das Coaching beauftragt und bezahlt, erstelle ich ihm ein eigenes Angebot. Der Preis beginnt bei ${PRICES.businessFrom} pro Stunde. Sprechen Sie mich bei der Anfrage einfach darauf an.`,
   },
   {
     q: 'Ist Coaching auch online möglich?',
@@ -73,6 +73,7 @@ const CoachingPage = () => (
       title="Persönlichkeitsentwicklung & Coaching in Lübeck"
       lead="Sie stecken in keiner Krise. Sie wollen etwas klären, entscheiden oder besser machen als bisher. Dafür ist dieses Angebot da."
       crumbs={CRUMBS}
+      image="/persoenlichkeitsentwicklung.jpg"
     >
       <Section title="Für wen das gedacht ist">
         <P>
@@ -81,20 +82,31 @@ const CoachingPage = () => (
           Nein sagen kann, kann es zu Hause meist auch nicht.
         </P>
         <P>Die vier Schwerpunkte:</P>
-        <Grid container spacing={3} component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 1 }}>
+        <Box
+          component="ul"
+          role="list"
+          sx={{
+            listStyle: 'none',
+            p: 0,
+            m: 0,
+            mt: 3,
+            display: 'grid',
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' },
+            columnGap: 4,
+            rowGap: 3.5,
+          }}
+        >
           {AREAS.map((area) => (
-            <Grid key={area.path} size={{ xs: 12, sm: 6 }} component="li">
-              <Box sx={{ backgroundColor: 'background.paper', borderRadius: 2, p: 3, height: '100%', boxSizing: 'border-box' }}>
-                <Typography component="h3" sx={{ fontFamily: 'medium, sans-serif', color: 'text.primary', mb: 0.5 }}>
-                  <TextLink to={area.path}>{area.title}</TextLink>
-                </Typography>
-                <Typography component="p" variant="body2">
-                  {area.text}
-                </Typography>
-              </Box>
-            </Grid>
+            <Box key={area.path} component="li" sx={{ borderTop: `3px solid ${tokens.green}`, pt: 2 }}>
+              <Typography component="h3" sx={{ fontFamily: 'medium, sans-serif', color: 'text.primary', m: 0, mb: 0.75 }}>
+                <TextLink to={area.path}>{area.title}</TextLink>
+              </Typography>
+              <Typography component="p" variant="body2" sx={{ m: 0 }}>
+                {area.text}
+              </Typography>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Section>
 
       <Section title="Was Sie von mir erwarten können">
@@ -144,7 +156,8 @@ const CoachingPage = () => (
       <Section title="Kosten">
         <P>
           Eine Einzelsitzung ({PRICES.singleMinutes} Minuten) kostet {PRICES.single}. Für Unternehmen erstelle ich ein
-          individuelles Angebot. Alle Preise stehen in der <TextLink to="/preise">Kostenübersicht</TextLink>.
+          individuelles Angebot, der Preis beginnt bei {PRICES.businessFrom} pro Stunde. Alle Preise stehen in der{' '}
+          <TextLink to="/preise">Kostenübersicht</TextLink>.
         </P>
       </Section>
 

@@ -54,6 +54,7 @@ const SystemischeTherapiePage = () => (
       title="Systemische Therapie in Lübeck"
       lead="Für Zeiten, in denen Sie allein nicht mehr weiterkommen: bei Überforderung, nach einer Trennung oder wenn sich derselbe Konflikt zum zehnten Mal wiederholt."
       crumbs={CRUMBS}
+      image="/psychotherapie.jpg"
     >
       <Section title="Wann sich ein Gespräch lohnt">
         <P>Sie müssen nicht in einer schweren Krise stecken, um herzukommen. Typische Anlässe sind:</P>

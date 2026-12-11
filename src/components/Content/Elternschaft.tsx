@@ -46,6 +46,7 @@ const ElternschaftPage = () => (
       title="Elternschaft: Beratung für Eltern in Lübeck"
       lead="Sie lieben Ihr Kind und sind trotzdem regelmäßig mit Ihrer Geduld am Ende. Das geht fast allen Eltern so. Hier schauen wir, wie Ihr Alltag wieder leichter wird."
       crumbs={CRUMBS}
+      image="/kids.jpg"
     >
       <Section title="Typische Anliegen">
         <Bullets

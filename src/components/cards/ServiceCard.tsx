@@ -1,6 +1,7 @@
-import { Card, CardContent, Typography, Button } from '@mui/material';
+import { Box, Link as MuiLink, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import ResponsiveImage from '../common/ResponsiveImage';
+import { textLinkSx } from '../blocks/Blocks';
 
 export interface ServiceCardProps {
   title: string;
@@ -10,6 +11,7 @@ export interface ServiceCardProps {
   link?: string;
 }
 
+/** Ein Angebot in der Übersicht: Bild, Titel, kurzer Text und der Link zur Seite. Ohne Kartenrahmen. */
 export default function ServiceCard({ title, description, image, priority = false, link }: ServiceCardProps) {
   const base = image.replace(/^\//, '').replace(/\.[a-zA-Z0-9]+$/, '');
   const slug = title
@@ -21,29 +23,19 @@ export default function ServiceCard({ title, description, image, priority = fals
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   return (
-    <Card
+    <Box
       component="article"
       itemScope
       itemType="https://schema.org/Service"
       id={slug}
-      sx={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-        '&:hover': {
-          boxShadow: '0 6px 20px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.07)',
-          transform: 'translateY(-2px)',
-        },
-      }}
+      sx={{ width: '100%', display: 'flex', flexDirection: 'column', scrollMarginTop: 120 }}
     >
       <ResponsiveImage
         name={base}
         dir="/optimized"
         alt=""
         widths={[320, 400, 600, 800, 1200]}
-        sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) 42vw, 360px"
+        sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px"
         priority={priority}
         objectFit="cover"
         aspectRatio="4 / 3"
@@ -51,46 +43,24 @@ export default function ServiceCard({ title, description, image, priority = fals
         intrinsicHeight={600}
         imgProps={{ itemProp: 'image' }}
       />
-      <CardContent sx={{ display: 'flex', flexDirection: 'column', flexGrow: 1, gap: 1.5, p: 3 }}>
-        <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />
-        <meta itemProp="serviceType" content={title} />
-        <Typography
-          gutterBottom
-          variant="body3"
-          component="h3"
-          sx={{
-            m: 0,
-            wordBreak: 'break-word',
-            whiteSpace: 'normal',
-            lineHeight: 1.35,
-            textAlign: 'left',
-          }}
-          itemProp="name"
+      <meta itemProp="areaServed" content="Lübeck, Schleswig-Holstein, Deutschland" />
+      <meta itemProp="serviceType" content={title} />
+      <Typography variant="h3" component="h3" sx={{ mt: 2.5, mb: 0 }} itemProp="name">
+        {title}
+      </Typography>
+      <Typography variant="body2" component="p" sx={{ mt: 1.25, mb: 0, flexGrow: 1 }} itemProp="description">
+        {description}
+      </Typography>
+      {link && (
+        <MuiLink
+          component={RouterLink}
+          to={link}
+          aria-label={`Mehr erfahren: ${title}`}
+          sx={{ ...textLinkSx, mt: 2, alignSelf: 'flex-start', fontFamily: 'medium, sans-serif', fontSize: '0.95rem' }}
         >
-          {title}
-        </Typography>
-        <Typography
-          variant="body2"
-          component="p"
-          sx={{ color: 'text.secondary', flexGrow: 1, lineHeight: 1.7 }}
-          itemProp="description"
-        >
-          {description}
-        </Typography>
-        {link && (
-          <Button
-            component={RouterLink}
-            to={link}
-            variant="outlined"
-            color="primary"
-            fullWidth
-            sx={{ mt: 'auto' }}
-            aria-label={`Mehr erfahren: ${title}`}
-          >
-            Mehr erfahren
-          </Button>
-        )}
-      </CardContent>
-    </Card>
+          Mehr erfahren
+        </MuiLink>
+      )}
+    </Box>
   );
 }

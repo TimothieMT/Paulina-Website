@@ -44,6 +44,7 @@ const StressBurnoutPage = () => (
       title="Stress-Coaching und Burnout-Prävention in Lübeck"
       lead="Bevor aus viel zu viel wird: Hier schauen wir uns an, was Sie auslaugt und was Sie ändern können, solange Sie noch Kraft dafür haben."
       crumbs={CRUMBS}
+      image="/entspannt.jpg"
     >
       <Section title="Warnzeichen, die Sie ernst nehmen sollten">
         <Bullets

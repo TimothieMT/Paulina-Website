@@ -46,6 +46,7 @@ const FamilientherapiePage = () => (
       title="Familientherapie und Familienberatung in Lübeck"
       lead="Wenn zu Hause dicke Luft herrscht, alle es spüren und niemand weiß, wie man da wieder herauskommt."
       crumbs={CRUMBS}
+      image="/familientherapie.jpg"
     >
       <Section title="Wann Familientherapie hilft">
         <Bullets

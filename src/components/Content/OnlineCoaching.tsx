@@ -44,6 +44,7 @@ const OnlineCoachingPage = () => (
       title="Online-Coaching: Persönlichkeitsentwicklung per Video"
       lead={`Sie brauchen einen ruhigen Platz, eine stabile Internetverbindung und ${PRICES.singleMinutes} Minuten Zeit. Wo in Deutschland Sie wohnen, spielt keine Rolle.`}
       crumbs={CRUMBS}
+      image="/forestBeach.jpg"
     >
       <Section title="Für wen Online-Coaching passt">
         <Bullets

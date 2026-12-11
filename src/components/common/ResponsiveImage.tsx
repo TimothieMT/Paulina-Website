@@ -103,6 +103,8 @@ export function ResponsiveImage({
         height={heightAttr}
         sx={{
           width: '100%',
+          // Ohne `auto` würde das height-Attribut das Seitenverhältnis überstimmen.
+          height: 'auto',
           display: 'block',
           objectFit,
           ...(aspectRatio ? { aspectRatio } : {}),

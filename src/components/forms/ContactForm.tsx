@@ -143,7 +143,7 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           {error}
         </Alert>
       </Collapse>
-      <Typography id="contact-form-heading" variant="h6" component="h2" sx={{ mb: 1 }}>
+      <Typography id="contact-form-heading" variant="h6" component="h2" sx={{ mt: 0, mb: 3 }}>
         Kontaktformular
       </Typography>
       <Box component="form" onSubmit={handleSubmit} noValidate>
@@ -215,14 +215,14 @@ export default function ContactForm({ action = 'https://www.therapie-tolk.de/api
           <FormHelperText>{appointmentError || ''}</FormHelperText>
         </FormControl>
         <Stack direction="row" spacing={2} justifyContent="flex-end" sx={{ mt: 2 }}>
-          <Button type="submit" color="primary" sx={{ border: '1px solid #85ab7f', '&:hover': { backgroundColor: '#85ab7f', color: '#efeeee' }, }} disabled={loading} aria-disabled={loading}>
+          <Button type="submit" variant="contained" color="primary" disabled={loading} aria-disabled={loading}>
             {loading ? 'Senden…' : 'Absenden'}
           </Button>
         </Stack>
         <Box sx={{ mt: 1 }}>
           <Typography variant="caption">
             *Pflichtfelder. Bitte beachten Sie unsere Hinweise zum{' '}
-            <MuiLink href="/policy" target="_blank" underline="none">
+            <MuiLink href="/policy" target="_blank" sx={{ color: 'text.primary', textDecorationColor: '#85ab7f', textDecorationThickness: '2px', textUnderlineOffset: '0.22em' }}>
               Datenschutz
             </MuiLink>.
           </Typography>

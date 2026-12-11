@@ -1,15 +1,62 @@
-import { createTheme, responsiveFontSizes } from '@mui/material/styles';
+import { createTheme } from '@mui/material/styles';
 
+// Markenfarben. Das Grün trägt Flächen, Linien und Schaltflächen. Als Textfarbe auf hellem
+// Grund ist es zu kontrastarm, deshalb stehen Überschriften und Links in der dunklen Textfarbe.
 const brandGreen = '#85ab7f';
+const brandGreenDark = '#6d9368';
 const textPrimary = '#2c2c2c';
 const textSecondary = '#5c6370';
 const paperBg = '#f8f7f4';
 
-let theme = createTheme({
+/** Farben und Maße, die auch außerhalb des Themes gebraucht werden. */
+export const tokens = {
+  green: brandGreen,
+  greenDark: brandGreenDark,
+  ink: textPrimary,
+  text: textSecondary,
+  paper: paperBg,
+  sheet: '#ffffff',
+  // Das Markengrün, stark aufgehellt: Hintergrund der Seitenköpfe.
+  wash: '#e6ece2',
+  line: 'rgba(44,44,44,0.14)',
+  serif: '"Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif',
+  sans: 'regular, "Helvetica Neue", Arial, sans-serif',
+};
+
+const heading = {
+  fontFamily: tokens.serif,
+  color: textPrimary,
+  letterSpacing: '-0.012em',
+  // Lange deutsche Wörter dürfen auf schmalen Bildschirmen getrennt werden, kurze nicht:
+  // „Persönlichkeits-entwicklung“ ja, „Coa-ching“ nein.
+  hyphens: 'auto' as const,
+  hyphenateLimitChars: '14 6 6',
+  WebkitHyphenateLimitBefore: 6,
+  WebkitHyphenateLimitAfter: 6,
+  overflowWrap: 'break-word' as const,
+  textWrap: 'balance',
+};
+
+const pageTitle = {
+  ...heading,
+  fontWeight: 400,
+  fontSize: 'clamp(2.1rem, 1.35rem + 3vw, 3.5rem)',
+  lineHeight: 1.08,
+};
+
+const sectionTitle = {
+  ...heading,
+  fontWeight: 400,
+  fontSize: 'clamp(1.55rem, 1.25rem + 1.1vw, 2.05rem)',
+  lineHeight: 1.18,
+};
+
+const theme = createTheme({
   palette: {
     primary: {
       main: brandGreen,
-      dark: '#6d9368',
+      dark: brandGreenDark,
+      contrastText: textPrimary,
     },
     text: {
       primary: textPrimary,
@@ -19,134 +66,125 @@ let theme = createTheme({
       default: paperBg,
       paper: '#ffffff',
     },
-    divider: 'rgba(0,0,0,0.08)',
+    divider: tokens.line,
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 4,
   },
   typography: {
-    h4: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 0.8,
-      lineHeight: 1.4,
-      color: brandGreen,
-    },
+    fontFamily: tokens.sans,
+    // Startseite: die große Überschrift im Seitenkopf.
     h1: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '2rem',
-      letterSpacing: 0.8,
-      lineHeight: 1.4,
+      ...heading,
+      fontWeight: 400,
+      fontSize: 'clamp(2.35rem, 1.2rem + 4.6vw, 4.4rem)',
+      lineHeight: 1.04,
+      letterSpacing: '-0.02em',
     },
-    h2: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 0.6,
-      lineHeight: 1.4,
-    },
-    h6: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 0.6,
-      lineHeight: 1.4,
-      color: brandGreen,
-    },
-    h5: {
-      fontFamily: 'medium, sans-serif',
-      fontSize: '1.5rem',
-      letterSpacing: 0.6,
-      lineHeight: 1.4,
-      color: brandGreen,
+    // Seitentitel der Unterseiten.
+    h4: pageTitle,
+    // Abschnittsüberschriften.
+    h2: sectionTitle,
+    h5: sectionTitle,
+    h6: sectionTitle,
+    h3: {
+      ...heading,
+      fontWeight: 400,
+      fontSize: 'clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem)',
+      lineHeight: 1.25,
     },
     p: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '0.9rem',
+      fontFamily: 'regular, sans-serif',
+      fontSize: '0.95rem',
       color: textSecondary,
-      letterSpacing: 0.2,
-      lineHeight: 1.75,
+      lineHeight: 1.7,
     } as any,
     body1: {
       fontFamily: 'regular, sans-serif',
-      fontSize: '1rem',
+      fontSize: '1.0625rem',
       color: textSecondary,
-      letterSpacing: 0.3,
+      letterSpacing: 0,
       lineHeight: 1.75,
     },
+    // Einleitungen unter den Seitentiteln.
     subtitle1: {
       fontFamily: 'light, sans-serif',
-      fontSize: '1.05rem',
-      color: textSecondary,
-      letterSpacing: 0.3,
-      lineHeight: 1.75,
+      fontSize: 'clamp(1.1rem, 1rem + 0.45vw, 1.3rem)',
+      color: textPrimary,
+      letterSpacing: 0,
+      lineHeight: 1.6,
     },
     body2: {
-      fontFamily: 'light, sans-serif',
+      fontFamily: 'regular, sans-serif',
       fontSize: '0.95rem',
       color: textSecondary,
-      letterSpacing: 0.2,
-      lineHeight: 1.75,
+      letterSpacing: 0,
+      lineHeight: 1.7,
+    },
+    caption: {
+      fontFamily: 'regular, sans-serif',
+      fontSize: '0.85rem',
+      color: textSecondary,
+      lineHeight: 1.6,
     },
     // Custom variants (see src/mui.d.ts)
-    body3: {
-      fontFamily: 'regular, sans-serif',
-      fontSize: '1.4rem',
-      letterSpacing: 0.5,
-      lineHeight: 1.4,
-      color: brandGreen,
-    } as any,
+    body3: sectionTitle as any,
     body4: {
       fontFamily: 'medium, sans-serif',
-      fontSize: '1rem',
-      color: textSecondary,
-      letterSpacing: 0.3,
-      lineHeight: 1.75,
+      fontSize: '1.0625rem',
+      color: textPrimary,
+      letterSpacing: 0,
+      lineHeight: 1.7,
     } as any,
     span: {
-      fontFamily: 'light, sans-serif',
-      fontSize: '1.05rem',
-      letterSpacing: 0.3,
+      fontFamily: 'regular, sans-serif',
+      fontSize: '1.0625rem',
       lineHeight: 1.75,
-      color: brandGreen,
+      color: textPrimary,
     } as any,
   },
   components: {
-    MuiCard: {
+    MuiCssBaseline: {
       styleOverrides: {
-        root: {
-          boxShadow: '0 2px 8px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05)',
-          border: 'none',
-          borderRadius: 12,
-          backgroundColor: '#ffffff',
-        },
+        body: { backgroundColor: paperBg },
       },
     },
     MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 999,
           textTransform: 'none' as const,
-          letterSpacing: 0.4,
-          fontFamily: 'regular, sans-serif',
-          padding: '8px 20px',
-          transition: 'all 0.2s ease',
+          letterSpacing: 0,
+          fontFamily: 'medium, sans-serif',
+          fontSize: '0.95rem',
+          lineHeight: 1.3,
+          padding: '12px 26px',
+          transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
         },
         outlined: {
-          borderColor: brandGreen,
-          color: brandGreen,
+          borderColor: 'rgba(44,44,44,0.45)',
+          color: textPrimary,
+          padding: '11px 25px',
           '&:hover': {
-            backgroundColor: brandGreen,
-            color: '#ffffff',
-            borderColor: brandGreen,
+            backgroundColor: 'rgba(133,171,127,0.18)',
+            borderColor: textPrimary,
           },
         },
         contained: {
           backgroundColor: brandGreen,
-          color: '#ffffff',
+          color: textPrimary,
           boxShadow: 'none',
           '&:hover': {
-            backgroundColor: '#6d9368',
+            backgroundColor: textPrimary,
+            color: '#ffffff',
             boxShadow: 'none',
           },
+        },
+        text: {
+          color: textPrimary,
         },
       },
     },
@@ -155,7 +193,8 @@ let theme = createTheme({
         root: {
           backgroundColor: '#ffffff',
           backgroundImage: 'none',
-          boxShadow: '0 1px 12px rgba(0,0,0,0.07)',
+          boxShadow: 'none',
+          borderBottom: `1px solid ${tokens.line}`,
         },
       },
     },
@@ -169,20 +208,25 @@ let theme = createTheme({
     MuiDivider: {
       styleOverrides: {
         root: {
-          borderColor: 'rgba(0,0,0,0.08)',
+          borderColor: tokens.line,
         },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: 8,
+          borderRadius: 4,
           backgroundColor: '#ffffff',
+          fontFamily: 'regular, sans-serif',
+          '& .MuiOutlinedInput-notchedOutline': {
+            borderColor: 'rgba(44,44,44,0.32)',
+          },
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: brandGreen,
+            borderColor: textPrimary,
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: brandGreen,
+            borderColor: brandGreenDark,
+            borderWidth: 2,
           },
         },
       },
@@ -190,15 +234,25 @@ let theme = createTheme({
     MuiInputLabel: {
       styleOverrides: {
         root: {
+          fontFamily: 'regular, sans-serif',
+          color: textSecondary,
           '&.Mui-focused': {
-            color: brandGreen,
+            color: textPrimary,
+          },
+        },
+      },
+    },
+    MuiRadio: {
+      styleOverrides: {
+        root: {
+          color: 'rgba(44,44,44,0.55)',
+          '&.Mui-checked': {
+            color: brandGreenDark,
           },
         },
       },
     },
   },
 });
-
-theme = responsiveFontSizes(theme);
 
 export default theme;

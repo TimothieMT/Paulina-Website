@@ -46,6 +46,7 @@ const SexualtherapiePage = () => (
       title="Sexualtherapie in Lübeck"
       lead="Über Sex zu sprechen fällt den meisten schwer, sogar mit dem Menschen, mit dem sie ihn haben. Hier können Sie es in Ruhe tun, allein oder zu zweit."
       crumbs={CRUMBS}
+      image="/sexuality.jpg"
     >
       <Section title="Anlässe für eine Sexualtherapie">
         <Bullets

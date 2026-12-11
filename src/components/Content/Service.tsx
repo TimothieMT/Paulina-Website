@@ -1,8 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import { Box, Button, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid2';
 import { Link as RouterLink } from 'react-router-dom';
 import PageWrapper from '../layout/PageWrapper';
+import PageHeader, { headerGap } from '../layout/PageHeader';
+import Shell from '../layout/Shell';
+import { sectionGridSx } from '../blocks/Blocks';
+import { tokens } from '../../theme';
 import ServiceCard from '../cards/ServiceCard';
 import Seo from '../seo/Seo';
 import { COACHING_HUB, absoluteUrl } from '../../site';
@@ -111,16 +114,56 @@ const coaching: ServiceEntry[] = [
   },
 ];
 
-const gridSx = { listStyle: 'none', p: 0, m: 0, justifyContent: 'center', width: '100%', alignItems: 'stretch' };
+const gridSx = {
+  listStyle: 'none',
+  p: 0,
+  m: 0,
+  display: 'grid',
+  rowGap: { xs: 6, md: 8 },
+};
 
-const CardGrid = ({ entries, priorityFirst = false }: { entries: ServiceEntry[]; priorityFirst?: boolean }) => (
-  <Grid container spacing={4} component="ul" sx={gridSx}>
+// Die Spaltenzahl richtet sich nach der Anzahl der Angebote, damit keine Zeile halb leer bleibt.
+const CardGrid = ({
+  entries,
+  priorityFirst = false,
+  columns = 3,
+}: {
+  entries: ServiceEntry[];
+  priorityFirst?: boolean;
+  columns?: 3 | 4;
+}) => (
+  <Box
+    component="ul"
+    role="list"
+    sx={{
+      ...gridSx,
+      gridTemplateColumns: {
+        xs: 'minmax(0, 1fr)',
+        sm: 'repeat(2, minmax(0, 1fr))',
+        md: `repeat(${columns === 4 ? 2 : 3}, minmax(0, 1fr))`,
+        lg: `repeat(${columns}, minmax(0, 1fr))`,
+      },
+      columnGap: { sm: 4, lg: columns === 4 ? 4 : 6 },
+    }}
+  >
     {entries.map((service, index) => (
-      <Grid key={service.link} size={{ xs: 12, sm: 6 }} component="li" sx={{ display: 'flex' }}>
+      <Box key={service.link} component="li" sx={{ display: 'flex' }}>
         <ServiceCard {...service} priority={priorityFirst && index === 0} />
-      </Grid>
+      </Box>
     ))}
-  </Grid>
+  </Box>
+);
+
+/** Kopf einer Angebotsgruppe: Überschrift links, kurze Einordnung rechts. */
+const GroupHead = ({ id, title, text }: { id: string; title: string; text: string }) => (
+  <Box sx={{ ...sectionGridSx, alignItems: 'end', mb: { xs: 4, md: 6 } }}>
+    <Typography variant="h5" component="h2" id={id} sx={{ m: 0 }}>
+      {title}
+    </Typography>
+    <Typography component="p" sx={{ m: 0, maxWidth: '62ch' }}>
+      {text}
+    </Typography>
+  </Box>
 );
 
 const Service = () => {
@@ -151,58 +194,65 @@ const Service = () => {
           rel="preload"
           as="image"
           href="/optimized/psychotherapie-320.avif"
-          imageSrcSet="/optimized/psychotherapie-320.avif 320w, /optimized/psychotherapie-600.avif 600w, /optimized/psychotherapie-800.avif 800w, /optimized/psychotherapie-1200.avif 1200w, /optimized/psychotherapie-1600.avif 1600w"
-          imageSizes="(min-width: 900px) 360px, 100vw"
+          imageSrcSet="/optimized/psychotherapie-320.avif 320w, /optimized/psychotherapie-400.avif 400w, /optimized/psychotherapie-600.avif 600w, /optimized/psychotherapie-800.avif 800w, /optimized/psychotherapie-1200.avif 1200w"
+          imageSizes="(max-width: 600px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px"
           fetchPriority="high"
         />
       </Helmet>
-      <PageWrapper maxWidth="xl">
-        <Box sx={{ backgroundColor: (t) => t.palette.background.default, width: 'auto', textAlign: 'left' }}>
-          <Typography variant="h4" component="h1" gutterBottom id="services-heading" textAlign="center">
-            Meine Leistungen
-          </Typography>
-          <Typography variant="subtitle1" component="p" mb={6} textAlign="center" sx={{ maxWidth: 820, mx: 'auto' }}>
-            Therapie, wenn Sie etwas belastet. Persönlichkeitsentwicklung und Coaching, wenn Sie etwas verändern oder
-            erreichen wollen. Was davon zu Ihnen passt, klären wir im Erstgespräch.
-          </Typography>
-
-          <Box component="section" aria-labelledby="therapie-heading" sx={{ mb: 10 }}>
-            <Typography variant="h5" component="h2" id="therapie-heading" textAlign="center" sx={{ mb: 1 }}>
-              Therapie & Beratung
-            </Typography>
-            <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
-              Für Einzelpersonen, Paare und Familien. In der Praxis in der Lübecker Altstadt oder nach Absprache
-              online, deutschlandweit.
-            </Typography>
+      <PageWrapper>
+        <PageHeader
+          title="Meine Leistungen"
+          titleId="services-heading"
+          lead="Therapie, wenn Sie etwas belastet. Persönlichkeitsentwicklung und Coaching, wenn Sie etwas verändern oder erreichen wollen. Was davon zu Ihnen passt, klären wir im Erstgespräch."
+          crumbs={[{ name: 'Leistungen', path: '/leistungen' }]}
+        />
+        <Shell sx={{ pt: headerGap(false) }}>
+          <Box component="section" aria-labelledby="therapie-heading">
+            <GroupHead
+              id="therapie-heading"
+              title="Therapie & Beratung"
+              text="Für Einzelpersonen, Paare und Familien. In der Praxis in der Lübecker Altstadt oder nach Absprache online, deutschlandweit."
+            />
             <CardGrid entries={therapy} priorityFirst />
           </Box>
 
-          <Box component="section" aria-labelledby="coaching-heading" sx={{ mb: 8 }}>
-            <Typography variant="h5" component="h2" id="coaching-heading" textAlign="center" sx={{ mb: 1 }}>
-              {COACHING_HUB.name}
-            </Typography>
-            <Typography component="p" textAlign="center" sx={{ mb: 5, maxWidth: 820, mx: 'auto' }}>
-              Für Menschen, die in keiner Krise stecken und trotzdem etwas klären, entscheiden oder besser machen
-              wollen. In der Praxis oder per Video, deutschlandweit.
-            </Typography>
-            <CardGrid entries={coaching} />
-            <Box sx={{ textAlign: 'center', mt: 5 }}>
+          <Box
+            component="section"
+            aria-labelledby="coaching-heading"
+            sx={{ mt: { xs: 8, md: 12 }, pt: { xs: 6, md: 9 }, borderTop: `1px solid ${tokens.line}` }}
+          >
+            <GroupHead
+              id="coaching-heading"
+              title={COACHING_HUB.name}
+              text="Für Menschen, die in keiner Krise stecken und trotzdem etwas klären, entscheiden oder besser machen wollen. In der Praxis oder per Video, deutschlandweit."
+            />
+            <CardGrid entries={coaching} columns={4} />
+            <Box sx={{ mt: { xs: 5, md: 7 } }}>
               <Button component={RouterLink} to={COACHING_HUB.path} variant="outlined" color="primary">
                 Mehr zu {COACHING_HUB.name}
               </Button>
             </Box>
           </Box>
 
-          <Typography component="p" textAlign="center" sx={{ maxWidth: 820, mx: 'auto' }}>
-            Ihr Thema steht nicht auf der Liste? Schreiben Sie mir trotzdem. Jedes Anliegen ist hier willkommen, und
-            wenn ich nicht die Richtige dafür bin, sage ich es Ihnen.
-          </Typography>
-          <Box sx={{ textAlign: 'center', mt: 3 }}>
-            <Button component={RouterLink} to="/kontakt" variant="contained" color="primary">
+          <Box
+            sx={{
+              mt: { xs: 8, md: 12 },
+              pt: { xs: 5, md: 7 },
+              borderTop: `1px solid ${tokens.line}`,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+            }}
+          >
+            <Typography variant="subtitle1" component="p" sx={{ m: 0, maxWidth: '58ch' }}>
+              Ihr Thema steht nicht auf der Liste? Schreiben Sie mir trotzdem. Jedes Anliegen ist hier willkommen, und
+              wenn ich nicht die Richtige dafür bin, sage ich es Ihnen.
+            </Typography>
+            <Button component={RouterLink} to="/kontakt" variant="contained" color="primary" sx={{ mt: 3.5 }}>
               Termin vereinbaren
             </Button>
           </Box>
-        </Box>
+        </Shell>
       </PageWrapper>
     </>
   );
